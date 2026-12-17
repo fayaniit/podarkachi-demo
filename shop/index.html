@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1C1C1F">
+<meta name="color-scheme" content="dark">
+<title>Podarkachi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* ---------- 1. Шрифты (из фирменного стиля) ---------- */
+@font-face{font-family:"Cormorant";src:url(f/cl5.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+2010-205E,U+2116}
+@font-face{font-family:"Cormorant";src:url(f/cc5.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:"Nunito";src:url(f/nul.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+2010-205E,U+2116,U+2192,U+2212}
+@font-face{font-family:"Nunito";src:url(f/nuc.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:"Nunito";src:url(f/nbl.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-024F,U+2010-205E,U+2116,U+2192,U+2212}
+@font-face{font-family:"Nunito";src:url(f/nbc.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:"Playfair";src:url(f/pil.ttf) format("truetype");font-style:italic;font-display:swap;unicode-range:U+0000-024F,U+2010-205E}
+@font-face{font-family:"Playfair";src:url(f/pic.ttf) format("truetype");font-style:italic;font-display:swap;unicode-range:U+0400-04FF}
+
+/* ---------- 2. Токены ---------- */
+:root{
+ --onyx:#1C1C1F;--graphite:#24242A;--raise:#2C2C33;--walnut:#17110D;
+ --ivory:#EDE6D8;--sand:#C4BBAA;--mute:#958E82;--gold:#C9A45C;--gold2:#E2C484;--err:#EC9A88;
+ --line:rgba(201,164,92,.26);--line2:rgba(237,230,216,.09);--glow:rgba(201,164,92,.10);
+ --head:"Cormorant",Georgia,serif;--body:"Nunito",system-ui,sans-serif;--call:"Playfair",Georgia,serif;
+ --ease:cubic-bezier(.22,1,.36,1);
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:40px;--s9:56px;--s10:72px;--s11:96px;
+ --r1:10px;--r2:16px;--r3:24px;--pill:999px;
+ --pad:20px;--maxw:1200px;--top:60px;--tabh:60px;--gap:12px;--sec:56px;
+ --sb:env(safe-area-inset-bottom,0px);--stp:env(safe-area-inset-top,0px)}
+@media (min-width:768px){:root{--pad:32px;--gap:16px;--sec:72px}}
+@media (min-width:1024px){:root{--pad:40px;--top:72px;--tabh:0px;--gap:24px;--sec:96px}}
+
+/* ---------- 3. База ---------- */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 16px)}
+html.lock{overflow:hidden}
+body{margin:0;overflow-wrap:break-word;min-height:100vh;background:var(--onyx);color:var(--ivory);font:500 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(201,164,92,.35)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:calc(var(--maxw) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.s{width:18px;height:18px}
+
+.heroin,.cgrid,.agrid,.cgrid2,.fgrid,.steps,.acts,.links{grid-template-columns:minmax(0,1fr)}
+.heroin>*,.cgrid>*,.agrid>*,.cgrid2>*,.fgrid>*{min-width:0}
+/* ---------- 4. Типографика ---------- */
+.k{font:800 12px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.h1{font:500 clamp(34px,10.4vw,64px)/1.04 var(--head);letter-spacing:-.005em;text-wrap:balance}
+.h1 em,.h2 em{font-family:var(--call);font-style:italic;font-weight:400;color:var(--gold)}
+.h1 em{display:block;font-size:.9em;line-height:1.12}
+.h2{font:500 clamp(30px,7.6vw,44px)/1.08 var(--head);text-wrap:balance}
+.h2 em{font-size:.92em}
+.h3{font:500 22px/1.15 var(--head);text-wrap:balance}
+.lead{font-size:16px;line-height:1.6;color:var(--sand);text-wrap:pretty;max-width:46ch}
+.p{color:var(--sand);text-wrap:pretty}
+.hint{font-size:14px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+@media (min-width:1024px){.h3{font-size:24px}.lead{font-size:17px}}
+
+/* ---------- 5. Кнопки и контролы ---------- */
+.btn .ico{flex:none}
+.btn{display:inline-flex;max-width:100%;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:var(--pill);font:800 15px/1.15 var(--body);letter-spacing:.01em;text-align:center;text-wrap:balance;transition:background-color .2s,border-color .2s,color .2s,transform .15s var(--ease),opacity .2s;user-select:none}
+.btn:active{transform:scale(.98)}
+.b-gold{background:var(--gold);color:var(--onyx)}
+.b-line{border:1px solid var(--line);color:var(--ivory);background:rgba(237,230,216,.02)}
+.b-line .ico{color:var(--gold)}
+.b-ghost{color:var(--gold);padding:0 4px;min-height:44px}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+@media (hover:hover){
+ .b-gold:hover{background:var(--gold2)}
+ .b-line:hover{border-color:var(--gold);background:rgba(201,164,92,.08)}
+ .b-ghost:hover{color:var(--gold2)}
+}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--pill);color:var(--ivory);transition:background-color .2s,color .2s}
+@media (hover:hover){.ib:hover{background:rgba(237,230,216,.07)}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* Количество */
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;width:100%;min-height:48px;border:1px solid var(--gold);border-radius:var(--pill);background:rgba(201,164,92,.10)}
+.step button{display:grid;place-items:center;height:46px;color:var(--gold2);border-radius:var(--pill)}
+.qv{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;font:800 15px/1 var(--body);white-space:nowrap}
+.qin{width:4.2ch;min-width:2ch;height:34px;padding:0 2px;border:0;border-bottom:1px dashed rgba(201,164,92,.6);border-radius:0;background:none;color:var(--ivory);font:800 16px/1 var(--body);font-variant-numeric:tabular-nums;text-align:center;-moz-appearance:textfield}
+.qin:focus{outline:none;border-bottom:1px solid var(--gold2);background:rgba(201,164,92,.12);border-radius:6px 6px 0 0}
+.step.sm{min-height:40px;grid-template-columns:40px minmax(48px,auto) 40px;width:auto}
+.step.sm button{height:38px}
+@media (hover:hover){.step button:hover{background:rgba(201,164,92,.16)}}
+
+/* Переключатель языка */
+.lg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:var(--pill);background:rgba(28,28,31,.55)}
+.lg button{min-width:40px;height:36px;padding:0 9px;border-radius:var(--pill);font:800 12px/1 var(--body);letter-spacing:.08em;color:var(--sand);transition:background-color .2s,color .2s}
+.lg button[aria-pressed=true]{background:var(--gold);color:var(--onyx)}
+@media (hover:hover){.lg button[aria-pressed=false]:hover{color:var(--ivory)}}
+
+/* ---------- 6. Каркас: верхняя панель, табы, подвал ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:var(--stp);background:rgba(28,28,31,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line2)}
+.topin{display:flex;align-items:center;gap:8px;height:var(--top)}
+.backb{margin-left:-10px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;padding-right:4px}
+.brand img{width:34px;height:34px}
+.brand span{font:500 24px/1 var(--head);color:var(--ivory);letter-spacing:.01em}
+.dnav{display:none}
+.tr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.cartb,.tgb{display:none}
+@media (max-width:359px){.brand span{display:none}}
+@media (min-width:1024px){
+ .brand img{width:38px;height:38px}.brand span{font-size:26px}
+ .dnav{display:flex;align-items:center;gap:4px;margin-left:24px}
+ .dnav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 10px;font:800 14px/1 var(--body);color:var(--sand);white-space:nowrap;transition:color .2s}
+ .dnav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+ .dnav a[aria-current=page]{color:var(--ivory)}
+ .dnav a[aria-current=page]::after{transform:none}
+ .cartb{position:relative;display:inline-grid}
+ .tgb{display:inline-flex;min-height:44px;padding:0 18px}
+ .tgb span{display:none}
+ .backb{display:none!important}
+}
+@media (hover:hover){.dnav a:hover{color:var(--ivory)}}
+@media (min-width:1360px){.tgb span{display:inline}}
+.badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:var(--onyx);font:800 12px/20px var(--body);text-align:center;font-variant-numeric:tabular-nums}
+.badge.bump{animation:bump .4s var(--ease)}
+@keyframes bump{40%{transform:scale(1.3)}}
+
+.main{padding-top:calc(var(--top) + var(--stp));min-height:100vh;overflow-x:clip}
+.tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px var(--sb);background:rgba(24,24,27,.92);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-top:1px solid var(--line2)}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabh);min-width:0;font:800 11px/1.1 var(--body);letter-spacing:.02em;color:var(--mute);transition:color .2s}
+.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.tabs button[aria-current=page]{color:var(--gold2)}
+.tabs .badge{top:4px;right:calc(50% - 24px)}
+@media (max-width:400px){.tabs{padding-left:0;padding-right:0}.tabs button{font-size:10px;letter-spacing:0}.tabs button span{padding:0}}
+@media (min-width:1024px){.tabs{display:none}}
+
+.foot{margin-top:var(--sec);padding:32px 0 calc(var(--tabh) + var(--sb) + 32px);border-top:1px solid var(--line2);color:var(--mute);font-size:14px}
+.footin{display:grid;gap:20px}
+.foot .brand span{font-size:22px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.foot nav a{display:inline-flex;align-items:center;min-height:40px;color:var(--sand);font-weight:800}
+@media (hover:hover){.foot nav a:hover{color:var(--gold2)}}
+@media (min-width:1024px){.footin{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px}.foot nav{justify-content:flex-end}}
+body.ed-mode .foot{display:none}
+
+/* ---------- 7. Экраны и переходы ---------- */
+.scr{display:none}
+.scr.on{display:block}
+.scr.in{animation:enter .38s var(--ease)}
+.scr.bk{animation:enterb .38s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+@keyframes enterb{from{opacity:0;transform:translateY(-6px)}}
+.rv{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+/* Заголовок раздела: на телефоне по центру (утверждённая схема), на ПК редакционная сетка */
+.sh{position:relative;text-align:center;padding:36px 0 28px}
+.sh::before{content:"";position:absolute;inset:0 -50vw;z-index:-1;background:radial-gradient(60% 100% at 50% 0,var(--glow),transparent 70%)}
+.sh .mk{width:48px;height:48px;margin:0 auto 16px}
+.sh .k{margin-bottom:12px}
+.sh .lead{margin:16px auto 0;max-width:38ch}
+@media (min-width:1024px){
+ .sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:48px;text-align:left;padding:72px 0 48px}
+ .sh::before{background:radial-gradient(40% 90% at 15% 0,var(--glow),transparent 70%)}
+ .sh .mk{display:none}
+ .sh .lead{margin:0;max-width:44ch;padding-bottom:8px}
+}
+
+/* ---------- 8. Главная ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--walnut) url(a/walnut.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,17,13,.25),rgba(23,17,13,.55) 70%,var(--onyx))}
+.heroin{display:grid;justify-items:center;text-align:center;gap:0;padding-top:28px;padding-bottom:40px}
+.hero .logo{width:min(248px,70%);height:auto;order:-1;margin-bottom:22px}
+.hero .k{margin-bottom:14px}
+.hero .lead{margin:16px auto 0;max-width:34ch;color:#D7CEBF}
+.hero .cta{display:grid;gap:12px;width:100%;max-width:380px;margin-top:28px}
+@media (min-width:768px){.hero .cta{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}}
+@media (min-width:1024px){
+ .heroin{grid-template-columns:minmax(0,6fr) minmax(0,5fr);justify-items:start;align-items:center;text-align:left;gap:56px;min-height:560px;padding-top:72px;padding-bottom:88px}
+ .hero .logo{order:2;width:min(440px,100%);justify-self:center;margin:0}
+ .hero .lead{margin:20px 0 0;max-width:42ch}
+ .hero .cta{display:flex;width:auto;max-width:none;margin-top:32px}
+}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:24px}
+.fact{padding:16px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--graphite)}
+.fact b{display:block;font:500 clamp(21px,6.4vw,26px)/1.1 var(--head);color:var(--ivory);overflow-wrap:break-word;hyphens:auto}
+.fact span{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--sand)}
+@media (min-width:1024px){
+ .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:0;border-bottom:1px solid var(--line2)}
+ .fact{border:0;border-radius:0;background:none;padding:32px 32px 32px 0}
+ .fact+.fact{border-left:1px solid var(--line2);padding-left:32px}
+ .fact b{font-size:32px}
+}
+.blk-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin:var(--sec) 0 24px}
+.blk-hd .k{margin-bottom:10px}
+.blk-hd .b-ghost{flex:none}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+@media (min-width:560px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ctile{display:block;text-align:left}
+.ctile .ph{aspect-ratio:1;border-radius:var(--r2);overflow:hidden;background:var(--walnut)}
+.ctile img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ctile b{display:block;margin-top:10px;font:500 19px/1.2 var(--head);text-wrap:balance}
+@media (hover:hover){.ctile:hover img{transform:scale(1.04)}}
+.promo{position:relative;isolation:isolate;overflow:hidden;margin-top:var(--sec);padding:32px 24px;border-radius:var(--r3);border:1px solid var(--line);background:var(--walnut) url(a/walnut.jpg) center/cover;text-align:center}
+.promo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(23,17,13,.88),rgba(23,17,13,.55))}
+.promo .k{margin-bottom:12px}
+.promo .lead{margin:14px auto 24px;color:#D7CEBF}
+@media (min-width:1024px){.promo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:56px;text-align:left}.promo .lead{margin:16px 0 0}}
+.links{display:grid;border:1px solid var(--line2);border-radius:var(--r2);background:var(--graphite);overflow:hidden}
+.lrow{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:14px;min-height:72px;padding:12px 16px;text-align:left;transition:background-color .2s}
+.lrow+.lrow{border-top:1px solid var(--line2)}
+.lrow .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--gold)}
+.lrow b{display:block;font-weight:800;font-size:16px;line-height:1.3}
+.lrow span{display:block;font-size:14px;line-height:1.4;color:var(--sand)}
+.lrow>.ico{color:var(--mute)}
+@media (hover:hover){.lrow:hover{background:var(--raise)}}
+@media (min-width:1024px){
+ .links{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);border:0;background:none}
+ .lrow{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;min-height:0;padding:24px;border:1px solid var(--line2)!important;border-radius:var(--r2);background:var(--graphite)}
+ .lrow>.ico{display:none}
+ .lrow b{font:500 24px/1.15 var(--head)}
+}
+
+/* ---------- 9. Каталог ---------- */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+@media (min-width:360px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--r2);overflow:hidden;background:var(--graphite);transition:border-color .3s}
+.pcard .ph{aspect-ratio:4/5;overflow:hidden;background:var(--walnut)}
+.pcard .ph video{display:block;width:100%;height:100%;object-fit:cover}.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pb{display:flex;flex:1;flex-direction:column;padding:14px 14px 14px}
+.pb h3{font:500 20px/1.15 var(--head);text-wrap:balance;overflow-wrap:break-word}
+.pb p{margin-top:6px;font-size:14px;line-height:1.45;color:var(--sand);text-wrap:pretty;overflow-wrap:break-word}
+.pb .price{margin-top:auto;padding-top:12px;font:800 13px/1.35 var(--body);color:var(--gold)}
+.slot{margin-top:12px}
+.slot .btn{width:100%;padding:0 12px;font-size:14px}
+.pcard.hl{border-color:var(--gold)}
+@media (min-width:768px){.pb{padding:20px}.pb h3{font-size:24px}.pb p{font-size:15px}}
+@media (hover:hover){.pcard:hover .ph img{transform:scale(1.035)}.pcard:hover{border-color:var(--line)}}
+.more-c{margin-top:32px}
+.more-c .cta2{margin-top:0}
+@media (min-width:1024px){.more-c{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;padding:32px 40px}.more-c .p{margin:0}}
+
+/* ---------- 10. Работы и просмотр ---------- */
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+@media (min-width:768px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.wgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wk{display:block;text-align:left}
+.wk .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r2);overflow:hidden;background:var(--walnut)}
+.wk img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.wk .zm{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(28,28,31,.72);color:var(--ivory);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wk b{display:block;margin-top:10px;font-size:15px;line-height:1.35;font-weight:800;text-wrap:pretty}
+.wk small{display:block;margin-top:2px;font-size:13px;color:var(--gold)}
+@media (hover:hover){.wk:hover img{transform:scale(1.04)}}
+.vw{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(14,14,16,.97);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.vw.on{opacity:1;visibility:visible;transition:opacity .25s}
+.vtop{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + var(--stp)) 12px 0 20px;font:800 14px/1 var(--body);color:var(--sand);font-variant-numeric:tabular-nums}
+.vimg{position:relative;display:flex;align-items:center;justify-content:center;height:100%;min-height:0;overflow:hidden;padding:12px 16px}
+.vimg img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:var(--r1);object-fit:contain;transition:opacity .2s}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);display:none;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(28,28,31,.7);color:var(--ivory)}
+.vnav.p{left:24px}.vnav.n{right:24px}
+.vbot{display:grid;justify-items:center;gap:14px;padding:8px 20px calc(20px + var(--sb));text-align:center}
+.vbot h3{font:500 24px/1.2 var(--head);text-wrap:balance;max-width:28ch}
+.vact{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px}
+.vact .slot{flex:1;margin:0}
+@media (min-width:1024px){.vnav{display:grid}.vimg{padding:16px 96px}.vact .vm{display:none}}
+@media (hover:hover){.vnav:hover{border-color:var(--gold)}}
+
+/* ---------- 11. Как заказать ---------- */
+.steps{display:grid;gap:0;counter-reset:s}
+.st{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:0 0 32px}
+.st::before{content:"";position:absolute;left:27px;top:56px;bottom:8px;width:1px;background:var(--line)}
+.st:last-child::before{display:none}
+.st .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);font:italic 400 26px/1 var(--call);color:var(--gold)}
+.st h3{margin:12px 0 6px}
+.st p{color:var(--sand);text-wrap:pretty;max-width:40ch}
+@media (min-width:1024px){
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+ .st{grid-template-columns:minmax(0,1fr);gap:20px;padding:0}
+ .st::before{left:72px;right:-28px;top:28px;bottom:auto;width:auto;height:1px}
+ .st h3{margin:0 0 8px;font-size:28px}
+}
+.cta2{display:grid;gap:12px;margin-top:32px}
+@media (min-width:560px){.cta2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}}
+@media (min-width:1024px){.cta2{display:flex;margin-top:56px}}
+
+/* ---------- 12. Вопросы ---------- */
+.fgrid{display:grid;gap:32px}
+@media (min-width:1024px){.fgrid{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px;align-items:start}}
+.acc{border-top:1px solid var(--line2)}
+.qa{border-bottom:1px solid var(--line2)}
+.qa h3{font:inherit}
+.qb{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:16px;align-items:center;width:100%;min-height:64px;padding:16px 0;text-align:left;font:500 21px/1.25 var(--head);color:var(--ivory)}
+.qb .pm{position:relative;width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+.qb .pm::before,.qb .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--gold);transition:transform .3s var(--ease)}
+.qb .pm::after{transform:rotate(90deg)}
+.qb[aria-expanded=true] .pm::after{transform:rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.qa .ans>div{overflow:hidden}
+.qa.open .ans{grid-template-rows:minmax(0,1fr)}
+.qa .ans p{padding:0 44px 20px 0;color:var(--sand);text-wrap:pretty;max-width:68ch}
+@media (min-width:1024px){.qb{font-size:24px;min-height:76px}}
+@media (hover:hover){.qb:hover{color:var(--gold2)}}
+.help{padding:24px;border:1px solid var(--line);border-radius:var(--r2);background:var(--graphite)}
+.help .h3{margin-bottom:8px}
+.help .p{margin-bottom:20px;font-size:15px}
+@media (min-width:1024px){.help{position:sticky;top:calc(var(--top) + 24px)}}
+
+/* ---------- 13. О компании ---------- */
+.agrid{display:grid;gap:32px}
+@media (min-width:1024px){.agrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}}
+.kv{border-top:1px solid var(--line2)}
+.kv>div{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.kv dt{font:800 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kv dd{font-size:16px;line-height:1.5;font-weight:800;color:var(--ivory);text-wrap:pretty}
+@media (min-width:560px){.kv>div{grid-template-columns:minmax(150px,2fr) 5fr;gap:24px;align-items:baseline}}
+.cert{display:block;width:100%;text-align:left}
+.cert .ph{border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);background:#F3F0EA}
+.cert img{width:100%;height:auto}
+.cert figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:var(--sand)}
+.cert figcaption span{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:800;white-space:nowrap}
+@media (min-width:1024px){.cert{position:sticky;top:calc(var(--top) + 24px)}}
+
+/* ---------- 14. Контакты ---------- */
+.cgrid{display:grid;gap:32px}
+@media (min-width:1024px){.cgrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}}
+.acts{display:grid;gap:12px}
+.acts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.acts2 .btn{padding:0 14px}
+.info{margin-top:32px}
+.irow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line2)}
+.irow:first-child{border-top:1px solid var(--line2)}
+.irow .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--gold)}
+.irow dt{font:800 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.irow dd{margin-top:4px;font-weight:800;line-height:1.45}
+.irow dd a{border-bottom:1px solid var(--line)}
+.irow .b-ghost{margin-top:6px;margin-left:-4px;min-height:40px}
+.office{border-radius:var(--r2);overflow:hidden;background:var(--walnut)}
+.office img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%}
+.office figcaption{padding:14px 2px 0;font-size:14px;color:var(--mute)}
+@media (min-width:1024px){.office{position:sticky;top:calc(var(--top) + 24px)}.office img{aspect-ratio:4/5}}
+
+/* ---------- 15. Заявка ---------- */
+.cgrid2{display:grid;gap:32px}
+@media (min-width:1024px){.cgrid2{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}}
+.panel{padding:20px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--graphite)}
+@media (min-width:768px){.panel{padding:28px}}
+.panel+.panel{margin-top:16px}
+.panel>.k{display:block;margin-bottom:16px}
+.ilist{display:grid}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line2)}
+.ci:first-child{border-top:0;padding-top:0}
+.ci img{width:64px;height:80px;border-radius:var(--r1);object-fit:cover;background:var(--walnut)}
+.ci h3{font:500 20px/1.2 var(--head);text-wrap:balance}
+.ci small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
+.ci .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.rm{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px;border-radius:var(--pill);font-size:14px;font-weight:800;color:var(--sand)}
+@media (hover:hover){.rm:hover{color:var(--err)}}
+@media (max-width:419px){.ci .rm span{display:none}.ci .rm{width:40px;justify-content:center}}
+.cardbox{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line2)}
+.cardbox .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:var(--r1);border:1px dashed var(--gold);color:var(--gold)}
+.cardbox p{margin-top:4px;font-size:14px;line-height:1.5;color:var(--sand);white-space:pre-line;overflow-wrap:anywhere}
+.ctl2{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0 -6px}
+.fl{display:block;margin-bottom:8px;font-weight:800;font-size:15px}
+.field{width:100%;min-height:52px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r1);background:var(--onyx);color:var(--ivory);font:500 16px/1.5 var(--body);transition:border-color .2s,box-shadow .2s}
+.field::placeholder{color:#7D776D}
+.field:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.field[aria-invalid=true]{border-color:var(--err)}
+textarea.field{min-height:120px;resize:vertical}
+.fhint{margin-top:8px}
+.drop{margin-top:12px;padding:0 16px;border-style:dashed}
+#fi:focus-visible+label{outline:2px solid var(--gold2);outline-offset:3px}
+.flist{display:grid;gap:8px;margin-top:12px}
+.flist li{display:grid;grid-template-columns:20px minmax(0,1fr) auto 40px;gap:10px;align-items:center;min-height:48px;padding:4px 4px 4px 14px;border:1px solid var(--line2);border-radius:var(--r1);font-size:14px}
+.flist li .ico{color:var(--gold)}
+.flist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist li small{color:var(--mute);font-size:13px;white-space:nowrap}
+.flist li button{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--pill);color:var(--sand)}
+@media (hover:hover){.flist li button:hover{color:var(--err)}}
+.sum{display:grid;gap:0;margin-bottom:12px;border-top:1px solid var(--line2)}
+.sum>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.sum dt{color:var(--sand)}
+.sum dd{font-weight:800;font-variant-numeric:tabular-nums}
+.side .fl{margin-top:24px}
+.share{margin-top:12px}
+.alert{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px solid rgba(236,154,136,.45);border-radius:var(--r1);background:rgba(236,154,136,.08);color:var(--err);font-size:14px;line-height:1.5}
+.alert[hidden]{display:none}
+.sendb{margin-top:20px}
+.pnote{margin-top:12px;text-align:center}
+@media (min-width:1024px){.side{position:sticky;top:calc(var(--top) + 24px)}}
+.empty{display:grid;justify-items:center;text-align:center;padding:24px 0 8px}
+.empty .ic{display:grid;place-items:center;width:72px;height:72px;margin-bottom:20px;border-radius:50%;border:1px solid var(--line);color:var(--gold)}
+.empty .ic .ico{width:30px;height:30px}
+.empty .p{margin:10px 0 28px;max-width:36ch}
+.empty .cta2{width:100%;margin:0;justify-content:center}
+@media (min-width:560px){.empty .cta2{margin:0 auto}}
+
+/* ---------- 16. Готово ---------- */
+.done{display:grid;justify-items:center;text-align:center;padding:56px 0 8px}
+.done .ok{display:grid;place-items:center;width:80px;height:80px;margin-bottom:24px;border-radius:50%;background:rgba(201,164,92,.14);border:1px solid var(--gold);color:var(--gold2);animation:pop .5s var(--ease)}
+.done .ok .ico{width:34px;height:34px;stroke-width:2}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.done .k{margin-bottom:12px}
+.done .lead{margin:16px auto 32px;max-width:40ch}
+.done .cta2{width:100%;margin:0;justify-content:center}
+@media (min-width:560px){.done .cta2{margin:0 auto}}
+
+/* ---------- 17. Редактор карты ---------- */
+.edbar{border-bottom:1px solid var(--line2);background:var(--graphite)}
+.edbar .wrap{display:flex;align-items:center;gap:12px;min-height:56px;padding-top:10px;padding-bottom:10px}
+.edbar .ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--gold)}
+.edbar p{font-size:14px;line-height:1.45;color:var(--sand);text-wrap:pretty}
+.edbar p b{color:var(--ivory)}
+.edbar[hidden]{display:none}
+.edbar p{flex:1;min-width:0}
+.edx{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:50%;background:none;color:var(--sand);cursor:pointer}
+.edx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.edx:hover,.edx:focus-visible{color:var(--ivory);background:rgba(237,230,216,.08)}
+iframe.ed{display:block;width:100%;height:600px;border:0;background:var(--onyx)}
+
+/* Плавающая кнопка заявки */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--tabh) + var(--sb) + 16px);z-index:25;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--onyx);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(226,196,132,.5) inset;transition:transform .3s var(--ease),opacity .25s,background-color .2s}
+.fab .ico{width:26px;height:26px;stroke-width:1.8}
+.fab .badge{top:-4px;right:-4px;min-width:24px;height:24px;line-height:24px;font-size:13px;background:var(--onyx);color:var(--gold2);border:1.5px solid var(--gold)}
+.fab[hidden]{display:grid;opacity:0;transform:scale(.6) translateY(12px);pointer-events:none}
+.fab:active{transform:scale(.94)}
+@media (hover:hover){.fab:hover{background:var(--gold2)}}
+@media (min-width:1024px){.fab{bottom:32px;right:32px}}
+.foot{padding-bottom:calc(var(--tabh) + var(--sb) + 96px)}
+/* ---------- 18. Уведомление ---------- */
+.toast{position:fixed;left:50%;width:max-content;bottom:calc(var(--tabh) + var(--sb) + 88px);z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:var(--pill);background:var(--ivory);color:var(--onyx);font:800 14px/1.3 var(--body);box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translate(-50%,16px);opacity:0;transition:opacity .25s,transform .3s var(--ease);pointer-events:none}
+.toast .ico{color:#8A6A2A}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1024px){.toast{bottom:104px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="main" id="main"><div id="app"></div><footer class="foot" id="foot"></footer></main>
+<nav class="tabs" id="tabs"></nav>
+<button class="fab" id="fab" data-tab="cart" hidden></button>
+<div class="vw" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vcap"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const DATA={"L": {"ru": {"faq": [["Сколько стоит гравировка?", "Цена договорная: она зависит от изделия, материала и тиража. Соберите заявку в корзине, и мастер назовёт цену до начала работы."], ["Можно заказать один подарок?", "Да. Делаем и один именной подарок, и партию для организации."], ["Что нужно для макета?", "Логотип или текст и ваши пожелания. Макет гравировки рисуем бесплатно и показываем до начала работы."], ["На чём вы гравируете?", "На металле, дереве, коже и стекле: часы, таблички, эмблемы, ежедневники, термосы и ручки."], ["Делаете удостоверение к подарочным часам?", "Да. К подарочным часам оформляем удостоверение: имя получателя, фото часов и текст от вашей организации. Пример есть в разделе «Наши работы»."], ["Можно гравировать на моей вещи?", "Да. Гравируем на вещах клиента: часы, нож, ручка и другое. Приложите фото вещи к заявке, мастер скажет, получится ли."], ["Какие сроки и как вы доставляете?", "Срок зависит от изделия и тиража, его называем вместе с ценой. Если подарок нужен к дате, укажите её в заявке. Отправляем по Узбекистану и по всему миру."], ["Работаете с организациями?", "Да. Делаем подарки и таблички для госорганов, учебных заведений и компаний: от одного изделия до большой партии с вашим логотипом."], ["Как оплатить?", "Принимаем все виды оплаты. Сумму и способ оплаты мастер согласует с вами вместе с макетом."], ["Вы официальная компания?", "Да. Бренд Podarkachi принадлежит ООО «LASER CARDS»: STIR 310 496 668, компания зарегистрирована 22.05.2023. Свидетельство о регистрации есть в разделе «О компании»."]], "how": "<b>Как заказать</b>\n\n<b>1. Соберите заявку.</b> Выберите изделия и количество, приложите логотип или опишите идею.\n<b>2. Утвердите макет.</b> Бесплатно рисуем дизайн и согласуем цену.\n<b>3. Получите подарки.</b> Гравируем и доставляем по Узбекистану и по всему миру.", "about": "<b>О компании</b>\n\nPodarkachi — бренд компании <b>ООО «LASER CARDS»</b>.\nSTIR (ИНН): 310 496 668\nЗарегистрирована 22.05.2023\nАдрес: Наманган, ул. Хамрох, 5\n\n• 3 года работы, более 1 000 заказов\n• Работаем с госорганами, учебными заведениями, компаниями и частными клиентами\n• Принимаем все виды оплаты\n\nНа фото — свидетельство о государственной регистрации.", "cont": "<b>Контакты</b>\n\n📍 Наманган, ул. Хамрох, 5\n🕘 Каждый день с 9:00 до 18:00\n📞 +998 00 000 00 00\n🚚 Доставка по Узбекистану и по всему миру", "hello": "<b>Podarkachi</b> — лазерная гравировка и подарки с душой в Намангане.\n\n• 3 года работы, более 1 000 заказов\n• От одного подарка до партии для организации\n• Макет гравировки рисуем бесплатно\n• Доставка по Узбекистану и по всему миру\n\nВыберите раздел 👇", "price": "Цена договорная: зависит от изделия, материала и тиража. Добавьте в корзину, и мастер назовёт цену до начала работы.", "workCap": "Хотите похожее? Добавьте в корзину, мастер сделает макет с вашим логотипом или именем.", "names": {"c1": ["Часы с гравировкой", "Логотип на циферблате, надпись на корпусе, пластина в шкатулке"], "c2": ["Таблички и бейджи", "Для кабинетов, залов, столов и сотрудников"], "c3": ["Эмблемы и гербы", "Резные изделия из стали для организаций"], "c4": ["Ежедневники", "С именем, должностью или логотипом на обложке"], "c5": ["Термосы и ручки", "Имя или логотип на каждом изделии"], "c6": ["Подарочные наборы", "Ежедневник, ручка, брелок и визитница в одном стиле"], "w": ["Кириллица на клавишах ноутбука", "Часы из нержавеющей стали диаметром 1 метр", "Брендовые часы с официальной гарантией", "Удостоверение к подарочным часам", "Наградная статуэтка с гербом", "Термос с логотипом компании", "Часы с гербом на циферблате", "Женские часы в коробке с поздравлением", "Часы в красных футлярах к 8 Марта", "Часы в шкатулке ко Дню независимости", "Часы с красным ремешком и именной пластиной", "Часы в шкатулке с гербом", "Часы в шкатулке с флажком организации", "Партия часов в шкатулках", "Ежедневник с золотой эмблемой и ручкой", "Ежедневник с гербом на обложке", "Именной ежедневник с ручкой", "Именные ежедневники в коробках", "Ежедневники с золотым медальоном", "Ежедневники с логотипом компании", "Именной подарочный набор", "Подарочный набор с логотипом", "Наборы с термосом и аксессуарами", "Набор с гравировкой на крышке", "Таблички «Direktor» трёх цветов", "Табличка для зала", "Табличка на дверь директора", "Табличка на дверь врача", "Настольная табличка «Стол заказан»", "Бейджи для врачей, сталь", "Бейджи для врачей, золото", "Герб из стали на стену", "Герб в кабинете", "Эмблемы на подарочных шкатулках", "Медали с лентами", "Наградная плакетка с погонами", "Наградная плакетка в футляре", "Кубок с лентами", "Настенные часы из стали с логотипом", "Часы с гербом в подарочном футляре", "Шильдики для оборудования", "Шильдики для лифтов", "Жетоны с QR-кодом", "Партия бирок с логотипом", "Детские браслеты с контактами родителей", "Футляр для часов с поздравлением", "Каллиграфия в раме", "Сувенирный нож в футляре", "Термос с логотипом", "Металлическая карта с узором", "Металлическая карта, сталь"], "c7": ["Статуэтки, кубки и медали", "Награды с гравировкой: кубки, медали, плакетки и статуэтки"], "c8": ["Большие часы из стали", "Часы из нержавеющей стали с логотипом, диаметром до 1 метра для больших помещений"], "c9": ["Шильдики и жетоны", "Таблички для оборудования, бирки и жетоны с QR-кодом"], "c10": ["Сувениры и браслеты", "Именные браслеты, футляры для часов, каллиграфия и сувенирные ножи"], "c11": ["Брендовые часы", "Оригинальные часы известных брендов с официальной гарантией и вашей гравировкой"], "c12": ["Удостоверения к часам", "Удостоверение к подарочным часам: имя получателя, фото часов и обложка с гербом"], "c13": ["Гравировка клавиатуры", "Наносим кириллицу или любой алфавит на клавиши ноутбука. Буквы светятся вместе с подсветкой"]}}, "uz": {"faq": [["Gravirovka qancha turadi?", "Narx kelishiladi: u buyum, material va soniga bog‘liq. Savatda buyurtma yig‘ing, usta ish boshlanishidan oldin narxni aytadi."], ["Bitta sovg‘a buyurtma qilsa bo‘ladimi?", "Ha. Bitta nomli sovg‘ani ham, tashkilot uchun partiyani ham tayyorlaymiz."], ["Maket uchun nima kerak?", "Logotip yoki matn va istaklaringiz. Gravirovka maketini bepul chizamiz va ish boshlanishidan oldin ko‘rsatamiz."], ["Nimalarga gravirovka qilasiz?", "Metall, yog‘och, teri va oynaga: soatlar, lavhalar, emblemalar, kundaliklar, termoslar va ruchkalar."], ["Sovg‘a soatlari uchun guvohnoma qilasizmi?", "Ha. Sovg‘a soatlari uchun guvohnoma tayyorlaymiz: oluvchining ismi, soat surati va tashkilotingiz matni. Namunasi «Bizning ishlar» bo‘limida."], ["Mening buyumimga gravirovka qilasizmi?", "Ha. Mijoz buyumlariga gravirovka qilamiz: soat, pichoq, ruchka va boshqalar. Buyurtmaga buyum rasmini qo‘shing, usta bo‘lishini aytadi."], ["Muddat va yetkazib berish qanday?", "Muddat buyum va soniga bog‘liq, uni narx bilan birga aytamiz. Sovg‘a aniq sanaga kerak bo‘lsa, buyurtmada yozing. O‘zbekiston va butun dunyo bo‘ylab jo‘natamiz."], ["Tashkilotlar bilan ishlaysizmi?", "Ha. Davlat tashkilotlari, o‘quv muassasalari va kompaniyalar uchun sovg‘a va lavhalar tayyorlaymiz: bitta buyumdan logotipingiz bilan katta partiyagacha."], ["Qanday to‘lash mumkin?", "Barcha to‘lov turlarini qabul qilamiz. Summa va to‘lov usulini usta maket bilan birga kelishadi."], ["Rasmiy kompaniyamisiz?", "Ha. Podarkachi brendi «LASER CARDS» MChJga tegishli: STIR 310 496 668, kompaniya 22.05.2023 da ro‘yxatdan o‘tgan. Guvohnoma «Kompaniya haqida» bo‘limida."]], "how": "<b>Qanday buyurtma berish</b>\n\n<b>1. Buyurtmani yig‘ing.</b> Buyum va sonini tanlang, logotipni yuboring yoki g‘oyani yozing.\n<b>2. Maketni tasdiqlang.</b> Dizaynni bepul chizamiz va narxni kelishamiz.\n<b>3. Sovg‘alarni oling.</b> Gravirovka qilib, O‘zbekiston va butun dunyo bo‘ylab yetkazib beramiz.", "about": "<b>Kompaniya haqida</b>\n\nPodarkachi — <b>«LASER CARDS» MChJ</b> brendi.\nSTIR: 310 496 668\nRo‘yxatdan o‘tgan sana: 22.05.2023\nManzil: Namangan, Xamroh ko‘chasi, 5\n\n• 3 yillik tajriba, 1 000 dan ortiq buyurtma\n• Davlat tashkilotlari, o‘quv muassasalari, kompaniyalar va xususiy mijozlar bilan ishlaymiz\n• Barcha to‘lov turlarini qabul qilamiz\n\nRasmda — davlat ro‘yxatidan o‘tganlik guvohnomasi.", "cont": "<b>Aloqa</b>\n\n📍 Namangan, Xamroh ko‘chasi, 5\n🕘 Har kuni 9:00 dan 18:00 gacha\n📞 +998 00 000 00 00\n🚚 O‘zbekiston va butun dunyo bo‘ylab yetkazib berish", "hello": "<b>Podarkachi</b> — Namanganda lazer gravirovka va qalbdan sovg‘alar.\n\n• 3 yillik tajriba, 1 000 dan ortiq buyurtma\n• Bitta sovg‘adan tashkilot uchun katta partiyagacha\n• Gravirovka maketini bepul chizamiz\n• O‘zbekiston va butun dunyo bo‘ylab yetkazib beramiz\n\nBo‘limni tanlang 👇", "price": "Narx kelishiladi: buyum, material va soniga bog‘liq. Savatga qo‘shing, usta ish boshlanishidan oldin narxni aytadi.", "workCap": "Shunga o‘xshash xohlaysizmi? Savatga qo‘shing, usta logotipingiz yoki ismingiz bilan maket tayyorlaydi.", "names": {"c1": ["Gravirovkali soatlar", "Siferblatda logotip, korpusda yozuv, qutida plastinka"], "c2": ["Lavhalar va beyjlar", "Xonalar, zallar, stollar va xodimlar uchun"], "c3": ["Emblemalar va gerblar", "Tashkilotlar uchun po‘latdan kesilgan buyumlar"], "c4": ["Kundaliklar", "Muqovada ism, lavozim yoki logotip"], "c5": ["Termoslar va ruchkalar", "Har bir buyumda ism yoki logotip"], "c6": ["Sovg‘a to‘plamlari", "Kundalik, ruchka, brelok va vizitnitsa bir uslubda"], "w": ["Noutbuk klavishlarida kirill harflari", "Diametri 1 metrli zanglamaydigan po‘lat soat", "Rasmiy kafolatli brend soat", "Sovg‘a soati uchun guvohnoma", "Gerbli mukofot haykalchasi", "Kompaniya logotipli termos", "Siferblatida gerb tushirilgan soat", "Tabrik yozuvli qutidagi ayollar soati", "8-mart uchun qizil g‘ilofdagi soatlar", "Mustaqillik kuniga qutidagi soat", "Qizil tasmali soat va nomli plastinka", "Gerbli qutidagi soat", "Tashkilot bayroqchasi bilan qutidagi soat", "Qutidagi soatlar partiyasi", "Oltin emblemali kundalik va ruchka", "Muqovasida gerb bo‘lgan kundalik", "Nomli kundalik va ruchka", "Qutidagi nomli kundaliklar", "Oltin medalyonli kundaliklar", "Kompaniya logotipli kundaliklar", "Nomli sovg‘a to‘plami", "Logotipli sovg‘a to‘plami", "Termos va aksessuarli to‘plamlar", "Qopqog‘ida gravirovkali to‘plam", "Uch rangdagi «Direktor» lavhalari", "Zal uchun lavha", "Direktor eshigi uchun lavha", "Shifokor eshigi uchun lavha", "«Stol band» stol lavhasi", "Shifokorlar uchun po‘lat beyjlar", "Shifokorlar uchun oltin rang beyjlar", "Devor uchun po‘lat gerb", "Xonadagi gerb", "Sovg‘a qutilaridagi emblemalar", "Lentali medallar", "Pogonli mukofot plaketkasi", "G‘ilofdagi mukofot plaketkasi", "Lentali kubok", "Logotipli po‘lat devor soati", "Sovg‘a g‘ilofidagi gerbli soat", "Uskunalar uchun shildiklar", "Liftlar uchun shildiklar", "QR-kodli jetonlar", "Logotipli birkalar partiyasi", "Ota-ona raqami yozilgan bolalar bilaguzuklari", "Tabrik yozuvli soat g‘ilofi", "Ramkadagi xattotlik", "G‘ilofdagi esdalik pichoq", "Logotipli termos", "Naqshli metall karta", "Po‘lat metall karta"], "c7": ["Haykalchalar, kuboklar va medallar", "Gravirovkali mukofotlar: kuboklar, medallar, plaketkalar va haykalchalar"], "c8": ["Po‘latdan katta soatlar", "Zanglamaydigan po‘latdan logotipli soatlar, katta xonalar uchun diametri 1 metrgacha"], "c9": ["Shildiklar va jetonlar", "Uskunalar uchun lavhachalar, birkalar va QR-kodli jetonlar"], "c10": ["Esdalik sovg‘alari va bilaguzuklar", "Nomli bilaguzuklar, soat g‘iloflari, xattotlik va esdalik pichoqlar"], "c11": ["Brend soatlar", "Rasmiy kafolatli original brend soatlar, sizning gravirovkangiz bilan"], "c12": ["Soatlar uchun guvohnomalar", "Sovg‘a soati uchun guvohnoma: oluvchining ismi, soat surati va gerbli muqova"], "c13": ["Klaviatura gravirovkasi", "Noutbuk klavishlariga kirill yoki istalgan alifboni tushiramiz. Harflar yoritgich bilan birga yonadi"]}}, "en": {"faq": [["How much does engraving cost?", "Price on request: it depends on the item, material and quantity. Build a request in the cart and our engraver will quote before starting."], ["Can I order just one gift?", "Yes. We make a single personalised gift as well as a batch for an organization."], ["What do you need for a mockup?", "Your logo or text and your wishes. We draw the engraving mockup for free and show it before starting."], ["What do you engrave?", "Metal, wood, leather and glass: watches, plaques, emblems, planners, flasks and pens."], ["Do you make certificates for gift watches?", "Yes. We make a certificate for a gift watch with the recipient’s name, a photo of the watch and text from your organization. You can see an example under Our work."], ["Can you engrave my own item?", "Yes. We engrave customers’ items: watches, knives, pens and more. Attach a photo of the item to your request and our engraver will tell you if it works."], ["What about lead time and delivery?", "Lead time depends on the item and quantity, we tell it with the price. If you need the gift by a date, mention it in the request. We ship across Uzbekistan and worldwide."], ["Do you work with organizations?", "Yes. We make gifts and plaques for government bodies, schools and companies: from one item to a large batch with your logo."], ["How can I pay?", "All payment methods are accepted. Our engraver agrees on the amount and payment method together with the mockup."], ["Are you an official company?", "Yes. Podarkachi is a brand of LASER CARDS LLC: tax ID 310 496 668, registered on 22.05.2023. The certificate is in the About us section."]], "how": "<b>How to order</b>\n\n<b>1. Build your request.</b> Choose items and quantity, attach your logo or describe the idea.\n<b>2. Approve the mockup.</b> We draw the design for free and agree on the price.\n<b>3. Receive your gifts.</b> We engrave and deliver across Uzbekistan and worldwide.", "about": "<b>About us</b>\n\nPodarkachi is a brand of <b>LASER CARDS LLC</b>.\nTax ID (STIR): 310 496 668\nRegistered on 22.05.2023\nAddress: 5 Xamroh Street, Namangan\n\n• 3 years, over 1,000 orders\n• We work with government bodies, schools and universities, companies and private clients\n• All payment methods accepted\n\nThe photo shows the state registration certificate.", "cont": "<b>Contacts</b>\n\n📍 5 Xamroh Street, Namangan\n🕘 Every day, 9:00 to 18:00\n📞 +998 00 000 00 00\n🚚 Delivery across Uzbekistan and worldwide", "hello": "<b>Podarkachi</b> — laser engraving and gifts with soul in Namangan.\n\n• 3 years, over 1,000 orders\n• From one gift to a batch for your organization\n• Free engraving mockup\n• Delivery across Uzbekistan and worldwide\n\nChoose a section 👇", "price": "Price on request: it depends on the item, material and quantity. Add it to the cart and our engraver will quote before starting.", "workCap": "Want something similar? Add it to the cart and the master will make a mockup with your logo or name.", "names": {"c1": ["Engraved watches", "Logo on the dial, text on the case, plate in the box"], "c2": ["Plaques and badges", "For offices, halls, desks and staff"], "c3": ["Emblems and crests", "Cut steel pieces for organizations"], "c4": ["Planners", "With a name, position or logo on the cover"], "c5": ["Flasks and pens", "A name or logo on every piece"], "c6": ["Gift sets", "Planner, pen, keyring and card holder in one style"], "w": ["Cyrillic on laptop keys", "Stainless-steel clock, 1 metre across", "Brand-name watch with an official warranty", "Certificate for a gift watch", "Award statuette with a crest", "Flask with a company logo", "Watch with a crest on the dial", "Ladies' watch in a box with a greeting", "Watches in red cases for 8 March", "Watch in a box for Independence Day", "Watch with a red strap and a name plate", "Watch in a box with a crest", "Watch in a box with an organisation flag", "A batch of boxed watches", "Planner with a gold emblem and a pen", "Planner with a crest on the cover", "Personalised planner with a pen", "Personalised planners in boxes", "Planners with a gold medallion", "Planners with a company logo", "Personalised gift set", "Gift set with a logo", "Sets with a flask and accessories", "Set with an engraved lid", "“Direktor” plaques in three finishes", "Hall sign", "Director's door plaque", "Doctor's door plaque", "“Reserved” table sign", "Steel badges for doctors", "Gold-finish badges for doctors", "Steel wall crest", "Crest in an office", "Emblems on gift boxes", "Medals with ribbons", "Award plaque with shoulder boards", "Award plaque in a case", "Trophy cup with ribbons", "Steel wall clock with a logo", "Crest clock in a presentation case", "Equipment nameplates", "Lift nameplates", "Tags with a QR code", "A batch of logo tags", "Kids' bracelets with parents' contacts", "Watch case with a greeting", "Framed calligraphy", "Souvenir knife in a case", "Flask with a logo", "Metal card with a pattern", "Steel metal card"], "c7": ["Statuettes, trophies and medals", "Engraved awards: trophy cups, medals, plaques and statuettes"], "c8": ["Large steel clocks", "Stainless-steel clocks with your logo, up to 1 metre across for large spaces"], "c9": ["Nameplates and tags", "Equipment plates, labels and QR-code tags"], "c10": ["Keepsakes and bracelets", "Name bracelets, watch cases, calligraphy and souvenir knives"], "c11": ["Brand-name watches", "Original designer watches with an official warranty and your engraving"], "c12": ["Watch certificates", "A certificate for a gift watch: the recipient’s name, a photo of the watch and a crested cover"], "c13": ["Keyboard engraving", "We engrave Cyrillic or any alphabet on laptop keys. The letters light up with the backlight"]}}}, "CATS": [{"id": "c1", "img": "n16"}, {"id": "c2", "img": "n04"}, {"id": "c3", "img": "n26"}, {"id": "c4", "img": "n41"}, {"id": "c5", "img": "n35"}, {"id": "c6", "img": "n19"}, {"id": "c7", "img": "n51"}, {"id": "c8", "img": "n48"}, {"id": "c9", "img": "n27"}, {"id": "c10", "img": "n05"}, {"id": "c11", "img": "n49"}, {"id": "c12", "img": "n50"}, {"id": "c13", "img": "n53", "vid": "kb"}], "WORKS": ["n54", "n48", "n49", "n50", "n51", "n52", "n16", "n01", "n08", "n14", "n44", "n45", "n46", "n42", "n39", "n41", "n29", "n43", "n13", "n32", "n19", "n23", "n28", "n30", "n04", "n12", "n15", "n11", "n03", "n20", "n31", "n26", "n33", "n00", "n24", "n10", "n34", "n36", "n21", "n25", "n27", "n07", "n02", "n06", "n17", "n18", "n05", "n40", "n35", "n47", "n38"]};
+const API="";
+const EDITOR="app/";
+const ASSET={};
+const A=p=>ASSET[p]||p;
+const HU=v=>location.pathname+location.search+"#"+v;
+const LINKS={tg:"https://t.me/faya_design_bot",wa:"https://t.me/faya_design_bot",ig:"https://www.instagram.com/podarkachi",ch:"https://t.me/podarkachi_chanel",tel:"https://t.me/faya_design_bot",route:"https://www.google.com/maps/dir/?api=1&destination=41.007958,71.665911"};
+const PHONE="+998 00 000 00 00";
+
+/* ---------- Тексты ---------- */
+const T={
+ru:{
+ home:"Главная",cat:"Каталог",works:"Работы",card:"Редактор",how:"Как заказать",faq:"Вопросы",about:"О компании",cont:"Контакты",cart:"Заявка",done:"Заявка отправлена",
+ tHome:"Главная",tCat:"Каталог",tWorks:"Работы",tCart:"Заявка",tEd:"Редактор",tCont:"Контакты",
+ back:"Назад",langL:"Язык интерфейса",navL:"Разделы",tgShort:"Написать",
+ hKick:"Лазерная гравировка · Наманган",hT:["Подарки,","которые остаются"],
+ hLead:"Часы, таблички, эмблемы и подарочные наборы с вашим логотипом или именем. Макет гравировки рисуем бесплатно.",
+ bCat:"Открыть каталог",bTg:"Написать в Telegram",
+ facts:[["3 года","более 1 000 заказов"],["От 1 изделия","до партии для организации"],["Макет","рисуем бесплатно"],["Доставка","по Узбекистану и по всему миру"]],
+ catK:"Каталог",catH:["Что мы","гравируем"],allCat:"Весь каталог",
+ edK:"Редактор",edH:["Карта или часы","в редакторе"],edP:"Выберите карту или наручные часы, добавьте имя или логотип и отправьте макет в заявку. Мастер согласует его с вами до гравировки.",edB:"Открыть редактор",
+ moreK:"Полезно знать",more:{how:"3 шага от заявки до подарка",faq:"Ответы на частые вопросы",about:"Компания и свидетельство",cont:"Адрес, график и связь"},
+ sh:{cat:["Каталог","Что мы","гравируем","Цена зависит от изделия, материала и тиража. Мастер назовёт её после заявки, до начала работы."],
+  works:["Наши работы","Готовые","подарки","Реальные заказы мастерской. Нажмите на фото, чтобы рассмотреть его и заказать похожее."],
+  how:["Как заказать","Три","шага","От заявки до готового подарка. Макет и цену согласуем до начала работы."],
+  faq:["Вопросы","Частые","вопросы","Коротко о цене, сроках, макете и оплате."],
+  about:["О компании","Официально","и честно","Podarkachi работает как бренд ООО «LASER CARDS». Ниже регистрационные данные и свидетельство."],
+  cont:["Контакты","Заходите","или напишите","Работаем каждый день с 9:00 до 18:00."],
+  cart:["Заявка","Ваша","заявка","Проверьте состав, добавьте пожелания и оставьте контакт. Цену мастер назовёт после заявки."]},
+ moreH:"Нужного изделия нет в списке?",moreP:"Гравируем и на ваших вещах: часах, ручках, ножах и других. Опишите задачу, и мастер подскажет, получится ли.",
+ price:"Цена по запросу",add:"В заявку",added:"Добавлено в заявку",qty:"шт.",dec:"Уменьшить количество",inc:"Увеличить количество",qtyOf:"Количество",
+ want:"Хочу похожее",view:"Открыть фото",close:"Закрыть",prev:"Предыдущее фото",next:"Следующее фото",
+ steps:[["Соберите заявку","Выберите изделия и количество, приложите логотип или опишите идею."],["Утвердите макет","Бесплатно рисуем дизайн и согласуем цену."],["Получите подарки","Гравируем и доставляем по Узбекистану и по всему миру."]],
+ goCat:"Открыть каталог",goCard:"Открыть редактор",
+ helpH:"Не нашли ответ?",helpP:"Опишите задачу, и мастер подскажет материал, сроки и цену.",
+ aboutKv:[["Компания","ООО «LASER CARDS»"],["STIR (ИНН)","310 496 668"],["Регистрация","22.05.2023"],["Адрес","Наманган, ул. Хамрох, 5"],["Опыт","3 года, более 1 000 заказов"],["Клиенты","Госорганы, учебные заведения, компании и частные клиенты"],["Оплата","Все виды оплаты"]],
+ certCap:"Свидетельство о государственной регистрации",certOpen:"Открыть",
+ call:"Позвонить",phoneK:"Телефон",addrK:"Адрес",addr:"Наманган, ул. Хамрох, 5",route:"Построить маршрут",hoursK:"График",hours:"Каждый день, 9:00–18:00",delivK:"Доставка",deliv:"По Узбекистану и по всему миру",channel:"Канал с работами",officeAlt:"Офис Podarkachi в Намангане",officeCap:"Офис мастерской в Намангане",
+ emptyH:"Пока пусто",empty:"Добавьте изделия из каталога или соберите макет в редакторе.",itemsK:"Состав заявки",kCat:"Из каталога",kWork:"Похожее на работу",cardFrom:"Макет из редактора",edit:"Изменить",remove:"Убрать",
+ comment:"Пожелания",commentPh:"Текст для гравировки, нужная дата, другие детали",files:"Файлы",attach:"Прикрепить логотип или фото",filesHint:"До 5 файлов, каждый до 10 МБ. Подойдут JPG, PNG, PDF, AI, EPS, SVG, CDR и PSD.",
+ phone:"Телефон для связи",phonePh:"+998 90 123 45 67",phoneHint:"Мастер свяжется с вами, чтобы согласовать макет и цену.",share:"Отправить номер из Telegram",
+ sumK:"Итого",sumItems:"Позиций",sumPcs:"Изделий",sumNote:"Цену мастер назовёт после заявки, до начала работы.",
+ send:"Отправить заявку",sending:"Отправляем…",needPhone:"Укажите номер, чтобы мастер мог с вами связаться.",badPhone:"Проверьте номер: в нём должно быть не меньше 9 цифр.",tooBig:"Файл больше 10 МБ:",tooMany:"Можно прикрепить до 5 файлов.",err:"Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.",preview:"Это превью: в Telegram заявка уйдёт мастеру.",
+ doneK:"Спасибо!",doneT:["Заявка","отправлена"],doneP:"Мастер Podarkachi свяжется с вами в рабочее время (каждый день с 9:00 до 18:00), уточнит детали и назовёт цену.",toMenu:"На главную",
+ foot:"Podarkachi · ООО «LASER CARDS» · STIR 310 496 668",
+ edHint:"Выберите карту или часы, соберите макет и нажмите <b>«Добавить в заявку»</b>: макет сразу попадёт в заявку."},
+uz:{
+ home:"Bosh sahifa",cat:"Katalog",works:"Ishlar",card:"Muharrir",how:"Buyurtma tartibi",faq:"Savollar",about:"Kompaniya",cont:"Aloqa",cart:"Buyurtma",done:"Buyurtma yuborildi",
+ tHome:"Asosiy",tCat:"Katalog",tWorks:"Ishlar",tCart:"Buyurtma",tEd:"Muharrir",tCont:"Aloqa",
+ back:"Orqaga",langL:"Interfeys tili",navL:"Bo‘limlar",tgShort:"Yozish",
+ hKick:"Lazer gravirovka · Namangan",hT:["Esda qoladigan","sovg‘alar"],
+ hLead:"Soatlar, lavhalar, emblemalar va sovg‘a to‘plamlari: logotipingiz yoki ismingiz bilan. Gravirovka maketini bepul chizamiz.",
+ bCat:"Katalogni ochish",bTg:"Telegramda yozish",
+ facts:[["3 yil","1 000 dan ortiq buyurtma"],["1 donadan","tashkilot uchun partiyagacha"],["Maket","bepul chizamiz"],["Yetkazib berish","O‘zbekiston va butun dunyo bo‘ylab"]],
+ catK:"Katalog",catH:["Nimalarga","gravirovka qilamiz"],allCat:"Butun katalog",
+ edK:"Muharrir",edH:["Karta yoki soat","muharrirda"],edP:"Karta yoki qo‘l soatini tanlang, ism yoki logotip qo‘shing va maketni buyurtmaga yuboring. Usta uni gravirovkadan oldin siz bilan kelishadi.",edB:"Muharrirni ochish",
+ moreK:"Foydali ma’lumot",more:{how:"Buyurtmadan sovg‘agacha 3 qadam",faq:"Ko‘p beriladigan savollarga javoblar",about:"Kompaniya va guvohnoma",cont:"Manzil, ish vaqti va aloqa"},
+ sh:{cat:["Katalog","Nimalarga","gravirovka qilamiz","Narx buyum, material va soniga bog‘liq. Usta uni buyurtmadan keyin, ish boshlanishidan oldin aytadi."],
+  works:["Ishlarimiz","Tayyor","sovg‘alar","Ustaxonamizning haqiqiy buyurtmalari. Rasmni bosing: yaqindan ko‘ring va shunga o‘xshashini buyurtma qiling."],
+  how:["Buyurtma tartibi","Uch","qadam","Buyurtmadan tayyor sovg‘agacha. Maket va narxni ish boshlanishidan oldin kelishamiz."],
+  faq:["Savollar","Ko‘p beriladigan","savollar","Narx, muddat, maket va to‘lov haqida qisqacha."],
+  about:["Kompaniya haqida","Rasmiy","va halol","Podarkachi «LASER CARDS» MChJ brendi sifatida ishlaydi. Quyida ro‘yxat ma’lumotlari va guvohnoma."],
+  cont:["Aloqa","Keling","yoki yozing","Har kuni 9:00 dan 18:00 gacha ishlaymiz."],
+  cart:["Buyurtma","Sizning","buyurtmangiz","Tarkibni tekshiring, istaklaringizni yozing va aloqa uchun raqam qoldiring. Narxni usta buyurtmadan keyin aytadi."]},
+ moreH:"Kerakli buyum ro‘yxatda yo‘qmi?",moreP:"Sizning buyumlaringizga ham gravirovka qilamiz: soat, ruchka, pichoq va boshqalar. Vazifani yozing, usta bo‘lishini aytadi.",
+ price:"Narx kelishiladi",add:"Buyurtmaga",added:"Buyurtmaga qo‘shildi",qty:"dona",dec:"Sonini kamaytirish",inc:"Sonini ko‘paytirish",qtyOf:"Soni",
+ want:"Shunga o‘xshash",view:"Rasmni ochish",close:"Yopish",prev:"Oldingi rasm",next:"Keyingi rasm",
+ steps:[["Buyurtmani yig‘ing","Buyum va sonini tanlang, logotipni yuboring yoki g‘oyani yozing."],["Maketni tasdiqlang","Dizaynni bepul chizamiz va narxni kelishamiz."],["Sovg‘alarni oling","Gravirovka qilib, O‘zbekiston va butun dunyo bo‘ylab yetkazib beramiz."]],
+ goCat:"Katalogni ochish",goCard:"Muharrirni ochish",
+ helpH:"Javob topmadingizmi?",helpP:"Vazifani yozing, usta material, muddat va narx bo‘yicha maslahat beradi.",
+ aboutKv:[["Kompaniya","«LASER CARDS» MChJ"],["STIR","310 496 668"],["Ro‘yxatdan o‘tgan","22.05.2023"],["Manzil","Namangan, Xamroh ko‘chasi, 5"],["Tajriba","3 yil, 1 000 dan ortiq buyurtma"],["Mijozlar","Davlat tashkilotlari, o‘quv muassasalari, kompaniyalar va xususiy mijozlar"],["To‘lov","Barcha to‘lov turlari"]],
+ certCap:"Davlat ro‘yxatidan o‘tganlik guvohnomasi",certOpen:"Ochish",
+ call:"Qo‘ng‘iroq qilish",phoneK:"Telefon",addrK:"Manzil",addr:"Namangan, Xamroh ko‘chasi, 5",route:"Yo‘nalishni ko‘rish",hoursK:"Ish vaqti",hours:"Har kuni, 9:00–18:00",delivK:"Yetkazib berish",deliv:"O‘zbekiston va butun dunyo bo‘ylab",channel:"Ishlar kanali",officeAlt:"Namangandagi Podarkachi ofisi",officeCap:"Namangandagi ustaxona ofisi",
+ emptyH:"Hozircha bo‘sh",empty:"Katalogdan buyum qo‘shing yoki muharrirda maket yig‘ing.",itemsK:"Buyurtma tarkibi",kCat:"Katalogdan",kWork:"Ishga o‘xshash",cardFrom:"Muharrirdagi maket",edit:"O‘zgartirish",remove:"Olib tashlash",
+ comment:"Istaklar",commentPh:"Gravirovka matni, kerakli sana va boshqa tafsilotlar",files:"Fayllar",attach:"Logotip yoki rasm biriktirish",filesHint:"5 tagacha fayl, har biri 10 MB gacha. JPG, PNG, PDF, AI, EPS, SVG, CDR va PSD mos keladi.",
+ phone:"Aloqa uchun telefon",phonePh:"+998 90 123 45 67",phoneHint:"Usta maket va narxni kelishish uchun siz bilan bog‘lanadi.",share:"Telegramdagi raqamni yuborish",
+ sumK:"Jami",sumItems:"Pozitsiyalar",sumPcs:"Buyumlar",sumNote:"Narxni usta buyurtmadan keyin, ish boshlanishidan oldin aytadi.",
+ send:"Buyurtmani yuborish",sending:"Yuborilmoqda…",needPhone:"Usta bog‘lanishi uchun raqamingizni kiriting.",badPhone:"Raqamni tekshiring: unda kamida 9 ta raqam bo‘lishi kerak.",tooBig:"Fayl 10 MB dan katta:",tooMany:"5 tagacha fayl biriktirish mumkin.",err:"Buyurtmani yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",preview:"Bu ko‘rinish: Telegramda buyurtma ustaga boradi.",
+ doneK:"Rahmat!",doneT:["Buyurtma","yuborildi"],doneP:"Podarkachi ustasi ish vaqtida (har kuni 9:00 dan 18:00 gacha) siz bilan bog‘lanadi, tafsilotlarni aniqlab, narxni aytadi.",toMenu:"Bosh sahifaga",
+ foot:"Podarkachi · «LASER CARDS» MChJ · STIR 310 496 668",
+ edHint:"Karta yoki soatni tanlang, maketni yig‘ing va <b>«Buyurtmaga qo‘shish»</b> tugmasini bosing: maket darhol buyurtmaga tushadi."},
+en:{
+ home:"Home",cat:"Catalog",works:"Our work",card:"Editor",how:"How to order",faq:"FAQ",about:"About us",cont:"Contact",cart:"Request",done:"Request sent",
+ tHome:"Home",tCat:"Catalog",tWorks:"Work",tCart:"Request",tEd:"Editor",tCont:"Contact",
+ back:"Back",langL:"Interface language",navL:"Sections",tgShort:"Message",
+ hKick:"Laser engraving · Namangan",hT:["Gifts","that stay"],
+ hLead:"Watches, plaques, emblems and gift sets with your logo or name. We draw the engraving mockup for free.",
+ bCat:"Open the catalog",bTg:"Message us on Telegram",
+ facts:[["3 years","over 1,000 orders"],["From one piece","to a batch for your organization"],["Mockup","drawn for free"],["Delivery","across Uzbekistan and worldwide"]],
+ catK:"Catalog",catH:["What we","engrave"],allCat:"Full catalog",
+ edK:"Editor",edH:["A card or a watch","in the editor"],edP:"Choose a card or a wristwatch, add a name or logo and send the mockup to your request. Our engraver agrees it with you before engraving.",edB:"Open the editor",
+ moreK:"Good to know",more:{how:"3 steps from request to gift",faq:"Answers to common questions",about:"Company and certificate",cont:"Address, hours and contact"},
+ sh:{cat:["Catalog","What we","engrave","The price depends on the item, material and quantity. Our engraver quotes it after your request, before any work starts."],
+  works:["Our work","Finished","gifts","Real orders from our workshop. Tap a photo to take a closer look and order something similar."],
+  how:["How to order","Three","steps","From request to finished gift. We agree on the mockup and price before work starts."],
+  faq:["FAQ","Common","questions","Short answers on price, timing, mockup and payment."],
+  about:["About us","Official","and transparent","Podarkachi is a brand of LASER CARDS LLC. Registration details and the certificate are below."],
+  cont:["Contact","Visit us","or message us","We work every day from 9:00 to 18:00."],
+  cart:["Request","Your","request","Check the items, add your wishes and leave a contact. Our engraver quotes the price after your request."]},
+ moreH:"Don’t see what you need?",moreP:"We also engrave your own items: watches, pens, knives and more. Describe the task and our engraver will tell you if it works.",
+ price:"Price on request",add:"Add to request",added:"Added to your request",qty:"pcs",dec:"Decrease quantity",inc:"Increase quantity",qtyOf:"Quantity",
+ want:"One like this",view:"Open photo",close:"Close",prev:"Previous photo",next:"Next photo",
+ steps:[["Build your request","Choose items and quantity, attach your logo or describe the idea."],["Approve the mockup","We draw the design for free and agree on the price."],["Receive your gifts","We engrave and deliver across Uzbekistan and worldwide."]],
+ goCat:"Open the catalog",goCard:"Open the editor",
+ helpH:"Didn’t find your answer?",helpP:"Describe your task and our engraver will advise on material, timing and price.",
+ aboutKv:[["Company","LASER CARDS LLC"],["Tax ID (STIR)","310 496 668"],["Registered","22.05.2023"],["Address","5 Xamroh Street, Namangan"],["Experience","3 years, over 1,000 orders"],["Clients","Government bodies, schools and universities, companies and private clients"],["Payment","All payment methods"]],
+ certCap:"State registration certificate",certOpen:"Open",
+ call:"Call",phoneK:"Phone",addrK:"Address",addr:"5 Xamroh Street, Namangan",route:"Get directions",hoursK:"Hours",hours:"Every day, 9:00–18:00",delivK:"Delivery",deliv:"Across Uzbekistan and worldwide",channel:"Work channel",officeAlt:"Podarkachi office in Namangan",officeCap:"Our workshop office in Namangan",
+ emptyH:"Nothing here yet",empty:"Add items from the catalog or build a design in the editor.",itemsK:"Your items",kCat:"From the catalog",kWork:"Like our work",cardFrom:"Design from the editor",edit:"Edit",remove:"Remove",
+ comment:"Wishes",commentPh:"Engraving text, date needed, other details",files:"Files",attach:"Attach a logo or photo",filesHint:"Up to 5 files, 10 MB each. JPG, PNG, PDF, AI, EPS, SVG, CDR and PSD work.",
+ phone:"Phone for contact",phonePh:"+998 90 123 45 67",phoneHint:"Our engraver will contact you to agree on the mockup and price.",share:"Share my Telegram number",
+ sumK:"Summary",sumItems:"Items",sumPcs:"Pieces",sumNote:"Our engraver quotes the price after your request, before any work starts.",
+ send:"Send request",sending:"Sending…",needPhone:"Enter your number so our engraver can contact you.",badPhone:"Check the number: it needs at least 9 digits.",tooBig:"File is larger than 10 MB:",tooMany:"You can attach up to 5 files.",err:"The request could not be sent. Check your connection and try again.",preview:"Preview: in Telegram the request goes to our engraver.",
+ doneK:"Thank you!",doneT:["Request","sent"],doneP:"Our engraver will contact you during working hours (every day, 9:00 to 18:00), clarify the details and quote the price.",toMenu:"Back to home",
+ foot:"Podarkachi · LASER CARDS LLC · Tax ID 310 496 668",
+ edHint:"Choose a card or a watch, build the design and tap <b>“Add to request”</b>: the mockup goes straight into your request."}};
+
+/* ---------- Состояние ---------- */
+const W=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+const qs=new URLSearchParams(location.search);
+const store={get(k,d){try{const v=localStorage.getItem("pk_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("pk_"+k,JSON.stringify(v))}catch(e){}}};
+const ROUTES=["home","cat","works","card","how","faq","about","cont","cart","done"];
+const S={lang:qs.get("lang")||store.get("lang","ru"),stack:["home"],cart:store.get("cart",{items:{},card:"",comment:""}),files:[],phone:store.get("phone",""),viewer:null,err:"",errField:"",sending:false};
+if(!T[S.lang])S.lang="ru";
+if(!S.cart||typeof S.cart.items!=="object")S.cart={items:{},card:"",comment:""};
+const $=s=>document.querySelector(s);
+const t=()=>T[S.lang];const D=()=>DATA.L[S.lang];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Типографика: короткие слова держатся со следующим, числа со своими словами */
+const SHORT={ru:"в|во|к|ко|с|со|о|об|обо|у|и|а|но|на|по|за|из|до|от|не|ни|для|без|под|над|при|про|или|что|как|мы|вы|его|их|ул\\.",uz:"va|bu|har|bir|eng|u|biz|siz|bu",en:"a|an|the|of|to|in|on|at|by|for|and|or|with|from|our|your|we|it|is|no|one"};
+function ty(s){s=String(s);const re=new RegExp("(^|[\\s«“\"(])("+SHORT[S.lang]+")\\s","giu");
+ s=s.replace(re,"$1$2 ").replace(re,"$1$2 ");
+ s=s.replace(/(\d)\s(?=\d)/g,"$1 ").replace(/(\d)\s(?=(?:\p{L}{1,5}|%)(?!\p{L}))/gu,"$1 ").replace(/(STIR|ИНН|№)\s/g,"$1 ").replace(/\s([–—])\s/g," $1 ");
+ return s}
+const tx=s=>esc(ty(s));
+const NBSP=/ /g;
+
+/* Иконки */
+const IC={home:'<path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',img:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 4.5-4 3.5 3 3-2.5 4 3.5"/>',bag:'<path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.8a3 3 0 0 1 6 0V8"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',phone:'<path d="M6.6 3.8h2.9l1.4 3.9-1.9 1.4a10.6 10.6 0 0 0 5.9 5.9l1.4-1.9 3.9 1.4v2.9a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 6a2 2 0 0 1 2-2.2z"/>',tg:'<path d="M20.5 4.5 3.5 11l5.6 2 1.9 6 3-3.4 4.6 3.4z"/><path d="m9.1 13 8-6"/>',wa:'<path d="M4.5 19.5 5.6 16A7.9 7.9 0 1 1 8.4 18.5z"/><path d="M9.3 8.6c-.3 2.6 2.6 6 5.8 5.8l.7-1.4-1.8-.9-.8.7c-1-.4-2-1.4-2.4-2.4l.7-.8-.9-1.8z"/>',ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.9" cy="7.1" r=".6"/>',ch:'<path d="M4 10v4h3l7 4.5v-13L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6"/>',cr:'<path d="m9 5 7 7-7 7"/>',cl:'<path d="m15 5-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',clip:'<path d="M8.5 12.5 14 7a3 3 0 0 1 4.2 4.2l-7 7a5 5 0 0 1-7-7L10.5 5"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>',truck:'<path d="M3 6.5h11V16H3zM14 9.5h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',doc:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4M9.5 12.5h6M9.5 16h6"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/>',q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.6v.2"/>',steps:'<path d="M4 18h5v-4.5h5V9h6"/>',zoom:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6.5 10h6M6.5 13.5h4"/>',file:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/>',alert:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.2"/>'};
+const I=(n,c)=>`<svg class="ico${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+/* ---------- Помощники ---------- */
+const count=()=>Object.values(S.cart.items).reduce((a,b)=>a+b,0)+(S.cart.card?1:0);
+const positions=()=>Object.keys(S.cart.items).filter(k=>S.cart.items[k]>0).length+(S.cart.card?1:0);
+const name=id=>id[0]==="c"?D().names[id][0]:D().names.w[+id.slice(1)-1];
+const imgOf=id=>id[0]==="c"?DATA.CATS.find(c=>c.id===id).img:DATA.WORKS[+id.slice(1)-1];
+const valid=id=>id[0]==="c"?!!DATA.CATS.find(c=>c.id===id):(/^w\d+$/.test(id)&&+id.slice(1)>=1&&+id.slice(1)<=DATA.WORKS.length);
+Object.keys(S.cart.items).forEach(k=>{if(!valid(k)||!(S.cart.items[k]>0))delete S.cart.items[k]});
+const save=()=>store.set("cart",S.cart);
+const pic=(f,alt,cls,w,h,lazy=true)=>`<img src="${esc(A("a/"+f+".jpg"))}" alt="${esc(alt)}"${cls?` class="${cls}"`:""} width="${w||1120}" height="${h||1400}"${lazy?' loading="lazy" decoding="async"':""}>`;
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+" KB":(n/1048576).toFixed(1)+" MB";
+function haptic(k,v){try{W.HapticFeedback[k](v)}catch(e){}}
+function toast(m){const e=$("#toast");e.innerHTML=I("check","s")+`<span>${tx(m)}</span>`;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+function stepper(id,label,sm){const q=S.cart.items[id]||0,x=t();
+ if(!q)return `<button class="btn b-line${sm?" sm":""}" data-inc="${id}" data-first="1">${I("plus","s")}<span>${esc(label||x.add)}</span></button>`;
+ return `<div class="step${sm?" sm":""}" role="group" aria-label="${esc(x.qtyOf+": "+name(id))}"><button data-dec="${id}" aria-label="${esc(x.dec)}">${I(q>1?"minus":"trash","s")}</button><span class="qv"><input class="qin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done" value="${q}" data-qin="${id}" aria-label="${esc(x.qtyOf+", "+x.qty+": "+name(id))}"><span aria-hidden="true">${esc(x.qty)}</span></span><button data-inc="${id}" aria-label="${esc(x.inc)}">${I("plus","s")}</button></div>`}
+const SH=(v,mark=true)=>{const [k,a,b,l]=t().sh[v];return `<header class="sh">${mark?`<img class="mk" src="${A("a/Pod_znak_dark.svg")}" alt="" width="48" height="48">`:""}<div class="sht"><p class="k">${tx(k)}</p><h1 class="h1">${tx(a)} <em>${tx(b)}</em></h1></div>${l?`<p class="lead">${tx(l)}</p>`:""}</header>`};
+
+/* ---------- Экраны ---------- */
+const V={
+home(){const x=t();
+ const more=[["how","steps"],["faq","q"],["about","doc"],["cont","pin"]];
+ return `<section class="hero"><div class="wrap heroin">
+  <img class="logo" src="${A("a/Pod_logo_dark.svg")}" alt="Podarkachi" width="620" height="418">
+  <div><p class="k">${tx(x.hKick)}</p><h1 class="h1">${tx(x.hT[0])} <em>${tx(x.hT[1])}</em></h1><p class="lead">${tx(x.hLead)}</p>
+  <div class="cta"><button class="btn b-gold" data-go="cat">${esc(x.bCat)}${I("arrow","s")}</button><a class="btn b-line" href="${LINKS.tg}" data-link="${LINKS.tg}">${I("tg","s")}${esc(x.bTg)}</a></div></div></div></section>
+ <div class="wrap">
+  <ul class="facts">${x.facts.map((f,i)=>`<li class="fact rv" style="--i:${i}"><b>${tx(f[0])}</b><span>${tx(f[1])}</span></li>`).join("")}</ul>
+  <div class="blk-hd"><div><p class="k">${tx(x.catK)}</p><h2 class="h2">${tx(x.catH[0])} <em>${tx(x.catH[1])}</em></h2></div><button class="btn b-ghost" data-go="cat">${esc(x.allCat)}${I("cr","s")}</button></div>
+  <ul class="cats">${DATA.CATS.map((c,i)=>`<li class="rv" style="--i:${i}"><button class="ctile" data-cat="${c.id}"><div class="ph">${pic(c.img,"",0,1120,1400)}</div><b>${tx(D().names[c.id][0])}</b></button></li>`).join("")}</ul>
+  <section class="promo"><div><p class="k">${tx(x.edK)}</p><h2 class="h2">${tx(x.edH[0])} <em>${tx(x.edH[1])}</em></h2><p class="lead">${tx(x.edP)}</p></div><button class="btn b-gold" data-go="card">${I("card","s")}${esc(x.edB)}</button></section>
+  <div class="blk-hd"><div><p class="k">${tx(x.moreK)}</p></div></div>
+  <nav class="links" aria-label="${esc(x.moreK)}">${more.map(([v,ic])=>`<button class="lrow" data-go="${v}"><span class="ic">${I(ic)}</span><span><b>${tx(x[v])}</b><span>${tx(x.more[v])}</span></span>${I("cr","s")}</button>`).join("")}</nav>
+ </div>`},
+cat(){const x=t();return `<div class="wrap">${SH("cat")}<div class="pgrid">${DATA.CATS.map((c,i)=>{const n=D().names[c.id];return `<article class="pcard rv" style="--i:${i}" id="p-${c.id}"><div class="ph">${c.vid?`<video class="av" src="${esc(A("a/"+c.vid+".mp4"))}" poster="${esc(A("a/"+c.img+".jpg"))}" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>`:pic(c.img,n[0])}</div><div class="pb"><h3>${tx(n[0])}</h3><p>${tx(n[1])}</p><p class="price">${tx(x.price)}</p><div class="slot" data-slot="${c.id}">${stepper(c.id)}</div></div></article>`}).join("")}</div>
+ <section class="help more-c"><div><h2 class="h3">${tx(x.moreH)}</h2><p class="p">${tx(x.moreP)}</p></div><div class="cta2"><a class="btn b-gold" href="${LINKS.tg}" data-link="${LINKS.tg}">${I("tg","s")}${esc(x.bTg)}</a><button class="btn b-line" data-go="card">${I("card","s")}${esc(x.goCard)}</button></div></section></div>`},
+works(){const x=t();return `<div class="wrap">${SH("works")}<ul class="wgrid">${DATA.WORKS.map((w,i)=>`<li class="rv" style="--i:${i}"><button class="wk" data-view="${i}" aria-label="${esc(x.view+": "+D().names.w[i])}"><div class="ph">${pic(w,D().names.w[i])}<span class="zm">${I("zoom","s")}</span></div><b>${tx(D().names.w[i])}</b>${S.cart.items["w"+(i+1)]?`<small>${tx(x.added)}</small>`:""}</button></li>`).join("")}</ul></div>`},
+how(){const x=t();return `<div class="wrap">${SH("how")}<ol class="steps">${x.steps.map((s,i)=>`<li class="st rv" style="--i:${i}"><span class="n">${i+1}</span><div><h3 class="h3">${tx(s[0])}</h3><p>${tx(s[1])}</p></div></li>`).join("")}</ol>
+ <div class="cta2"><button class="btn b-gold" data-go="cat">${esc(x.goCat)}${I("arrow","s")}</button><button class="btn b-line" data-go="card">${I("card","s")}${esc(x.goCard)}</button></div></div>`},
+faq(){const x=t();return `<div class="wrap">${SH("faq")}<div class="fgrid"><div class="acc">${D().faq.map((f,i)=>`<div class="qa" id="qa${i}"><h3><button class="qb" aria-expanded="false" aria-controls="qa${i}a" data-qa="${i}"><span>${tx(f[0])}</span><span class="pm" aria-hidden="true"></span></button></h3><div class="ans" id="qa${i}a" role="region"><div><p>${tx(f[1])}</p></div></div></div>`).join("")}</div>
+ <aside class="help"><h2 class="h3">${tx(x.helpH)}</h2><p class="p">${tx(x.helpP)}</p><a class="btn b-gold full" href="${LINKS.tg}" data-link="${LINKS.tg}">${I("tg","s")}${esc(x.bTg)}</a></aside></div></div>`},
+about(){const x=t();return `<div class="wrap">${SH("about")}<div class="agrid"><div><dl class="kv">${x.aboutKv.map(k=>`<div><dt>${tx(k[0])}</dt><dd>${tx(k[1])}</dd></div>`).join("")}</dl>
+ <div class="cta2"><button class="btn b-gold" data-go="cat">${esc(x.goCat)}${I("arrow","s")}</button><button class="btn b-line" data-go="cont">${I("pin","s")}${esc(x.cont)}</button></div></div>
+ <figure><button class="cert" data-cert="1" aria-label="${esc(x.certOpen+": "+x.certCap)}"><div class="ph"><img src="${A("img/cert_doc.jpg")}" alt="${esc(x.certCap)}" width="999" height="1400" loading="lazy"></div><figcaption><span class="cap">${tx(x.certCap)}</span><span>${I("zoom","s")}${esc(x.certOpen)}</span></figcaption></button></figure></div></div>`},
+cont(){const x=t();return `<div class="wrap">${SH("cont")}<div class="cgrid"><div>
+ <div class="acts"><a class="btn b-gold full" href="${LINKS.tg}" data-link="${LINKS.tg}">${I("tg","s")}Telegram · @faya_design_bot</a>
+ <div class="acts2"><a class="btn b-line" href="${LINKS.tel}">${I("phone","s")}${esc(x.call)}</a><a class="btn b-line" href="${LINKS.wa}" data-link="${LINKS.wa}">${I("wa","s")}WhatsApp</a><a class="btn b-line" href="${LINKS.ig}" data-link="${LINKS.ig}">${I("ig","s")}Instagram</a><a class="btn b-line" href="${LINKS.ch}" data-link="${LINKS.ch}">${I("ch","s")}${esc(x.channel)}</a></div></div>
+ <dl class="info">
+  <div class="irow"><span class="ic">${I("pin")}</span><div><dt>${tx(x.addrK)}</dt><dd>${tx(x.addr)}</dd><a class="btn b-ghost" href="${LINKS.route}" data-link="${LINKS.route}">${I("route","s")}${esc(x.route)}</a></div></div>
+  <div class="irow"><span class="ic">${I("clock")}</span><div><dt>${tx(x.hoursK)}</dt><dd>${tx(x.hours)}</dd></div></div>
+  <div class="irow"><span class="ic">${I("phone")}</span><div><dt>${tx(x.phoneK)}</dt><dd><a href="${LINKS.tel}">${esc(PHONE).replace(/ /g," ")}</a></dd></div></div>
+  <div class="irow"><span class="ic">${I("truck")}</span><div><dt>${tx(x.delivK)}</dt><dd>${tx(x.deliv)}</dd></div></div>
+ </dl></div>
+ <figure class="office"><img src="${A("a/office.jpg")}" alt="${esc(x.officeAlt)}" width="720" height="1280" loading="lazy"><figcaption>${tx(x.officeCap)}</figcaption></figure></div></div>`},
+card(){let hid=false;try{hid=localStorage.getItem("pk_edhint")==="1"}catch(e){}return `<div class="edbar"${hid?" hidden":""}><div class="wrap"><span class="ic">${I("card","s")}</span><p data-edhint>${t().edHint}</p><button type="button" class="edx" data-edx aria-label="${esc(t().close)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><iframe class="ed" src="${EDITOR}?lang=${S.lang}&embed=1" title="${esc(t().card)}"></iframe>`},
+cart(){const x=t();const ids=Object.keys(S.cart.items).filter(k=>S.cart.items[k]>0);const has=ids.length||S.cart.card;
+ if(!has)return `<div class="wrap">${SH("cart")}<div class="empty"><span class="ic">${I("bag")}</span><h2 class="h2">${tx(x.emptyH)}</h2><p class="p">${tx(x.empty)}</p><div class="cta2"><button class="btn b-gold" data-go="cat">${esc(x.goCat)}${I("arrow","s")}</button><button class="btn b-line" data-go="card">${I("card","s")}${esc(x.goCard)}</button></div></div></div>`;
+ const share=W&&W.requestContact?`<button class="btn b-line full share" data-share="1">${I("tg","s")}${esc(x.share)}</button>`:"";
+ return `<div class="wrap">${SH("cart")}<div class="cgrid2"><div>
+  <section class="panel"><h2 class="k">${tx(x.itemsK)}</h2><ul class="ilist">${ids.map(id=>`<li class="ci"><img src="${esc(A("a/"+imgOf(id)+".jpg"))}" alt="" width="64" height="80"><div><h3>${tx(name(id))}</h3><small>${tx(id[0]==="c"?x.kCat:x.kWork)}</small><div class="ctl"><div data-slot="${id}" data-sm="1">${stepper(id,0,1)}</div><button class="rm" data-rm="${id}" aria-label="${esc(x.remove+": "+name(id))}">${I("trash","s")}<span>${esc(x.remove)}</span></button></div></div></li>`).join("")}</ul>
+  ${S.cart.card?`<div class="cardbox"><span class="ic">${I("card")}</span><div><h3 class="h3" style="font-size:20px">${tx(x.cardFrom)}</h3><p>${esc(S.cart.card)}</p><div class="ctl2"><button class="rm" data-go="card">${I("card","s")}${esc(x.edit)}</button><button class="rm" data-dropcard="1">${I("trash","s")}${esc(x.remove)}</button></div></div></div>`:""}</section>
+  <section class="panel"><label class="fl" for="cm">${tx(x.comment)}</label><textarea class="field" id="cm" rows="4" maxlength="1500" placeholder="${esc(x.commentPh)}">${esc(S.cart.comment||"")}</textarea>
+   <p class="fl" style="margin-top:24px" id="flb">${tx(x.files)}</p><p class="hint">${tx(x.filesHint)}</p>
+   <input class="vh" id="fi" type="file" accept="image/*,.pdf,.ai,.eps,.svg,.cdr,.psd" multiple aria-labelledby="flb"><label class="btn b-line full drop" for="fi">${I("clip","s")}${esc(x.attach)}</label>
+   <ul class="flist">${S.files.map((f,i)=>`<li>${I("file","s")}<span title="${esc(f.name)}">${esc(f.name)}</span><small>${kb(f.size)}</small><button data-dropfile="${i}" aria-label="${esc(x.remove+": "+f.name)}">${I("x","s")}</button></li>`).join("")}</ul></section>
+ </div><aside class="side panel"><h2 class="k">${tx(x.sumK)}</h2><dl class="sum"><div><dt>${tx(x.sumItems)}</dt><dd>${positions()}</dd></div><div><dt>${tx(x.sumPcs)}</dt><dd>${count()}</dd></div></dl><p class="hint">${tx(x.sumNote)}</p>
+  <label class="fl" for="ph">${tx(x.phone)}</label><input class="field" id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="${esc(x.phonePh)}" value="${esc(S.phone)}" aria-describedby="phh"${S.errField==="ph"?' aria-invalid="true"':""}><p class="hint fhint" id="phh">${tx(x.phoneHint)}</p>${share}
+  <div class="alert" id="cerr" role="alert"${S.err?"":" hidden"}>${S.err?I("alert","s")+`<span>${tx(S.err)}</span>`:""}</div>
+  <button class="btn b-gold full sendb" id="send"${S.sending?" disabled":""}>${S.sending?`<span class="spin"></span>${esc(x.sending)}`:esc(x.send)}</button>${W?"":`<p class="hint pnote">${tx(x.preview)}</p>`}
+ </aside></div></div>`},
+done(){const x=t();return `<div class="wrap"><div class="done"><span class="ok">${I("check")}</span><p class="k">${tx(x.doneK)}</p><h1 class="h1">${tx(x.doneT[0])} <em>${tx(x.doneT[1])}</em></h1><p class="lead">${tx(x.doneP)}</p><div class="cta2"><button class="btn b-gold" data-go="home">${esc(x.toMenu)}</button><button class="btn b-line" data-go="cat">${esc(x.goCat)}</button></div></div></div>`}
+};
+
+/* ---------- Каркас ---------- */
+const NAV=["cat","works","card","how","faq","cont"];
+const TABS=[["home","home","tHome"],["cat","grid","tCat"],["works","img","tWorks"],["card","card","tEd"],["cart","bag","tCart"],["cont","pin","tCont"]];
+const cur=()=>S.stack[S.stack.length-1];
+function chrome(){const x=t(),c=cur(),n=count();
+ $("#top").innerHTML=`<div class="wrap topin">${!W&&c!=="home"?`<button class="ib backb" data-back="1" aria-label="${esc(x.back)}">${I("cl")}</button>`:""}<a class="brand" href="#home" data-tab="home" aria-label="Podarkachi, ${esc(x.home)}"><img src="${A("a/Pod_znak_dark.svg")}" alt="" width="38" height="38"><span>Podarkachi</span></a>
+ <nav class="dnav" aria-label="${esc(x.navL)}">${NAV.map(v=>`<a href="#${v}" data-tab="${v}"${c===v?' aria-current="page"':""}>${esc(x[v])}</a>`).join("")}</nav>
+ <div class="tr"><div class="lg" role="group" aria-label="${esc(x.langL)}">${["ru","uz","en"].map(l=>`<button data-lang="${l}" aria-pressed="${l===S.lang}" lang="${l}">${l.toUpperCase()}</button>`).join("")}</div>
+ <button class="ib cartb" data-tab="cart" aria-label="${esc(x.cart+(n?": "+n:""))}"${c==="cart"?' aria-current="page"':""}>${I("bag")}${n?`<i class="badge">${n}</i>`:""}</button>
+ <a class="btn b-gold tgb" href="${LINKS.tg}" data-link="${LINKS.tg}" aria-label="Telegram">${I("tg","s")}<span>${esc(x.bTg)}</span></a></div></div>`;
+ $("#tabs").setAttribute("aria-label",x.navL);
+ $("#tabs").innerHTML=TABS.map(([v,ic,l])=>`<button data-tab="${v}"${c===v?' aria-current="page"':""}>${I(ic)}<span>${esc(x[l])}</span>${v==="cart"&&n?`<i class="badge">${n}</i>`:""}</button>`).join("");
+ $("#foot").innerHTML=`<div class="wrap footin"><a class="brand" href="#home" data-tab="home"><img src="${A("a/Pod_znak_dark.svg")}" alt="" width="34" height="34"><span>Podarkachi</span></a><p>${tx(x.foot)}</p><nav aria-label="${esc(x.cont)}"><a href="${LINKS.tel}">${esc(PHONE).replace(/ /g," ")}</a><a href="${LINKS.tg}" data-link="${LINKS.tg}">Telegram</a><a href="${LINKS.wa}" data-link="${LINKS.wa}">WhatsApp</a><a href="${LINKS.ig}" data-link="${LINKS.ig}">Instagram</a><a href="#about" data-tab="about">${esc(x.about)}</a></nav></div>`;
+ const fb=$("#fab");fb.innerHTML=I("bag")+(n?`<i class="badge">${n>999?"999+":n}</i>`:"");fb.setAttribute("aria-label",x.cart+(n?": "+n:""));fb.hidden=!n||c==="cart"||c==="done"||c==="card";
+ document.title=c==="home"?"Podarkachi":`${x[c]} · Podarkachi`;
+ document.body.classList.toggle("ed-mode",c==="card");
+ try{(S.stack.length>1||S.viewer)?W.BackButton.show():W.BackButton.hide()}catch(e){}}
+
+const app=$("#app");const cache={};const DYN=new Set(["cart","done"]);
+function build(v){const el=document.createElement("section");el.className="scr";el.dataset.v=v;el.dataset.lang=S.lang;el.innerHTML=V[v]();app.appendChild(el);cache[v]=el;return el}
+function show(v,dir,keepScroll){
+ let el=cache[v];
+ if(!el||(v!=="card"&&(el.dataset.lang!==S.lang||DYN.has(v)))){if(el)el.remove();el=build(v)}
+ app.querySelectorAll(".scr.on").forEach(s=>{if(s!==el)s.classList.remove("on","in","bk")});
+ el.classList.remove("in","bk");el.classList.add("on");
+ if(dir){void el.offsetWidth;el.classList.add(dir<0?"bk":"in")}
+ if(!keepScroll)window.scrollTo(0,0);
+ chrome();if(v==="card")fitEditor();
+}
+function go(v,opt){if(!V[v])return;if(v===cur()&&!opt){window.scrollTo({top:0,behavior:"smooth"});return}
+ if(v==="home")S.stack=["home"];else if(opt&&opt.root)S.stack=["home",v];else S.stack.push(v);
+ try{history.pushState({stack:S.stack.slice()},"",HU(v))}catch(e){}
+ show(v,1)}
+function back(){if(S.viewer)return viewer(null);if(S.stack.length>1){try{history.back()}catch(e){S.stack.pop();show(cur(),-1)}}}
+window.addEventListener("popstate",e=>{if(S.viewer)viewer(null,true);const st=e.state&&e.state.stack;const prev=S.stack.length;
+ const hh=(location.hash||"").slice(1);S.stack=Array.isArray(st)&&st.every(r=>ROUTES.includes(r))?st.slice():(ROUTES.includes(hh)&&hh!=="home"?["home",hh]:["home"]);if(cur()==="done"&&!S.doneOk)S.stack=["home"];show(cur(),S.stack.length<prev?-1:1)});
+
+function refreshSlots(){document.querySelectorAll("[data-slot]").forEach(s=>{const id=s.dataset.slot;if(s.contains(document.activeElement)&&document.activeElement.dataset.qin)return;s.innerHTML=stepper(id,s.dataset.label,s.dataset.sm)});chrome();
+ document.querySelectorAll(".badge").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")});
+ if(cache.works&&cur()!=="works"){cache.works.remove();delete cache.works}
+ const sum=document.querySelector(".scr.on .sum");if(sum&&cur()==="cart"){sum.querySelectorAll("dd")[0].textContent=positions();sum.querySelectorAll("dd")[1].textContent=count()}}
+function open(url){try{if(!W)throw 0;if(url.indexOf("t.me/")>=0)W.openTelegramLink(url);else W.openLink(url)}catch(e){window.open(url,"_blank","noopener")}}
+
+/* Просмотр фото */
+let lastFocus=null;
+function viewer(o,silent){const v=$("#viewer");const x=t();
+ if(!o){if(!S.viewer)return;S.viewer=null;v.classList.remove("on");document.documentElement.classList.remove("lock");v.innerHTML="";chrome();if(lastFocus&&!silent)try{lastFocus.focus()}catch(e){}return}
+ if(!S.viewer)lastFocus=document.activeElement;S.viewer=o;
+ const it=o.list[o.i],multi=o.list.length>1;
+ v.setAttribute("aria-label",it.cap);
+ v.innerHTML=`<div class="vtop"><span>${multi?`${o.i+1} / ${o.list.length}`:""}</span><button class="ib" data-vclose="1" aria-label="${esc(x.close)}">${I("x")}</button></div>
+ <div class="vimg">${multi?`<button class="vnav p" data-vnav="-1" aria-label="${esc(x.prev)}">${I("cl")}</button>`:""}<img src="${esc(it.src)}" alt="${esc(it.cap)}">${multi?`<button class="vnav n" data-vnav="1" aria-label="${esc(x.next)}">${I("cr")}</button>`:""}</div>
+ <div class="vbot"><h3 id="vcap">${tx(it.cap)}</h3>${it.id||multi?`<div class="vact">${multi?`<button class="ib vm" data-vnav="-1" aria-label="${esc(x.prev)}">${I("cl")}</button>`:""}${it.id?`<div class="slot" data-slot="${it.id}" data-label="${esc(x.want)}">${stepper(it.id,x.want)}</div>`:""}${multi?`<button class="ib vm" data-vnav="1" aria-label="${esc(x.next)}">${I("cr")}</button>`:""}</div>`:""}</div>`;
+ v.classList.add("on");document.documentElement.classList.add("lock");chrome();
+ const c=v.querySelector("[data-vclose]");if(c)c.focus({preventScroll:true})}
+const worksList=()=>DATA.WORKS.map((w,i)=>({src:A("a/"+w+".jpg"),cap:D().names.w[i],id:"w"+(i+1)}));
+let tx0=null;
+$("#viewer").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
+$("#viewer").addEventListener("touchend",e=>{if(tx0===null||!S.viewer||S.viewer.list.length<2)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>50)vnav(dx<0?1:-1)});
+function vnav(d){const o=S.viewer;viewer({list:o.list,i:(o.i+d+o.list.length)%o.list.length})}
+document.addEventListener("keydown",e=>{if(!S.viewer)return;if(e.key==="Escape")viewer(null);else if(e.key==="ArrowRight")vnav(1);else if(e.key==="ArrowLeft")vnav(-1);
+ else if(e.key==="Tab"){const f=[...$("#viewer").querySelectorAll("button")];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* Язык: меняется на месте, состояние сохраняется */
+function setLang(l){if(!T[l]||l===S.lang)return;S.lang=l;store.set("lang",l);document.documentElement.lang=l;const y=window.scrollY;
+ const open=[...document.querySelectorAll(".scr.on .qa.open")].map(q=>q.id);
+ Object.keys(cache).forEach(k=>{if(k!=="card"){cache[k].remove();delete cache[k]}});
+ if(cache.card){const h=cache.card.querySelector("[data-edhint]");if(h)h.innerHTML=t().edHint;const f=cache.card.querySelector("iframe");try{f.contentWindow.postMessage({type:"pk-lang",lang:l},"*")}catch(e){}f.title=t().card;cache.card.dataset.lang=l}
+ show(cur(),0,true);open.forEach(id=>{const q=document.getElementById(id);if(q)toggleQa(q,true)});window.scrollTo(0,y);
+ if(S.viewer){const o=S.viewer;if(o.list[0]&&o.list[0].id)viewer({list:worksList(),i:o.i});else viewer({list:[{src:o.list[0].src,cap:t().certCap}],i:0})}}
+
+function toggleQa(q,force){const on=force!==undefined?force:!q.classList.contains("open");q.classList.toggle("open",on);q.querySelector(".qb").setAttribute("aria-expanded",on)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-edx]");if(!b)return;const bar=b.closest(".edbar");if(bar)bar.hidden=true;try{localStorage.setItem("pk_edhint","1")}catch(x){}fitEditor()});
+function fitEditor(){const f=cache.card&&cache.card.querySelector("iframe");if(!f||cur()!=="card")return;const bar=cache.card.querySelector(".edbar");
+ const top=$("#top").getBoundingClientRect().height,tabs=getComputedStyle($("#tabs")).display==="none"?0:$("#tabs").getBoundingClientRect().height;
+ f.style.height=Math.max(420,window.innerHeight-top-tabs-(bar?bar.offsetHeight:0))+"px"}
+window.addEventListener("resize",fitEditor);
+
+/* ---------- События ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+ if(d.link){e.preventDefault();open(d.link);return}
+ if(d.lang){return setLang(d.lang)}
+ if(d.tab){e.preventDefault();const v=d.tab;if(v==="home")return go("home");if(v===cur())return window.scrollTo({top:0,behavior:"smooth"});return go(v,{root:true})}
+ if(d.go){if(d.go==="home")return go("home");return go(d.go)}
+ if(d.back)return back();
+ if(d.cat){go("cat");requestAnimationFrame(()=>{const p=document.getElementById("p-"+d.cat);if(p){p.scrollIntoView({block:"center"});p.classList.add("hl");setTimeout(()=>p.classList.remove("hl"),1400)}});return}
+ if(d.inc){if(!valid(d.inc))return;S.cart.items[d.inc]=Math.min(9999,(S.cart.items[d.inc]||0)+1);save();if(d.first)toast(t().added);haptic("impactOccurred","light");return refreshSlots()}
+ if(d.dec){const q=(S.cart.items[d.dec]||0)-1;if(q>0)S.cart.items[d.dec]=q;else delete S.cart.items[d.dec];save();haptic("impactOccurred","light");if(cur()==="cart"&&q<=0)return show("cart",0,true);return refreshSlots()}
+ if(d.rm){delete S.cart.items[d.rm];save();haptic("impactOccurred","light");return show("cart",0,true)}
+ if(d.view)return viewer({list:worksList(),i:+d.view});
+ if(d.cert)return viewer({list:[{src:A("img/cert_doc.jpg"),cap:t().certCap}],i:0});
+ if(d.vclose)return viewer(null);
+ if(d.vnav)return vnav(+d.vnav);
+ if(d.qa){const q=b.closest(".qa");return toggleQa(q)}
+ if(d.dropcard){S.cart.card="";save();return show("cart",0,true)}
+ if(d.dropfile){S.files.splice(+d.dropfile,1);return show("cart",0,true)}
+ if(d.share){try{W.requestContact((ok,r)=>{const c=r&&r.responseUnsafe&&r.responseUnsafe.contact;if(c&&c.phone_number){S.phone=(String(c.phone_number)[0]==="+"?"":"+")+String(c.phone_number).replace(/[^\d+]/g,"");store.set("phone",S.phone);S.err="";S.errField="";const p=$("#ph");if(p){p.value=S.phone;p.removeAttribute("aria-invalid")}const a=$("#cerr");if(a){a.hidden=true;a.innerHTML=""}}})}catch(x){}return}
+ if(b.id==="send")return submit();
+});
+function setQty(el,commit){const id=el.dataset.qin;if(!valid(id))return;const v=el.value.replace(/\D/g,"").slice(0,4);if(v!==el.value)el.value=v;const n=Math.min(9999,parseInt(v||"0",10)||0);
+ if(n>0){S.cart.items[id]=n;save();if(commit){el.value=n;refreshSlots()}else{chrome();const sum=document.querySelector(".scr.on .sum");if(sum&&cur()==="cart"){const dd=sum.querySelectorAll("dd");dd[0].textContent=positions();dd[1].textContent=count()}}}
+ else if(commit){delete S.cart.items[id];save();if(cur()==="cart")return show("cart",0,true);refreshSlots()}}
+document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.qin)setTimeout(()=>setQty(e.target,true),0)});
+document.addEventListener("keydown",e=>{if(e.target.dataset&&e.target.dataset.qin&&e.key==="Enter"){e.preventDefault();e.target.blur()}});
+document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.qin){e.target._sel=1;setTimeout(()=>{try{e.target.select()}catch(x){}},0)}});
+document.addEventListener("beforeinput",e=>{const el=e.target;if(el.dataset&&el.dataset.qin&&el._sel){el._sel=0;if(/^insert/.test(e.inputType||""))el.value=""}});
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.qin)return setQty(el,false);
+ if(el.id==="cm"){S.cart.comment=el.value.slice(0,1500);save()}
+ if(el.id==="ph"){const v=el.value.replace(/[^\d+()\s-]/g,"").slice(0,20);if(v!==el.value)el.value=v;S.phone=v;store.set("phone",v);if(S.err){S.err="";S.errField="";el.removeAttribute("aria-invalid");const a=$("#cerr");if(a){a.hidden=true;a.innerHTML=""}}}});
+document.addEventListener("change",e=>{if(e.target.id!=="fi")return;const x=t();const list=[...e.target.files];e.target.value="";let pending=0;
+ for(const f of list){if(S.files.length+pending>=5){toast(x.tooMany);break}
+  if(f.size>10*1024*1024){toast(x.tooBig+" "+f.name);continue}
+  pending++;const r=new FileReader();r.onload=()=>{S.files.push({name:String(f.name).slice(0,120),type:f.type||"application/octet-stream",size:f.size,data:String(r.result).split(",")[1]||""});if(--pending===0&&cur()==="cart")show("cart",0,true)};r.onerror=()=>{if(--pending===0&&cur()==="cart")show("cart",0,true)};r.readAsDataURL(f)}});
+window.addEventListener("message",e=>{const f=cache.card&&cache.card.querySelector("iframe");if(!f||e.source!==f.contentWindow)return;const m=e.data;
+ if(m&&m.type==="pk-card"){S.cart.card=String(m.text||"").slice(0,700);save();toast(t().added);haptic("notificationOccurred","success");go("cart",{root:true})}});
+
+function fail(msg,field){S.err=msg;S.errField=field||"";const a=$("#cerr");if(a){a.hidden=false;a.innerHTML=I("alert","s")+`<span>${tx(msg)}</span>`}
+ const p=$("#ph");if(p){if(field==="ph"){p.setAttribute("aria-invalid","true");p.focus()}else p.removeAttribute("aria-invalid")}haptic("notificationOccurred","error")}
+async function submit(){const x=t();if(S.sending)return;const user=W&&W.initDataUnsafe&&W.initDataUnsafe.user;const phone=(S.phone||"").trim();const digits=phone.replace(/\D/g,"").length;
+ if(!phone&&!(user&&user.username))return fail(x.needPhone,"ph");
+ if(phone&&digits<9)return fail(x.badPhone,"ph");
+ S.err="";S.errField="";S.sending=true;const btn=$("#send");if(btn){btn.disabled=true;btn.innerHTML=`<span class="spin"></span>${esc(x.sending)}`}const a=$("#cerr");if(a){a.hidden=true;a.innerHTML=""}
+ const body={kind:"order",initData:W?W.initData:"",lang:S.lang,items:S.cart.items,names:Object.fromEntries(Object.keys(S.cart.items).map(k=>[k,k[0]==="c"?DATA.L.ru.names[k][0]:DATA.L.ru.names.w[+k.slice(1)-1]])),card:S.cart.card,comment:S.cart.comment||"",phone,files:S.files.map(f=>({name:f.name,type:f.type,data:f.data}))};
+ let ok=false;
+ if(!W||!API){await new Promise(r=>setTimeout(r,700));ok=true}
+ else{try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();ok=!!(j&&j.ok)}catch(err){ok=false}}
+ S.sending=false;
+ if(!ok){if(btn){btn.disabled=false;btn.textContent=x.send}return fail(x.err)}
+ S.cart={items:{},card:"",comment:""};S.files=[];save();haptic("notificationOccurred","success");S.doneOk=true;
+ S.stack=["home","done"];try{history.pushState({stack:S.stack.slice()},"",HU("done"))}catch(e){}show("done",1)}
+
+/* ---------- Старт ---------- */
+try{W.ready();W.expand();W.setHeaderColor("#1C1C1F");W.setBackgroundColor("#1C1C1F");try{W.setBottomBarColor("#18181B")}catch(e){}W.BackButton.onClick(back);if(W.disableVerticalSwipes)W.disableVerticalSwipes()}catch(e){}
+document.documentElement.lang=S.lang;
+(function(){const h=(location.hash||"").slice(1),v=qs.get("v");let start=ROUTES.includes(v)?v:ROUTES.includes(h)?h:"home";if(start==="done")start="home";
+ try{history.replaceState({stack:["home"]},"",HU("home"))}catch(e){}
+ if(start!=="home"){S.stack=["home",start];try{history.pushState({stack:S.stack.slice()},"",HU(start))}catch(e){}}
+ show(start,0)})();
+</script>
+<script>(function(){function go(){[].forEach.call(document.querySelectorAll("video.av"),function(x){x.muted=true;if(x.paused){var p=x.play();if(p&&p.catch)p.catch(function(){})}})}new MutationObserver(go).observe(document.body,{childList:true,subtree:true});["touchstart","click"].forEach(function(t){addEventListener(t,go,{passive:true})});go()})();</script></body>
+</html>

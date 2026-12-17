@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podarkachi: лазерная гравировка и подарки с душой</title>
+<meta name="description" content="Podarkachi: лазерная гравировка в Намангане. Часы, таблички, эмблемы и подарочные наборы с вашим логотипом или именем.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Podarkachi: лазерная гравировка и подарки с душой">
+<meta property="og:description" content="Podarkachi: лазерная гравировка в Намангане. Часы, таблички, эмблемы и подарочные наборы с вашим логотипом или именем.">
+<meta property="og:image" content="a/og.jpg">
+<meta name="theme-color" content="#17110D">
+<link rel="icon" href="a/Pod_mikro_dark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Cormorant";src:url(f/cl5.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+2010-205E}
+@font-face{font-family:"Cormorant";src:url(f/cc5.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:"Nunito";src:url(f/nul.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+2010-205E,U+2192}
+@font-face{font-family:"Nunito";src:url(f/nuc.ttf) format("truetype");font-weight:500;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:"Nunito";src:url(f/nbl.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-024F,U+2010-205E,U+2192}
+@font-face{font-family:"Nunito";src:url(f/nbc.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:"Playfair";src:url(f/pil.ttf) format("truetype");font-style:italic;font-display:swap;unicode-range:U+0000-024F,U+2010-205E}
+@font-face{font-family:"Playfair";src:url(f/pic.ttf) format("truetype");font-style:italic;font-display:swap;unicode-range:U+0400-04FF}
+:root{--wal:#17110D;--wal2:#221912;--ivory:#EDE6D8;--ivory2:#C4BBAA;--gold:#C9A45C;--gold2:#E2C484;--line:rgba(201,164,92,.3);--head:"Cormorant",Georgia,serif;--body:"Nunito",system-ui,sans-serif;--call:"Playfair",Georgia,serif;--pad:clamp(20px,4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a,button,summary,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,164,92,.18)}
+body{margin:0;background:var(--wal) url(a/walnut.jpg) center/cover fixed;color:var(--ivory);font:500 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;font:800 16px/1 var(--body);text-decoration:none;border:1px solid var(--gold);cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn.gold{background:var(--gold);color:#1C1C1F}.btn.gold:hover{background:var(--gold2)}
+.btn.line{color:var(--ivory);background:rgba(23,17,13,.35)}.btn.line:hover{background:rgba(201,164,92,.18)}
+.btn:active{transform:translateY(1px)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);height:84px;padding:0 var(--pad);background:linear-gradient(rgba(23,17,13,.82),rgba(23,17,13,0));transition:background .3s}
+header.solid{background:rgba(18,13,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.stage{scroll-margin-top:96px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
+.logo img{width:54px;height:54px}
+.logo span{font:500 34px/1 var(--head);color:var(--gold);letter-spacing:.01em}
+nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+nav a{white-space:nowrap;text-decoration:none;font-size:15.5px;line-height:1;color:var(--ivory2);padding:8px 0;transition:color .2s}
+nav a:hover{color:var(--ivory)}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+nav a.act{color:var(--ivory)}
+.navbtn{display:none;flex:none;align-items:center;gap:7px;height:46px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(23,17,13,.6);color:var(--ivory2);font:800 13px/1 var(--body);letter-spacing:.06em;cursor:pointer}
+.navbtn b{font:inherit;color:var(--gold)}
+.navbtn{font-variant-numeric:tabular-nums lining-nums;font-size:14px}
+.navbtn i{position:relative;width:16px;height:12px;margin-left:5px;border-top:1.5px solid var(--ivory);border-bottom:1.5px solid var(--ivory)}
+.navbtn i:before{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-.75px;border-top:1.5px solid var(--ivory)}
+.sheet{position:fixed;z-index:25;top:92px;right:var(--pad);width:min(330px,calc(100vw - var(--pad)*2));padding:14px 18px 18px;border-radius:20px;border:1px solid var(--line);background:#1B140F;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:sheet .25s cubic-bezier(.2,.7,.2,1)}
+.sheet[hidden]{display:none}
+@keyframes sheet{from{opacity:0;transform:translateY(-8px)}}
+.sheet .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 6px}
+.sheet p{margin:0;font:800 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--ivory2)}
+.sheet a:not(.btn){display:flex;align-items:baseline;gap:14px;min-height:50px;padding:13px 0;border-bottom:1px solid rgba(201,164,92,.16);text-decoration:none;font-size:17px;color:var(--ivory)}
+.sheet a:not(.btn) b{font:800 14px/1 var(--body);letter-spacing:.06em;font-variant-numeric:tabular-nums lining-nums;color:var(--gold);min-width:26px}
+.sheet a.act{color:var(--gold2)}
+.sheet a.act:after{content:"";margin-left:auto;align-self:center;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,220,150,.8)}
+.sheet .srow{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:16px}
+.sheet .btn{width:100%;padding:0 12px;min-height:50px;font-size:15px}
+.sec,#catalog{scroll-margin-top:20px}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.hero .tx{display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 72px;position:relative;z-index:2}
+.kicker{margin:0;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hero .kicker{color:var(--ivory);white-space:nowrap}
+h1{margin:18px 0 26px;font-family:var(--head);font-weight:500;display:flex;flex-direction:column;align-items:flex-start;gap:.04em;--sub:clamp(36px,4.4vw,72px);font-size:var(--sub)}
+h1 .big{display:inline-block;white-space:nowrap;font-size:140px;line-height:.92;margin-left:-.03em}
+h1 em{display:inline-block;white-space:nowrap;font-family:var(--call);font-style:italic;font-weight:400;color:var(--gold);font-size:var(--sub);line-height:1.15}
+h1 .ch{display:inline-block;white-space:pre;will-change:transform,opacity}
+.pre h1 .ch{opacity:0}
+.lead{margin:0;font-size:clamp(17px,1.4vw,21px);color:var(--ivory);max-width:34em}
+.lead b{font-weight:800;color:var(--ivory)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.photo{position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--wal) 0,rgba(23,17,13,.55) 16%,rgba(23,17,13,0) 42%),linear-gradient(rgba(23,17,13,.5),rgba(23,17,13,0) 22%)}
+.photo figcaption{position:absolute;z-index:2;right:var(--pad);bottom:28px;font:400 italic 17px/1.3 var(--call);color:var(--ivory);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.he{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.ready .he{opacity:1;transform:none}
+.photo.he{transform:none;transition:opacity 1.2s}
+.logo img,.logo span{transition:opacity .25s}
+.pre .logo img,.pre .logo span{opacity:0}
+.scroll{position:absolute;left:var(--pad);bottom:26px;z-index:2;font:800 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory2);display:flex;align-items:center;gap:12px}
+.scroll i{display:block;width:1.5px;height:34px;background:linear-gradient(var(--gold),rgba(201,164,92,0));animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* pages lie on top of each other */
+.page{position:relative;background:var(--wal) url(a/walnut.jpg) center/cover}
+.page>.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5}
+@media (min-width:981px) and (min-height:680px){
+ .page{position:sticky;top:0;min-height:100vh;min-height:100svh;transform-origin:50% 0}
+ .page+.page{box-shadow:0 -30px 60px rgba(0,0,0,.55);border-top:1px solid var(--line)}
+}
+/* card builder */
+.build{position:relative;z-index:2;background:linear-gradient(var(--wal),#120D0A 22%,#120D0A 78%,var(--wal));display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding:110px var(--pad) 56px}
+.build:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 32% 52%,rgba(201,164,92,.16),transparent 70%);pointer-events:none}
+.stage{position:relative;display:grid;place-items:center;min-height:min(62vh,560px);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.card{position:relative;width:min(560px,100%);aspect-ratio:1.586;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,6deg));will-change:transform;container-type:inline-size}
+.face{position:absolute;inset:0;border-radius:4.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--m);color:var(--eng);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -2px 3px rgba(0,0,0,.35)}
+.face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.04) 1px 2px,transparent 2px 4px);mix-blend-mode:overlay}
+.face:after{content:"";position:absolute;inset:-20%;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.38) 48%,transparent 60%);transform:translateX(var(--sh,-40%));pointer-events:none}
+.back{transform:rotateY(180deg)}
+.card[data-m=gold]{--m:linear-gradient(115deg,#8F6F2C,#E6CB8A 28%,#B8924A 52%,#F0DCA6 74%,#9A7A36);--eng:#49350F;--lit:rgba(255,243,208,.55)}
+.card[data-m=silver]{--m:linear-gradient(115deg,#8B8E94,#ECEEF0 28%,#A9ADB3 52%,#F6F7F8 74%,#8A8D93);--eng:#2F3237;--lit:rgba(255,255,255,.7)}
+.card[data-m=black]{--m:linear-gradient(115deg,#0E0E10,#2C2C31 28%,#151517 52%,#35353B 74%,#0C0C0E);--eng:#D9D2C2;--lit:rgba(0,0,0,.8)}
+.art{position:absolute;left:50%;top:46%;height:calc(var(--sz,70)*1%);aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 .25cqw 0 var(--lit))}
+.art svg{width:100%;height:100%;display:block;overflow:visible}
+.burnline{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 14px 4px rgba(255,255,255,.9),0 0 40px 14px rgba(255,190,90,.7);opacity:0;z-index:3}
+.face.scan .burnline{animation:cscan .7s cubic-bezier(.4,.1,.3,1)}
+.face.scan .art{animation:creveal .7s cubic-bezier(.4,.1,.3,1)}
+@keyframes cscan{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes creveal{0%{clip-path:inset(-20% 120% -20% -20%)}100%{clip-path:inset(-20% -20% -20% -20%)}}
+.fbrand{position:absolute;left:0;right:0;bottom:6.5%;text-align:center;font:500 5.4cqw/1 var(--head);letter-spacing:.02em;text-shadow:0 .2cqw 0 var(--lit)}
+.fchip{position:absolute;right:6%;top:8%;width:9cqw;height:9cqw;opacity:.9}
+.back .num{position:absolute;left:8%;right:8%;top:36%;font:800 6.6cqw/1 var(--body);letter-spacing:.14em;white-space:nowrap;text-shadow:0 .22cqw 0 var(--lit)}
+.back .nm{position:absolute;left:8%;right:8%;top:57%;font:500 6.2cqw/1.05 var(--head);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .2cqw 0 var(--lit)}
+.back .meta{position:absolute;left:8%;bottom:10%;display:flex;gap:7cqw;font:800 3.1cqw/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 .16cqw 0 var(--lit)}
+.back .meta b{display:block;margin-top:1.3cqw;font-size:4.4cqw;letter-spacing:.1em}
+.back .bm{position:absolute;right:7%;bottom:9%;font:500 7cqw/1 var(--head);text-shadow:0 .2cqw 0 var(--lit)}
+.back .strip{position:absolute;left:0;right:0;top:11%;height:13%;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(0,0,0,.3),0 1px 0 var(--lit)}
+.hintrot{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:14px;color:var(--ivory2);opacity:0;transition:opacity .4s}
+.done .hintrot{opacity:1}
+.panel{position:relative;z-index:2;max-width:520px}
+.panel h2{margin:12px 0 10px;font:500 clamp(34px,4vw,60px)/1.05 var(--head)}
+.panel h2 em{display:block;font-family:var(--call);font-style:italic;font-weight:400;color:var(--gold)}
+.panel>p{margin:0 0 22px;color:var(--ivory2)}
+.fld{margin:0 0 18px;border:0;padding:0;min-width:0}
+.fld>label,.fld>legend{display:block;padding:0;margin:0 0 8px;font:800 14px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.fld input[type=text]{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(237,230,216,.06);color:var(--ivory);font:500 17px/1 var(--body)}
+.fld input[type=text]::placeholder{color:#A49C8E}
+.fld input[type=text]:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;border-color:var(--gold)}
+.tpl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tpl button{aspect-ratio:1;padding:14%;border-radius:14px;border:1px solid var(--line);background:rgba(237,230,216,.05);color:var(--ivory2);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.tpl button svg{width:100%;height:100%;display:block;overflow:visible}
+.tpl button:hover{color:var(--ivory);border-color:var(--gold)}
+.tpl button:last-child{color:var(--gold)}
+.tpl button[aria-pressed=true]{color:#1C1C1F;background:var(--gold);border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 26px;align-items:end}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,164,92,.3))}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,164,92,.3))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 12px 3px rgba(255,255,255,.8),0 0 26px 8px rgba(255,190,90,.6)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 12px 3px rgba(255,255,255,.8),0 0 26px 8px rgba(255,190,90,.6)}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--wal);outline:2px solid var(--gold)}
+.sw [data-m=gold]{background:linear-gradient(135deg,#8F6F2C,#F0DCA6,#9A7A36)}
+.sw [data-m=silver]{background:linear-gradient(135deg,#8B8E94,#F6F7F8,#8A8D93)}
+.sw [data-m=black]{background:linear-gradient(135deg,#0E0E10,#3a3a40,#0C0C0E)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.acts .after{display:none}
+.done .acts{justify-content:space-between;align-items:center;margin-top:26px}
+.done .acts .after{display:inline-flex}
+.acts .left{gap:10px}
+.acts .left .btn{min-height:48px;padding:0 20px;font-size:15px}
+.acts .big{min-height:72px;padding:0 54px;font-size:21px;box-shadow:0 0 0 6px rgba(201,164,92,.16),0 14px 34px rgba(0,0,0,.45)}
+.art .up{width:100%;height:100%;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.done .acts .before,.done .edit{display:none}
+.rough{margin:16px 0 0!important;font-size:14px;line-height:1.5;color:var(--ivory2)}
+.hold{display:none}
+@media (min-width:981px) and (min-height:680px){.hold{display:block;height:55vh}}
+.next{background:#1B140F;min-height:60vh;display:grid;place-items:center;text-align:center;padding:80px var(--pad)}
+.next p{color:var(--ivory2);max-width:30em;margin:0}
+
+/* catalog: the page is pinned, scrolling turns the carousel one full circle */
+.page.flow{position:relative;min-height:0;background:var(--wal)}
+.page.build{position:relative;top:auto!important}
+.page.build+.hold{display:none!important}
+#catalog{box-shadow:none!important;border-top:0!important;transform:none!important}
+.cat{--h:100vh}
+.catpin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);padding:0 var(--pad)}
+.cattx{align-self:center;padding:110px 0 60px}
+.cattx h2,.sec h2{margin:12px 0 14px;font:500 clamp(40px,5vw,76px)/1.02 var(--head)}
+.cattx h2 em,.sec h2 em{font-family:var(--call);font-style:italic;font-weight:400;color:var(--gold)}
+.cattx p{margin:0 0 10px;color:var(--ivory2);max-width:26em}
+.prog{margin-top:30px;display:flex;align-items:center;gap:14px;font:800 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ivory2)}
+.prog i{position:relative;display:block;width:140px;height:2px;background:rgba(201,164,92,.25)}
+.prog i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--gold),#fff);box-shadow:0 0 10px rgba(255,220,150,.8)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.col{display:flex;flex-direction:column;gap:18px;will-change:transform}
+.pc{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#1E1611}
+.pc .ph{aspect-ratio:4/3;overflow:hidden;background:#2a1f17}
+.pc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pc:hover img{transform:scale(1.04)}.pc video{display:block;width:100%;height:100%;object-fit:cover}
+.pc .t{padding:16px 20px 18px}
+.pc h3{margin:0 0 4px;font:500 27px/1.1 var(--head)}
+.pc p{margin:0;font-size:15px;line-height:1.45;color:var(--ivory2)}
+.pc a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:var(--gold);font:800 15px/1 var(--body);text-decoration:none}
+.pc a:hover{color:var(--gold2)}
+@media (min-width:981px) and (min-height:680px){
+ .cat{height:calc(var(--h) + 125vh)}
+ .catpin{position:sticky;top:0;height:var(--h);overflow:hidden}
+ .cols{height:var(--h);-webkit-mask-image:linear-gradient(transparent 0,#000 16%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 16%,#000 86%,transparent 100%)}
+}
+@media not ((min-width:981px) and (min-height:680px)){
+ .catpin{grid-template-columns:minmax(0,1fr);padding-bottom:40px}
+ .cattx{padding:96px 0 6px}.prog{display:none}
+ .col .dup{display:none}
+ .cols{gap:12px}.col{gap:12px}
+ .pc .t{padding:12px 14px 14px}.pc h3{font-size:21px}.pc p{font-size:14px}
+}
+/* the rest: plain sections, solid colour, things only fade in */
+.sec{position:relative;z-index:2;background:var(--wal);padding:clamp(64px,9vw,130px) var(--pad)}
+.sec.alt{background:#1B140F}
+.sec .in{max-width:1500px;margin:0 auto}
+.sec .lead2{color:var(--ivory2);max-width:32em;margin:0 0 clamp(32px,4vw,56px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rv.on{opacity:1;transform:none}
+.works{display:flex;align-items:flex-start;gap:clamp(16px,3vw,48px)}
+.wcol{flex:1 1 0;min-width:0}
+.wk[hidden]{display:none}
+.wmore{margin:8px 0 0;text-align:center}
+.wmore[hidden]{display:none}
+.wk{break-inside:avoid;margin:0 0 clamp(28px,3.4vw,56px);display:block}
+.wk img{display:block;width:100%;height:auto;border-radius:6px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wkb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden}
+@media (hover:hover){.wkb:hover img{transform:scale(1.03)}}
+.wk figcaption{display:flex;gap:14px;align-items:baseline;padding:14px 0 0 0;margin-left:-2px}
+.wk figcaption b{font:500 30px/1 var(--head);color:var(--gold)}
+.wk figcaption span{font-size:17px;line-height:1.4;color:var(--ivory)}
+.wcol:nth-child(2){padding-top:clamp(0px,4vw,70px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.step{border-top:1px solid var(--gold);padding-top:20px}
+.step b{display:block;font:500 58px/1 var(--head);color:var(--gold)}
+.step h3{margin:10px 0 8px;font:500 29px/1.1 var(--head)}
+.step p{margin:0;color:var(--ivory2)}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px;padding:14px 0;font:500 clamp(22px,2.2vw,29px)/1.15 var(--head)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold2)}
+.faq summary:after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--gold),var(--gold)) 50%/100% 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) 50%/1.5px 100% no-repeat;transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0;color:var(--ivory2);padding:0 34px 20px 0;max-width:38em}
+.fin{background:radial-gradient(60% 70% at 50% 0%,rgba(201,164,92,.2),transparent 70%),#1B140F;border-top:1px solid var(--line)}
+footer{background:#120D0A;border-top:1px solid var(--line);padding:28px var(--pad) 40px;font-size:14.5px;color:var(--ivory2);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer a{color:var(--gold);text-decoration:none}
+footer .pod{font:500 1.5em/1 var(--head);color:var(--gold)}
+footer .fb{display:flex;align-items:baseline;gap:14px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:980px){.wcol:nth-child(2){padding-top:0}.wk figcaption{gap:10px}.wk figcaption b{font-size:24px}.wk figcaption span{font-size:14px}.steps,.faq{grid-template-columns:minmax(0,1fr)}footer{flex-direction:column;align-items:flex-start;gap:8px;padding:32px var(--pad) 44px;font-size:15.5px}footer .fb{flex-direction:column;gap:8px;margin-bottom:10px}footer .pod{font-size:2em}}
+
+/* language, phone, trust line, organizations, contacts, photo viewer, phone bar */
+.skipl{position:absolute;left:-999px;top:8px;z-index:200;background:var(--gold);color:#1C1C1F;padding:10px 16px;border-radius:8px;font-weight:800}
+.skipl:focus{left:12px}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:800 13px/1 var(--body);color:var(--ivory2);background:none;border:0;min-width:42px;height:38px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
+.lang button:hover{color:var(--ivory)}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1C1C1F}
+.soc{flex:none;display:flex;align-items:center;gap:2px;margin-left:-4px}.soc a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--gold);transition:color .2s,background-color .2s}.soc a:hover{color:var(--gold2);background:rgba(201,164,92,.1)}.soc a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.tel{flex:none;text-decoration:none;font:800 15.5px/1 var(--body);letter-spacing:.02em;color:var(--ivory);white-space:nowrap;padding:14px 0;font-variant-numeric:tabular-nums}
+.tel:hover{color:var(--gold2)}
+@media (max-width:1560px){header nav{display:none}.navbtn{display:inline-flex}}
+@media (max-width:1180px){.tel{display:none}}
+.trust{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15.5px;color:var(--ivory)}
+.lz li{position:relative;padding-left:2em}
+.lz li:before{content:"";position:absolute;left:0;top:calc(.8em - .75px);width:1em;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 70%);box-shadow:0 0 6px rgba(255,236,190,.6);transform-origin:left;transform:scaleX(0);transition:transform .35s ease-in var(--ld,0ms)}
+.lz li:after{content:"";position:absolute;left:1em;top:.3em;width:.5em;height:1em;box-sizing:border-box;border:1.5px solid var(--gold);border-right:0;border-radius:.5em 0 0 .5em;opacity:0;transform:scaleY(.3);transition:opacity .3s calc(var(--ld,0ms) + .3s),transform .3s calc(var(--ld,0ms) + .3s)}
+.lz li:nth-child(2){--ld:.18s}.lz li:nth-child(3){--ld:.36s}
+.ready .trust li:before,.on .lz li:before{transform:none}
+.ready .trust li:after,.on .lz li:after{opacity:1;transform:none}
+.ready .trust li{--ld:calc(1s + var(--n,0)*.18s)}
+.trust li:nth-child(2){--n:1}.trust li:nth-child(3){--n:2}
+.org{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center}
+.opic{border-radius:10px;overflow:hidden;aspect-ratio:4/5;max-height:76vh}
+.opic img{display:block;width:100%;height:100%;object-fit:cover}
+.otx h2{max-width:11em}
+.olist{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:12px;font-size:17px;color:var(--ivory)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-bottom:36px}
+.cc{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid var(--gold);color:var(--ivory2);font-size:16px}
+.cc .cl{font:800 14px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cc b{font:500 28px/1.15 var(--head);color:var(--ivory)}
+.cc a{display:inline-flex;align-items:center;min-height:44px;color:var(--ivory);text-decoration:none;font-size:18px}
+.cc a:hover{color:var(--gold2)}
+.cc .cbig{font:800 20px/1.2 var(--body);font-variant-numeric:tabular-nums}
+.crow{display:flex;flex-wrap:wrap;gap:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:94vh;color:var(--ivory);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(10,7,5,.92)}
+dialog[open]{animation:lb .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes lb{from{opacity:0;transform:scale(.96)}}
+dialog img{display:block;max-width:100%;max-height:72vh;border-radius:10px;margin:0 auto}
+dialog p{text-align:center;margin:12px 0 0;font-size:16px}
+dialog .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:14px}
+dialog .btn{min-height:48px;width:auto}
+dialog .ar{width:48px;padding:0;font-size:20px}
+#bar{display:none}
+.back .bname{position:absolute;left:8%;right:8%;top:22%;font:500 9cqw/1.05 var(--head);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-shadow:0 .2cqw 0 var(--lit)}
+.back .brole{position:absolute;left:8%;right:8%;top:40%;font:800 3.3cqw/1 var(--body);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 .16cqw 0 var(--lit)}
+.back .bline{position:absolute;left:8%;top:52%;width:14%;height:.4cqw;background:currentColor;opacity:.75}
+.back .bphone{position:absolute;left:8%;bottom:10.5%;font:800 4.5cqw/1 var(--body);letter-spacing:.08em;font-variant-numeric:tabular-nums;text-shadow:0 .18cqw 0 var(--lit)}
+@media (max-width:980px){
+ .trust{flex-direction:column;gap:8px;margin-top:24px}
+ .org,.cgrid{grid-template-columns:minmax(0,1fr)}
+ .cgrid{gap:22px}
+ .opic{aspect-ratio:4/3;max-height:none}
+ .crow .btn{width:100%}
+ dialog .btn.gold{order:-1;flex:1 1 100%}
+ #bar{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:18;padding:10px var(--pad) max(10px,env(safe-area-inset-bottom));background:rgba(18,13,10,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ #bar.on{transform:none}
+ #bar .btn{width:100%;min-height:50px;padding:0 10px;font-size:15px}
+}
+
+@media (min-width:981px){.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
+.lslot{position:relative;display:grid;place-items:center;padding:110px 28px 60px 0;background:radial-gradient(52% 46% at 50% 50%,rgba(201,164,92,.16),rgba(201,164,92,0) 70%)}
+#logoSlot{width:min(100%,900px);aspect-ratio:620/418}
+#flyLogo{position:fixed;left:0;top:0;width:620px;height:auto;max-width:none;transform-origin:0 0;z-index:21;pointer-events:none;will-change:transform}
+.pre #flyLogo{opacity:0}
+header .logo{opacity:0}
+@media (max-width:980px){.lslot{order:-1;flex:none;height:42vh;height:42svh;padding:92px var(--pad) 6px}#logoSlot{height:100%;width:auto;max-width:100%}}
+.cgrid{gap:0 clamp(14px,2vw,28px)!important;margin-bottom:40px}
+.ci{display:flex;flex-direction:column;gap:10px;padding:20px 0 26px;border-top:1px solid var(--line);min-width:0}
+.ci:nth-child(-n+4){border-top-color:var(--gold)}
+.ci .cl{font:800 14px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ci .cv{font:700 18px/1.35 var(--body);color:var(--ivory);text-decoration:none;overflow-wrap:anywhere}
+.ci a.cv{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;align-self:flex-start}
+.ci a.cv:hover{color:var(--gold2)}
+.ci a.cv{color:var(--ivory)}
+@media (max-width:980px){.cgrid{grid-template-columns:minmax(0,1fr)!important}.ci{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;min-height:60px}.ci .cl{flex:none;max-width:42%;line-height:1.3}.ci .cv{text-align:right;font-size:16.5px}.ci a.cv{margin:0;align-self:center;justify-content:flex-end}.ci:nth-child(-n+4){border-top-color:var(--line)}.ci:first-child{border-top-color:var(--gold)}}
+.legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-top:18px;margin-top:6px;border-top:1px solid var(--line);font-size:14px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.onote{margin:22px 0 0;font-size:14px;color:var(--ivory2)}
+@media (max-width:980px){.legal{flex-direction:column;gap:8px}}
+/* live map with the brand pin */
+.map{position:relative;height:clamp(340px,50vh,500px);margin:0 0 36px;border-radius:10px;overflow:hidden;border:1px solid var(--line);isolation:isolate;background:#15100C;background-image:linear-gradient(rgba(201,164,92,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,92,.08) 1px,transparent 1px);background-size:64px 64px}
+.mtiles{position:absolute;inset:0;cursor:grab;filter:grayscale(1) invert(1) sepia(.5) brightness(1.3)}
+.mtiles.drag{cursor:grabbing}
+.mtiles img{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;opacity:0;transition:opacity .35s;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.mpin{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none}
+.mpin span{position:absolute;left:-31px;top:-72px;width:62px;height:62px;border-radius:50%;background:#1C1C1F;border:2px solid var(--gold);display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.6)}
+.mpin span img{width:36px;height:36px;display:block}
+.mpin b{position:absolute;left:-8px;top:-19px;width:16px;height:16px;background:#1C1C1F;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);border-radius:0 0 3px 0}
+.mpin i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:rgba(201,164,92,.5);animation:mpulse 2.6s ease-out infinite}
+@keyframes mpulse{from{transform:scale(.5);opacity:.8}to{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mpin i{animation:none;opacity:.5}}
+.mcard{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;flex-direction:column;gap:6px;max-width:min(330px,calc(100% - 32px));padding:20px 22px;border-radius:10px;background:rgba(23,17,13,.93);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ivory2);font-size:15.5px}
+.mcard .cl{font:800 14px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mcard b{font:500 27px/1.15 var(--head);color:var(--ivory)}
+.mcard .btn{margin-top:12px;min-height:48px}
+.mzoom{position:absolute;right:14px;top:14px;z-index:3;display:grid;gap:6px}
+.mzoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:rgba(23,17,13,.93);color:var(--ivory);font:800 20px/1 var(--body);cursor:pointer;transition:color .2s,border-color .2s}
+.mzoom button:hover{border-color:var(--gold);color:var(--gold2)}
+.moff{position:absolute;left:14px;top:14px;z-index:3;margin:0;max-width:calc(100% - 86px);padding:10px 14px;border-radius:8px;background:rgba(23,17,13,.93);border:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ivory2)}
+.mattr{position:absolute;right:8px;bottom:6px;z-index:3;font-size:12px;color:var(--ivory2);text-decoration:none;background:rgba(23,17,13,.85);padding:3px 7px;border-radius:4px}
+@media (max-width:980px){.map{height:460px}.mcard{left:10px;right:10px;bottom:10px;max-width:none}.mattr{left:10px;top:10px;right:auto;bottom:auto}.moff{left:10px;top:42px}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+#intro .bgw{position:absolute;inset:0;background:var(--wal) url(a/walnut.jpg) center/cover;transition:opacity .9s ease}
+#intro .bgw:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 48%,rgba(0,0,0,0),rgba(0,0,0,.62))}
+#intro.go .bgw,#intro.go #fx{opacity:0}
+.plate{position:relative;width:45vw;min-width:270px}
+.plate svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 0 rgba(255,236,190,.18)) drop-shadow(0 -1px 1px rgba(0,0,0,.7))}
+.plate .pc{opacity:0;transition:opacity .5s}
+.plate .pc.on{opacity:1}
+.plate .tr{opacity:0;fill:none!important;stroke:#FFE9B0;stroke-width:1.6px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;transition:opacity .8s .1s}
+.plate .tr.live{opacity:1}
+.plate .tr.done{opacity:0}
+.plate .gone{opacity:0!important;transition:opacity .35s!important}
+#fx{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+.fly{position:fixed;left:0;top:0;z-index:101;transform-origin:0 0;pointer-events:none;will-change:transform}
+#skip{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:auto;background:rgba(23,17,13,.55);border:1px solid var(--line);color:var(--ivory2);font:800 14px/1 var(--body);height:44px;padding:0 22px;border-radius:999px;cursor:pointer}
+#skip:hover{color:var(--ivory);border-color:var(--gold)}
+#intro.go #skip{opacity:0}
+
+@media (max-width:980px){
+ header .btn,.tel,.hlang,.soc{display:none}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero{background:var(--wal);display:flex;flex-direction:column}
+ .photo{position:relative;order:-1;height:40vh;height:40svh;flex:none}
+ .photo img{object-position:50% 30%}
+ .photo:before{background:linear-gradient(rgba(23,17,13,.6),rgba(23,17,13,0) 34%,rgba(23,17,13,0) 62%,var(--wal))}
+ .hero .tx{justify-content:flex-start;padding:10px var(--pad) 84px}
+ .hero .kicker{font-size:min(3.6vw,14px);letter-spacing:.1em}
+ .lead{font-size:16.5px}
+ .scroll{display:none}
+ h1{--sub:min(9.4vw,52px)}
+ .photo figcaption{display:none}
+ .btn{width:100%}.cta{flex-direction:column}
+ .logo img{width:44px;height:44px}.logo span{font-size:28px}
+ .plate{width:86vw}
+ .build{grid-template-columns:minmax(0,1fr);padding:96px var(--pad) 48px}
+ .stage{min-height:0;padding:6px 0 30px;margin:0 0 6px}
+ .stage .card{width:75%}
+ .build{padding-top:104px}
+ .acts .btn{width:100%}
+ .done .acts{flex-direction:column-reverse;align-items:stretch}
+ .acts .left{display:none;flex-direction:column}
+ .done .acts .left{display:flex}
+}
+
+</style>
+</head>
+<body class="pre">
+<a class="skipl" href="#catalog" data-i="bCat">Смотреть каталог</a>
+<header>
+  <a class="logo" href="#top" aria-label="Podarkachi"><img id="hMark" src="a/Pod_znak_dark.svg" alt="" width="54" height="54"><span id="hWord" translate="no">Podarkachi</span></a>
+  <nav class="he" id="nav" data-il="navL" aria-label="Разделы сайта"><a href="#catalog" data-i="nCat">Каталог</a><a href="#works" data-i="nWorks">Работы</a><a href="#org" data-i="nOrg">Организациям</a><a href="#card" data-i="nCard">Своя гравировка</a><a href="#faq" data-i="nFaq">Вопросы</a><a href="#contacts" data-i="nCont">Контакты</a></nav>
+  <div class="hlang he"><div class="lang" role="group" data-il="langL" aria-label="Язык"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="uz" aria-pressed="false">UZ</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+  <a class="tel he" href="https://t.me/faya_design_bot">+998 00 000 00 00</a>
+  <a class="btn gold he" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" data-i="bTg">Написать в Telegram</a>
+  <div class="soc he"><a href="https://www.instagram.com/podarkachi" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/></svg></a><a href="https://t.me/faya_design_bot" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.5 21.5Z"/><path d="M9.3 8.2c.3-.5.8-.5 1.1-.1l.8 1.3c.2.4.1.8-.2 1.1l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.3-.3.7-.4 1.1-.2l1.3.8c.4.3.4.8-.1 1.1-.9.6-2.1.7-3.1.2a8.4 8.4 0 0 1-3.8-3.8c-.5-1-.4-2.2.2-3.1z" fill="currentColor" stroke="none"/></svg></a></div>
+  <button type="button" class="navbtn he" id="navBtn" aria-expanded="false" aria-controls="sheet" data-il="navL" aria-label="Разделы сайта"><b id="navNum">01</b><span>/ 08</span><i aria-hidden="true"></i></button>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <div class="shead"><p data-i="sheetT">Разделы</p><div class="lang" role="group" data-il="langL" aria-label="Язык"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="uz" aria-pressed="false">UZ</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+  <a href="#top"><b>01</b><span data-i="nTop">Главная</span></a><a href="#catalog"><b>02</b><span data-i="nCat">Каталог</span></a><a href="#works"><b>03</b><span data-i="nWorks">Работы</span></a><a href="#org"><b>04</b><span data-i="nOrg">Организациям</span></a><a href="#card"><b>05</b><span data-i="nCard">Своя гравировка</span></a><a href="#how"><b>06</b><span data-i="nHow">Как заказать</span></a><a href="#faq"><b>07</b><span data-i="nFaq">Вопросы</span></a><a href="#contacts"><b>08</b><span data-i="nCont">Контакты</span></a>
+  <div class="srow"><a class="btn line" href="https://t.me/faya_design_bot" data-i="bCall">Позвонить</a><a class="btn gold" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" data-i="bTg">Написать в Telegram</a></div>
+</div>
+<main>
+<div class="stack">
+<section class="page hero" id="top">
+  <div class="tx">
+    <p class="kicker he" data-i="hKick">Лазерная гравировка · Наманган</p>
+    <h1 id="hTitle" aria-label="Подарки, которые остаются"><span class="big" id="hBig" aria-hidden="true">Подарки,</span><em id="hSub" aria-hidden="true">которые остаются</em></h1>
+    <p class="lead he" style="--d:.15s" data-i="hLead">Заходите в нашу мастерскую. Часы, таблички, эмблемы и подарочные наборы с вашим логотипом или именем. Макет гравировки рисуем <b>бесплатно</b>.</p>
+    <div class="cta he" style="--d:.3s">
+      <a class="btn gold" href="#catalog" data-i="bCat">Смотреть каталог</a>
+      <a class="btn line" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" data-i="bTg">Написать в Telegram</a>
+    </div>
+    <ul class="trust lz he" style="--d:.45s"><li data-i="t1">3 года работы, более 1 000 заказов</li><li data-i="t2">Доставка по всему миру</li><li data-i="t3">От одного подарка до партии</li></ul>
+  </div>
+  <div class="lslot"><div id="logoSlot"></div></div>
+  <div class="scroll he" style="--d:.6s"><i></i><span data-i="scroll">Листайте вниз</span></div>
+  <div class="dim"></div>
+</section>
+
+<section class="page flow cat" id="catalog" aria-labelledby="cH">
+  <div class="catpin">
+    <div class="cattx">
+      <p class="kicker" data-i="cK">Каталог</p>
+      <h2 id="cH" data-i="cH">Что мы <em>гравируем</em></h2>
+      <p data-i="cP1">Цена договорная: она зависит от изделия и тиража.</p>
+      <p data-i="cP2">Штучный подарок и партия для компании считаются по-разному.</p>
+      <div class="prog"><i id="prog"></i><span data-i="cHint">Листайте, каталог прокрутится</span></div>
+    </div>
+    <div class="cols" id="cols"><div class="col"><article class="pc"><div class="ph"><video class="av" poster="a/n53.jpg" autoplay muted loop playsinline webkit-playsinline preload="metadata" width="800" height="600" aria-hidden="true"><source src="a/kb.mp4" type="video/mp4"></video></div><div class="t"><h3 data-i="c13h">Гравировка клавиатуры</h3><p data-i="c13p">Наносим кириллицу или любой алфавит на клавиши ноутбука. Буквы светятся вместе с подсветкой</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c13h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n16.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c1h">Часы с гравировкой</h3><p data-i="c1p">Логотип на циферблате, надпись на корпусе, пластина в шкатулке</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c1h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n04.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c2h">Таблички и бейджи</h3><p data-i="c2p">Для кабинетов, залов, столов и сотрудников</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c2h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n26.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c3h">Эмблемы и гербы</h3><p data-i="c3p">Резные изделия из стали для организаций</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c3h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n51.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c7h">Статуэтки, кубки и медали</h3><p data-i="c7p">Награды с гравировкой: кубки, медали, плакетки и статуэтки</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c7h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n27.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c9h">Шильдики и жетоны</h3><p data-i="c9p">Таблички для оборудования, бирки и жетоны с QR-кодом</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c9h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n49.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c11h">Брендовые часы</h3><p data-i="c11p">Оригинальные часы известных брендов с официальной гарантией и вашей гравировкой</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c11h" data-i="ask">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n53.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c13h">Гравировка клавиатуры</h3><p data-i="c13p">Наносим кириллицу или любой алфавит на клавиши ноутбука. Буквы светятся вместе с подсветкой</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c13h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n16.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c1h">Часы с гравировкой</h3><p data-i="c1p">Логотип на циферблате, надпись на корпусе, пластина в шкатулке</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c1h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n04.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c2h">Таблички и бейджи</h3><p data-i="c2p">Для кабинетов, залов, столов и сотрудников</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c2h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n26.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c3h">Эмблемы и гербы</h3><p data-i="c3p">Резные изделия из стали для организаций</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c3h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n51.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c7h">Статуэтки, кубки и медали</h3><p data-i="c7p">Награды с гравировкой: кубки, медали, плакетки и статуэтки</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c7h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n27.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c9h">Шильдики и жетоны</h3><p data-i="c9p">Таблички для оборудования, бирки и жетоны с QR-кодом</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c9h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n49.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c11h">Брендовые часы</h3><p data-i="c11p">Оригинальные часы известных брендов с официальной гарантией и вашей гравировкой</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c11h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article></div><div class="col"><article class="pc"><div class="ph"><img src="a/n41.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c4h">Ежедневники</h3><p data-i="c4p">С именем, должностью или логотипом на обложке</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c4h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n35.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c5h">Термосы и ручки</h3><p data-i="c5p">Имя или логотип на каждом изделии</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c5h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n19.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c6h">Подарочные наборы</h3><p data-i="c6p">Ежедневник, ручка, брелок и визитница в одном стиле</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c6h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n48.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c8h">Большие часы из стали</h3><p data-i="c8p">Часы из нержавеющей стали с логотипом, диаметром до 1 метра для больших помещений</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c8h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n05.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c10h">Сувениры и браслеты</h3><p data-i="c10p">Именные браслеты, футляры для часов, каллиграфия и сувенирные ножи</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c10h" data-i="ask">Узнать цену →</a></div></article><article class="pc"><div class="ph"><img src="a/n50.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c12h">Удостоверения к часам</h3><p data-i="c12p">Удостоверение к подарочным часам: имя получателя, фото часов и обложка с гербом</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c12h" data-i="ask">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n41.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c4h">Ежедневники</h3><p data-i="c4p">С именем, должностью или логотипом на обложке</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c4h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n35.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c5h">Термосы и ручки</h3><p data-i="c5p">Имя или логотип на каждом изделии</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c5h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n19.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c6h">Подарочные наборы</h3><p data-i="c6p">Ежедневник, ручка, брелок и визитница в одном стиле</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c6h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n48.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c8h">Большие часы из стали</h3><p data-i="c8p">Часы из нержавеющей стали с логотипом, диаметром до 1 метра для больших помещений</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c8h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n05.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c10h">Сувениры и браслеты</h3><p data-i="c10p">Именные браслеты, футляры для часов, каллиграфия и сувенирные ножи</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c10h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article><article class="pc dup" aria-hidden="true"><div class="ph"><img src="a/n50.jpg" alt="" loading="lazy" width="800" height="600"></div><div class="t"><h3 data-i="c12h">Удостоверения к часам</h3><p data-i="c12p">Удостоверение к подарочным часам: имя получателя, фото часов и обложка с гербом</p><a class="" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="c12h" data-i="ask" tabindex="-1">Узнать цену →</a></div></article></div></div>
+  </div>
+</section>
+</div>
+
+<section class="sec" id="works">
+  <div class="in">
+    <p class="kicker rv" data-i="wK">Наши работы</p>
+    <h2 class="rv" data-i="wH">Сделано в <em>мастерской</em></h2>
+    <p class="lead2 rv" data-i="wP">Реальные заказы: от одного подарка до партии для организации. Нажмите на фото, чтобы рассмотреть.</p>
+    <div class="works" id="worksEl"><figure class="wk rv" style="--d:0ms"><button type="button" class="wkb" data-n="0"><img src="a/n54.jpg" width="1100" height="825" alt="Кириллица на клавишах ноутбука" data-ia="g1" loading="lazy"></button><figcaption><b>01</b><span data-i="g1">Кириллица на клавишах ноутбука</span></figcaption></figure><figure class="wk rv" style="--d:90ms"><button type="button" class="wkb" data-n="1"><img src="a/n48.jpg" width="1100" height="825" alt="Часы из нержавеющей стали диаметром 1 метр" data-ia="g2" loading="lazy"></button><figcaption><b>02</b><span data-i="g2">Часы из нержавеющей стали диаметром 1 метр</span></figcaption></figure><figure class="wk rv" style="--d:180ms"><button type="button" class="wkb" data-n="2"><img src="a/n49.jpg" width="1100" height="825" alt="Брендовые часы с официальной гарантией" data-ia="g3" loading="lazy"></button><figcaption><b>03</b><span data-i="g3">Брендовые часы с официальной гарантией</span></figcaption></figure><figure class="wk rv" style="--d:0ms"><button type="button" class="wkb" data-n="3"><img src="a/n50.jpg" width="1100" height="825" alt="Удостоверение к подарочным часам" data-ia="g4" loading="lazy"></button><figcaption><b>04</b><span data-i="g4">Удостоверение к подарочным часам</span></figcaption></figure><figure class="wk rv" style="--d:90ms"><button type="button" class="wkb" data-n="4"><img src="a/n51.jpg" width="1100" height="825" alt="Наградная статуэтка с гербом" data-ia="g5" loading="lazy"></button><figcaption><b>05</b><span data-i="g5">Наградная статуэтка с гербом</span></figcaption></figure><figure class="wk rv" style="--d:180ms"><button type="button" class="wkb" data-n="5"><img src="a/n52.jpg" width="1100" height="825" alt="Термос с логотипом компании" data-ia="g6" loading="lazy"></button><figcaption><b>06</b><span data-i="g6">Термос с логотипом компании</span></figcaption></figure><figure class="wk rv" style="--d:0ms"><button type="button" class="wkb" data-n="6"><img src="a/n16.jpg" width="1100" height="825" alt="Часы с гербом на циферблате" data-ia="g7" loading="lazy"></button><figcaption><b>07</b><span data-i="g7">Часы с гербом на циферблате</span></figcaption></figure><figure class="wk rv" style="--d:90ms"><button type="button" class="wkb" data-n="7"><img src="a/n01.jpg" width="1100" height="825" alt="Женские часы в коробке с поздравлением" data-ia="g8" loading="lazy"></button><figcaption><b>08</b><span data-i="g8">Женские часы в коробке с поздравлением</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="8"><img src="a/n08.jpg" width="1100" height="825" alt="Часы в красных футлярах к 8 Марта" data-ia="g9" loading="lazy"></button><figcaption><b>09</b><span data-i="g9">Часы в красных футлярах к 8 Марта</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="9"><img src="a/n14.jpg" width="1100" height="825" alt="Часы в шкатулке ко Дню независимости" data-ia="g10" loading="lazy"></button><figcaption><b>10</b><span data-i="g10">Часы в шкатулке ко Дню независимости</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="10"><img src="a/n44.jpg" width="1100" height="825" alt="Часы с красным ремешком и именной пластиной" data-ia="g11" loading="lazy"></button><figcaption><b>11</b><span data-i="g11">Часы с красным ремешком и именной пластиной</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="11"><img src="a/n45.jpg" width="1100" height="825" alt="Часы в шкатулке с гербом" data-ia="g12" loading="lazy"></button><figcaption><b>12</b><span data-i="g12">Часы в шкатулке с гербом</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="12"><img src="a/n46.jpg" width="1100" height="825" alt="Часы в шкатулке с флажком организации" data-ia="g13" loading="lazy"></button><figcaption><b>13</b><span data-i="g13">Часы в шкатулке с флажком организации</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="13"><img src="a/n42.jpg" width="1100" height="825" alt="Партия часов в шкатулках" data-ia="g14" loading="lazy"></button><figcaption><b>14</b><span data-i="g14">Партия часов в шкатулках</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="14"><img src="a/n39.jpg" width="1100" height="825" alt="Ежедневник с золотой эмблемой и ручкой" data-ia="g15" loading="lazy"></button><figcaption><b>15</b><span data-i="g15">Ежедневник с золотой эмблемой и ручкой</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="15"><img src="a/n41.jpg" width="1100" height="825" alt="Ежедневник с гербом на обложке" data-ia="g16" loading="lazy"></button><figcaption><b>16</b><span data-i="g16">Ежедневник с гербом на обложке</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="16"><img src="a/n29.jpg" width="1100" height="825" alt="Именной ежедневник с ручкой" data-ia="g17" loading="lazy"></button><figcaption><b>17</b><span data-i="g17">Именной ежедневник с ручкой</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="17"><img src="a/n43.jpg" width="1100" height="825" alt="Именные ежедневники в коробках" data-ia="g18" loading="lazy"></button><figcaption><b>18</b><span data-i="g18">Именные ежедневники в коробках</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="18"><img src="a/n13.jpg" width="1100" height="825" alt="Ежедневники с золотым медальоном" data-ia="g19" loading="lazy"></button><figcaption><b>19</b><span data-i="g19">Ежедневники с золотым медальоном</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="19"><img src="a/n32.jpg" width="1100" height="825" alt="Ежедневники с логотипом компании" data-ia="g20" loading="lazy"></button><figcaption><b>20</b><span data-i="g20">Ежедневники с логотипом компании</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="20"><img src="a/n19.jpg" width="1100" height="825" alt="Именной подарочный набор" data-ia="g21" loading="lazy"></button><figcaption><b>21</b><span data-i="g21">Именной подарочный набор</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="21"><img src="a/n23.jpg" width="1100" height="825" alt="Подарочный набор с логотипом" data-ia="g22" loading="lazy"></button><figcaption><b>22</b><span data-i="g22">Подарочный набор с логотипом</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="22"><img src="a/n28.jpg" width="1100" height="825" alt="Наборы с термосом и аксессуарами" data-ia="g23" loading="lazy"></button><figcaption><b>23</b><span data-i="g23">Наборы с термосом и аксессуарами</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="23"><img src="a/n30.jpg" width="1100" height="825" alt="Набор с гравировкой на крышке" data-ia="g24" loading="lazy"></button><figcaption><b>24</b><span data-i="g24">Набор с гравировкой на крышке</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="24"><img src="a/n04.jpg" width="1100" height="825" alt="Таблички «Direktor» трёх цветов" data-ia="g25" loading="lazy"></button><figcaption><b>25</b><span data-i="g25">Таблички «Direktor» трёх цветов</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="25"><img src="a/n12.jpg" width="1100" height="825" alt="Табличка для зала" data-ia="g26" loading="lazy"></button><figcaption><b>26</b><span data-i="g26">Табличка для зала</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="26"><img src="a/n15.jpg" width="1100" height="825" alt="Табличка на дверь директора" data-ia="g27" loading="lazy"></button><figcaption><b>27</b><span data-i="g27">Табличка на дверь директора</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="27"><img src="a/n11.jpg" width="1100" height="825" alt="Табличка на дверь врача" data-ia="g28" loading="lazy"></button><figcaption><b>28</b><span data-i="g28">Табличка на дверь врача</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="28"><img src="a/n03.jpg" width="1100" height="825" alt="Настольная табличка «Стол заказан»" data-ia="g29" loading="lazy"></button><figcaption><b>29</b><span data-i="g29">Настольная табличка «Стол заказан»</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="29"><img src="a/n20.jpg" width="1100" height="825" alt="Бейджи для врачей, сталь" data-ia="g30" loading="lazy"></button><figcaption><b>30</b><span data-i="g30">Бейджи для врачей, сталь</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="30"><img src="a/n31.jpg" width="1100" height="825" alt="Бейджи для врачей, золото" data-ia="g31" loading="lazy"></button><figcaption><b>31</b><span data-i="g31">Бейджи для врачей, золото</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="31"><img src="a/n26.jpg" width="1100" height="825" alt="Герб из стали на стену" data-ia="g32" loading="lazy"></button><figcaption><b>32</b><span data-i="g32">Герб из стали на стену</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="32"><img src="a/n33.jpg" width="1100" height="825" alt="Герб в кабинете" data-ia="g33" loading="lazy"></button><figcaption><b>33</b><span data-i="g33">Герб в кабинете</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="33"><img src="a/n00.jpg" width="1100" height="825" alt="Эмблемы на подарочных шкатулках" data-ia="g34" loading="lazy"></button><figcaption><b>34</b><span data-i="g34">Эмблемы на подарочных шкатулках</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="34"><img src="a/n24.jpg" width="1100" height="825" alt="Медали с лентами" data-ia="g35" loading="lazy"></button><figcaption><b>35</b><span data-i="g35">Медали с лентами</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="35"><img src="a/n10.jpg" width="1100" height="825" alt="Наградная плакетка с погонами" data-ia="g36" loading="lazy"></button><figcaption><b>36</b><span data-i="g36">Наградная плакетка с погонами</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="36"><img src="a/n34.jpg" width="1100" height="825" alt="Наградная плакетка в футляре" data-ia="g37" loading="lazy"></button><figcaption><b>37</b><span data-i="g37">Наградная плакетка в футляре</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="37"><img src="a/n36.jpg" width="1100" height="825" alt="Кубок с лентами" data-ia="g38" loading="lazy"></button><figcaption><b>38</b><span data-i="g38">Кубок с лентами</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="38"><img src="a/n21.jpg" width="1100" height="825" alt="Настенные часы из стали с логотипом" data-ia="g39" loading="lazy"></button><figcaption><b>39</b><span data-i="g39">Настенные часы из стали с логотипом</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="39"><img src="a/n25.jpg" width="1100" height="825" alt="Часы с гербом в подарочном футляре" data-ia="g40" loading="lazy"></button><figcaption><b>40</b><span data-i="g40">Часы с гербом в подарочном футляре</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="40"><img src="a/n27.jpg" width="1100" height="825" alt="Шильдики для оборудования" data-ia="g41" loading="lazy"></button><figcaption><b>41</b><span data-i="g41">Шильдики для оборудования</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="41"><img src="a/n07.jpg" width="1100" height="825" alt="Шильдики для лифтов" data-ia="g42" loading="lazy"></button><figcaption><b>42</b><span data-i="g42">Шильдики для лифтов</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="42"><img src="a/n02.jpg" width="1100" height="825" alt="Жетоны с QR-кодом" data-ia="g43" loading="lazy"></button><figcaption><b>43</b><span data-i="g43">Жетоны с QR-кодом</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="43"><img src="a/n06.jpg" width="1100" height="825" alt="Партия бирок с логотипом" data-ia="g44" loading="lazy"></button><figcaption><b>44</b><span data-i="g44">Партия бирок с логотипом</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="44"><img src="a/n17.jpg" width="1100" height="825" alt="Детские браслеты с контактами родителей" data-ia="g45" loading="lazy"></button><figcaption><b>45</b><span data-i="g45">Детские браслеты с контактами родителей</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="45"><img src="a/n18.jpg" width="1100" height="825" alt="Футляр для часов с поздравлением" data-ia="g46" loading="lazy"></button><figcaption><b>46</b><span data-i="g46">Футляр для часов с поздравлением</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="46"><img src="a/n05.jpg" width="1100" height="825" alt="Каллиграфия в раме" data-ia="g47" loading="lazy"></button><figcaption><b>47</b><span data-i="g47">Каллиграфия в раме</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="47"><img src="a/n40.jpg" width="1100" height="825" alt="Сувенирный нож в футляре" data-ia="g48" loading="lazy"></button><figcaption><b>48</b><span data-i="g48">Сувенирный нож в футляре</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:0ms"><button type="button" class="wkb" data-n="48"><img src="a/n35.jpg" width="1100" height="825" alt="Термос с логотипом" data-ia="g49" loading="lazy"></button><figcaption><b>49</b><span data-i="g49">Термос с логотипом</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:90ms"><button type="button" class="wkb" data-n="49"><img src="a/n47.jpg" width="1100" height="825" alt="Металлическая карта с узором" data-ia="g50" loading="lazy"></button><figcaption><b>50</b><span data-i="g50">Металлическая карта с узором</span></figcaption></figure><figure class="wk rv wx" hidden style="--d:180ms"><button type="button" class="wkb" data-n="50"><img src="a/n38.jpg" width="1100" height="825" alt="Металлическая карта, сталь" data-ia="g51" loading="lazy"></button><figcaption><b>51</b><span data-i="g51">Металлическая карта, сталь</span></figcaption></figure></div>
+    <p class="wmore"><button type="button" class="btn line" id="wMore" data-i="wMore">Показать все работы</button></p>
+  </div>
+</section>
+
+<section class="sec alt" id="org">
+  <div class="in org">
+    <div class="opic rv"><img src="a/n08.jpg" style="aspect-ratio:4/5;object-fit:cover" alt="Часы в красной подарочной коробке с пластиной" data-ia="aOrg" loading="lazy" width="1120" height="1400"></div>
+    <div class="otx rv" style="--d:.12s">
+      <p class="kicker" data-i="oK">Для организаций</p>
+      <h2 data-i="oH">Партия подарков с <em>вашим логотипом</em></h2>
+      <p class="lead2" data-i="oP">К празднику, юбилею или встрече гостей. Делаем заказы для госорганов, учебных заведений и компаний.</p>
+      <ul class="lz olist"><li data-i="o1">Готовим дизайн гравировки и показываем макет</li><li data-i="o2">Гравируем всю партию в одном качестве</li><li data-i="o3">Упаковываем в шкатулки и коробки</li><li data-i="o4">Принимаем все виды оплаты</li></ul>
+      <a class="btn gold" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="org" data-i="oB">Рассчитать партию</a>
+      <p class="onote"><span data-i="ftCo">ООО «LASER CARDS»</span> · <span data-i="ftInn">ИНН</span>&nbsp;<span class="num" translate="no">310&nbsp;496&nbsp;668</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="card" aria-labelledby="bH">
+  <div class="stage" id="stage" tabindex="0" role="img" data-il="stageL" aria-label="Предпросмотр карты. Стрелки влево и вправо поворачивают её.">
+    <div class="card" id="cardEl" data-m="gold">
+      <div class="face front" id="front">
+        <div class="art" id="art"></div>
+        <i class="burnline"></i>
+        <div class="fbrand" translate="no">Podarkachi</div>
+      </div>
+      <div class="face back">
+        <div class="bname" id="nm">ВАШЕ ИМЯ</div>
+        <div class="brole" data-i="backRole">Ваша должность</div>
+        <i class="bline"></i>
+        <div class="bphone">+998 00 000 00 00</div>
+        <div class="bm" translate="no">Podarkachi</div>
+      </div>
+    </div>
+    <p class="hintrot" data-i="hintRot">Потяните карту, чтобы повернуть</p>
+  </div>
+  <div class="panel" id="panel">
+    <p class="kicker" data-i="bK">Своя гравировка</p>
+    <h2 id="bH" data-i="bH">Соберите карту <em>за минуту</em></h2>
+    <p data-i="bP">Выберите эскиз, впишите имя и посмотрите, как это ляжет на металл.</p>
+    <div class="edit">
+      <div class="fld"><label for="tIn" data-i="lText">Имя на обороте</label><input type="text" id="tIn" name="name" maxlength="26" placeholder="Ваше имя" data-ip="phText" autocomplete="off"></div>
+      <fieldset class="fld"><legend data-i="lTpl">Эскиз на лицевой стороне</legend><div class="tpl" id="tpl"></div></fieldset>
+      <div class="row2">
+        <div class="fld"><label for="szIn" data-i="lSize">Размер эскиза</label><input type="range" id="szIn" min="36" max="96" value="68"></div>
+        <fieldset class="fld"><legend data-i="lMetal">Металл</legend><div class="sw" id="sw"><button type="button" data-m="gold" aria-pressed="true" data-il="mGold" aria-label="золото"></button><button type="button" data-m="silver" aria-pressed="false" data-il="mSilver" aria-label="серебро"></button><button type="button" data-m="black" aria-pressed="false" data-il="mBlack" aria-label="чёрный"></button></div></fieldset>
+      </div>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn gold before" id="doneBtn" data-i="bDone">Готово</button>
+      <div class="after left"><a class="btn line" href="#how" data-i="bNext">Дальше</a><button type="button" class="btn line" id="editBtn" data-i="bReset">Заново</button></div>
+      <a class="btn gold after big" id="orderBtn" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-i="bOrder">Заказать</a>
+    </div>
+    <p class="rough" data-i="rough">Это грубый набросок. Финальный макет бесплатно сделает наш дизайнер и покажет вам до начала работы.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="how">
+  <div class="in">
+    <p class="kicker rv" data-i="sK">Как заказать</p>
+    <h2 class="rv" style="margin-bottom:clamp(28px,4vw,52px)" data-i="sH">Три <em>шага</em></h2>
+    <div class="steps">
+      <div class="step rv"><b>01</b><h3 data-i="s1h">Напишите в Telegram</h3><p data-i="s1p">Что нужно, сколько штук и к какой дате.</p></div>
+      <div class="step rv" style="--d:.12s"><b>02</b><h3 data-i="s2h">Утвердите макет</h3><p data-i="s2p">Бесплатно рисуем дизайн и согласуем цену.</p></div>
+      <div class="step rv" style="--d:.24s"><b>03</b><h3 data-i="s3h">Получите подарки</h3><p data-i="s3p">Гравируем и доставляем по Узбекистану и по всему миру.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="in faq">
+    <div class="rv"><p class="kicker" data-i="qK">Вопросы</p><h2 data-i="qH">Частые <em>вопросы</em></h2><p class="lead2" data-i="qS">Не нашли ответ? Напишите, ответим в Telegram.</p><a class="btn line" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" data-i="bTg">Написать в Telegram</a></div>
+    <div><details class="rv" style="--d:0ms"><summary data-i="k1q">Сколько стоит гравировка?</summary><p data-i="k1a">Цена договорная: она зависит от изделия, материала и тиража. Напишите, что нужно, и мы назовём цену до начала работы.</p></details><details class="rv" style="--d:70ms"><summary data-i="k2q">Можно заказать один подарок?</summary><p data-i="k2a">Да. Делаем и один именной подарок, и партию для организации.</p></details><details class="rv" style="--d:140ms"><summary data-i="k3q">Что нужно для макета?</summary><p data-i="k3a">Логотип или текст и ваши пожелания. Макет гравировки рисуем бесплатно и показываем до начала работы.</p></details><details class="rv" style="--d:210ms"><summary data-i="k4q">На чём вы гравируете?</summary><p data-i="k4a">На металле, дереве, коже и стекле: часы, таблички, эмблемы, ежедневники, термосы и ручки.</p></details><details class="rv" style="--d:280ms"><summary data-i="k5q">Можно гравировать на моей вещи?</summary><p data-i="k5a">Да. Гравируем на вещах клиента: часы, нож, ручка и другое. Пришлите фото вещи в Telegram, скажем, получится ли.</p></details><details class="rv" style="--d:350ms"><summary data-i="k6q">Какие сроки и как доставляете?</summary><p data-i="k6a">Срок зависит от изделия и тиража, называем его вместе с ценой. Если подарок нужен к дате, напишите её сразу. Отправляем по Узбекистану и по всему миру.</p></details><details class="rv" style="--d:420ms"><summary data-i="k7q">Делаете удостоверение к подарочным часам?</summary><p data-i="k7a">Да. К подарочным часам оформляем удостоверение: имя получателя, фото часов и текст от вашей организации. Пример есть в разделе «Наши работы».</p></details></div>
+  </div>
+</section>
+
+<section class="sec fin" id="contacts">
+  <div class="in">
+    <p class="kicker rv" data-i="kK">Контакты</p>
+    <h2 class="rv" data-i="kH">Заходите или <em>напишите</em></h2>
+    <p class="lead2 rv" data-i="kP">Ответим в Telegram, подскажем изделие и покажем макет гравировки.</p>
+    <div class="cgrid">
+      <div class="ci rv" style="--d:0s"><span class="cl" data-i="lPhone">Телефон</span><a class="cv num" href="https://t.me/faya_design_bot">+998 00 000 00 00</a></div>
+      <div class="ci rv" style="--d:0.06s"><span class="cl">Telegram</span><a class="cv" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" translate="no">@faya_design_bot</a></div>
+      <div class="ci rv" style="--d:0.12s"><span class="cl" data-i="lCh">Канал с работами</span><a class="cv" href="https://t.me/podarkachi_chanel" target="_blank" rel="noopener" translate="no">@podarkachi_chanel</a></div>
+      <div class="ci rv" style="--d:0.18s"><span class="cl" data-i="lHrs">График</span><span class="cv"><span data-i="hrs1">Каждый день</span><br><span data-i="hrs2">с 9:00 до 18:00</span></span></div>
+    </div>
+    <div class="map rv" id="map" role="group" data-il="mapL" aria-label="Карта: офис Podarkachi в Намангане">
+      <div class="mtiles" id="mTiles" aria-hidden="true"></div>
+      <div class="mpin" id="mPin" aria-hidden="true"><i></i><b></b><span><img src="a/Pod_znak_dark.svg" alt="" width="36" height="36"></span></div>
+      <div class="mcard"><span class="cl" data-i="ofL">Офис</span><b data-i="mAdr">Наманган, ул. Хамрох, 5</b><span data-i="hrs">Каждый день с 9:00 до 18:00</span><a class="btn gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.007958,71.665911" target="_blank" rel="noopener" data-i="mRoute">Построить маршрут</a></div>
+      <div class="mzoom"><button type="button" id="mIn" data-il="zIn" aria-label="Приблизить">+</button><button type="button" id="mOut" data-il="zOut" aria-label="Отдалить">−</button></div>
+      <p class="moff" id="mOff" hidden data-i="mOff">Карта появится при подключении к интернету</p>
+      <a class="mattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" translate="no">© OpenStreetMap</a>
+    </div>
+    <div class="crow rv"><a class="btn gold" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" data-i="bTg">Написать в Telegram</a><a class="btn line" href="https://t.me/faya_design_bot" data-i="bCall">Позвонить</a><a class="btn line" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" translate="no">WhatsApp</a><a class="btn line" href="https://www.instagram.com/podarkachi" target="_blank" rel="noopener" translate="no">Instagram</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="fb"><span class="pod" translate="no">Podarkachi</span><span data-i="hrs">Каждый день с 9:00 до 18:00</span></div><span data-i="ftDel">Доставка по всему миру</span>
+<div class="legal"><span><span data-i="ftCo">ООО «LASER CARDS»</span> · <span data-i="ftInn">ИНН</span>&nbsp;<span class="num" translate="no">310&nbsp;496&nbsp;668</span></span><span><span data-i="mAdr">Наманган, ул. Хамрох, 5</span></span><span>©&nbsp;2023 <span translate="no">Podarkachi</span></span></div></footer>
+
+<div id="bar"><a class="btn line" href="https://t.me/faya_design_bot" data-i="bCall">Позвонить</a><a class="btn gold" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-tg="" data-i="bTg">Написать в Telegram</a></div>
+
+<dialog id="lb">
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+  <div class="row">
+    <button type="button" class="btn line ar" id="lbPrev" data-il="prev" aria-label="Предыдущее фото">←</button>
+    <a class="btn gold" id="lbWant" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" data-i="lbWant">Хочу такое же</a>
+    <button type="button" class="btn line ar" id="lbNext" data-il="next" aria-label="Следующее фото">→</button>
+    <form method="dialog"><button class="btn line" data-i="close">Закрыть</button></form>
+  </div>
+</dialog>
+
+<img id="flyLogo" src="a/Pod_logo_dark.svg" alt="Логотип Podarkachi" data-ia="aLogo" width="620" height="418">
+<div id="intro">
+  <div class="bgw"></div>
+  <div class="plate" id="plate"><svg role="img" aria-label="Podarkachi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 418"><g transform="translate(195.52 26.77) scale(1.15)"><path d="M84.7 13.3 A88 88 0 0 1 150.5 172.1 A93.2 93.2 0 0 0 84.7 13.3 Z" fill="#2A2A2E"/><path d="M84.7 13.3 A88 88 0 0 1 150.5 172.1" fill="none" stroke="#C9A45C" stroke-width="0.7"/><path d="M27.9 49.5 A88 88 0 0 0 137.2 179.8" fill="none" stroke="#C9A45C" stroke-width="2.4" stroke-linecap="round"/><path fill-rule="evenodd" fill="#C9A45C" d="M25 27 H116 C138 27 150 44 150 66 C150 89 136 106 112 106 H64 V168 C64 171 66 172 70 172 H76 V177 H28 V172 H34 C38 172 40 171 40 168 V33 C40 31 39 31 37 31 H25 Z M64 33 V99 H110 C127 99 136 86 136 66 C136 46 127 33 112 33 Z"/><g fill="#C9A45C"><rect x="83" y="33" width="22" height="17" rx="1.5"/><rect x="81.5" y="50.5" width="25" height="5" rx="1"/><rect x="86" y="56" width="16" height="8" rx="1"/><path d="M88 64 H100 L97.5 72 H90.5 Z"/><rect x="92" y="72" width="4" height="6" rx="0.8"/></g><g stroke="#2A2A2E" stroke-width="0.9"><line x1="83" y1="38" x2="105" y2="38"/><line x1="83" y1="45" x2="105" y2="45"/><line x1="86" y1="60" x2="102" y2="60"/></g><line x1="94" y1="78" x2="94" y2="177" stroke="#FFFFFF" stroke-width="1.4"/><g stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"><line x1="94" y1="177" x2="79" y2="169"/><line x1="94" y1="177" x2="109" y2="169"/><line x1="94" y1="177" x2="86" y2="163"/><line x1="94" y1="177" x2="102" y2="163"/><line x1="94" y1="177" x2="94" y2="161"/></g><path d="M91.4 177 A2.6 2.6 0 0 1 96.6 177 Z" fill="#FFFFFF"/><g id="gift" transform="translate(0 2.25)"><rect x="113" y="143" width="54" height="31" fill="#2A2A2E" stroke="#C9A45C" stroke-width="1.5"/><rect x="110" y="132" width="60" height="12" fill="#2A2A2E" stroke="#C9A45C" stroke-width="1.5"/><rect x="138" y="132" width="4.5" height="42" fill="#C9A45C"/><path d="M140 132 C131 117 119 118 121 126 C122 130 130 132 140 132 Z M140 132 C149 117 161 118 159 126 C158 130 150 132 140 132 Z" fill="#C9A45C"/><path d="M126 125 C129 124 134 127 138 131 M154 125 C151 124 146 127 142 131" fill="none" stroke="#2A2A2E" stroke-width="1.1"/><circle cx="140.2" cy="131" r="2.6" fill="#C9A45C"/><path d="M140 132 L133 140 M140 132 L147 140" stroke="#C9A45C" stroke-width="2" stroke-linecap="round"/></g><rect x="28" y="177" width="139.75" height="3.4" fill="#C9A45C"/></g><path fill="#C9A45C" transform="translate(177.13 309.97)" d="M12.48 -5.1Q12.48 -3.3 12.9 -2.37Q13.32 -1.44 14.67 -1.08Q16.02 -0.72 18.72 -0.72Q18.9 -0.72 18.9 -0.36Q18.9 0.0 18.72 0.0Q16.8 0.0 14.55 -0.06Q12.299999999999999 -0.12 9.66 -0.12Q7.56 -0.12 5.64 -0.06Q3.7199999999999998 0.0 2.2199999999999998 0.0Q2.04 0.0 2.04 -0.36Q2.04 -0.72 2.2199999999999998 -0.72Q4.2 -0.72 5.16 -1.02Q6.12 -1.3199999999999998 6.449999999999999 -2.2199999999999998Q6.779999999999999 -3.12 6.779999999999999 -4.859999999999999V-32.64Q6.779999999999999 -34.379999999999995 6.449999999999999 -35.25Q6.12 -36.12 5.16 -36.45Q4.2 -36.78 2.2199999999999998 -36.78Q2.04 -36.78 2.04 -37.14Q2.04 -37.5 2.2199999999999998 -37.5Q3.7199999999999998 -37.5 5.609999999999999 -37.41Q7.5 -37.32 9.6 -37.32Q11.04 -37.32 13.35 -37.5Q15.66 -37.68 17.82 -37.68Q21.48 -37.68 24.33 -36.69Q27.18 -35.699999999999996 28.86 -33.54Q30.54 -31.38 30.66 -27.84Q30.72 -24.72 29.58 -22.439999999999998Q28.439999999999998 -20.16 26.49 -18.689999999999998Q24.54 -17.22 22.2 -16.47Q19.86 -15.719999999999999 17.52 -15.719999999999999Q16.86 -15.719999999999999 16.11 -15.78Q15.36 -15.84 14.639999999999999 -16.02Q14.459999999999999 -16.08 14.52 -16.47Q14.58 -16.86 14.82 -16.8Q15.299999999999999 -16.68 15.899999999999999 -16.619999999999997Q16.5 -16.56 16.919999999999998 -16.56Q18.9 -16.56 20.58 -17.64Q22.259999999999998 -18.72 23.31 -20.939999999999998Q24.36 -23.16 24.36 -26.52Q24.36 -29.7 23.34 -31.92Q22.32 -34.14 20.490000000000002 -35.31Q18.66 -36.48 16.02 -36.48Q14.639999999999999 -36.48 13.86 -36.209999999999994Q13.08 -35.94 12.780000000000001 -35.099999999999994Q12.48 -34.26 12.48 -32.519999999999996Z M45.66 0.78Q41.94 0.78 39.239999999999995 -0.9599999999999999Q36.54 -2.6999999999999997 35.04 -5.609999999999999Q33.54 -8.52 33.54 -11.879999999999999Q33.54 -15.0 34.739999999999995 -17.28Q35.94 -19.56 37.89 -21.03Q39.839999999999996 -22.5 42.15 -23.22Q44.46 -23.939999999999998 46.68 -23.939999999999998Q50.459999999999994 -23.939999999999998 53.16 -22.14Q55.86 -20.34 57.269999999999996 -17.52Q58.67999999999999 -14.7 58.67999999999999 -11.52Q58.67999999999999 -7.8 56.879999999999995 -5.04Q55.08 -2.28 52.14 -0.7499999999999999Q49.2 0.78 45.66 0.78ZM47.459999999999994 -0.42Q50.099999999999994 -0.42 51.53999999999999 -2.73Q52.98 -5.04 52.98 -9.6Q52.98 -13.74 51.81 -16.68Q50.64 -19.62 48.78 -21.18Q46.92 -22.74 44.699999999999996 -22.74Q42.06 -22.74 40.620000000000005 -20.549999999999997Q39.18 -18.36 39.18 -13.979999999999999Q39.18 -10.02 40.26 -6.96Q41.339999999999996 -3.9 43.23 -2.16Q45.12 -0.42 47.459999999999994 -0.42Z M72.12 0.78Q69.6 0.78 67.44 -0.63Q65.28 -2.04 63.989999999999995 -4.619999999999999Q62.699999999999996 -7.199999999999999 62.699999999999996 -10.86Q62.699999999999996 -14.399999999999999 64.02 -16.89Q65.34 -19.38 67.41 -20.939999999999998Q69.48 -22.5 71.88 -23.22Q74.28 -23.939999999999998 76.44 -23.939999999999998Q78.6 -23.939999999999998 80.46 -23.339999999999996Q82.32 -22.74 83.82 -21.779999999999998L82.68 -17.22Q81.36 -19.8 79.65 -21.15Q77.94 -22.5 75.3 -22.5Q72.0 -22.5 70.05 -20.189999999999998Q68.1 -17.88 68.1 -12.719999999999999Q68.1 -9.299999999999999 69.0 -6.869999999999999Q69.9 -4.4399999999999995 71.52000000000001 -3.1499999999999995Q73.14 -1.8599999999999999 75.12 -1.8599999999999999Q77.58 -1.8599999999999999 79.5 -3.24Q81.42 -4.62 83.16 -6.54L83.7 -6.06Q82.44 -4.62 80.72999999999999 -3.0300000000000002Q79.02 -1.44 76.88999999999999 -0.32999999999999996Q74.75999999999999 0.78 72.12 0.78ZM86.34 -42.839999999999996V-6.84Q86.34 -4.74 86.75999999999999 -3.87Q87.17999999999999 -3.0 88.2 -3.0Q88.67999999999999 -3.0 89.37 -3.1799999999999997Q90.06 -3.36 90.9 -3.7199999999999998Q91.08 -3.84 91.25999999999999 -3.51Q91.44 -3.1799999999999997 91.25999999999999 -3.06L83.58 0.6599999999999999Q83.4 0.72 83.22 0.72Q82.56 0.72 82.02 -0.7200000000000001Q81.47999999999999 -2.16 81.47999999999999 -4.92V-35.519999999999996Q81.47999999999999 -37.559999999999995 81.11999999999999 -38.519999999999996Q80.75999999999999 -39.48 79.68 -39.48Q79.2 -39.48 78.6 -39.269999999999996Q78.0 -39.059999999999995 77.28 -38.76Q77.03999999999999 -38.64 76.85999999999999 -39.0Q76.67999999999999 -39.36 76.86 -39.42L85.25999999999999 -43.44Q85.38 -43.5 85.5 -43.5Q85.74 -43.5 86.03999999999999 -43.26Q86.34 -43.019999999999996 86.34 -42.839999999999996Z M110.39999999999999 0.36Q110.16 0.48 109.86 0.48Q108.89999999999999 0.48 107.94 -0.8999999999999999Q106.97999999999999 -2.28 106.97999999999999 -4.92V-15.479999999999999Q106.97999999999999 -19.259999999999998 106.22999999999999 -20.939999999999998Q105.47999999999999 -22.619999999999997 103.86 -22.619999999999997Q102.36 -22.619999999999997 101.55 -21.75Q100.74 -20.88 100.38 -19.77Q100.02 -18.66 99.96 -17.88Q99.78 -16.38 99.03 -15.6Q98.28 -14.82 96.89999999999999 -14.82Q95.52 -14.82 94.91999999999999 -15.45Q94.32 -16.08 94.32 -16.919999999999998Q94.32 -18.24 95.55 -19.47Q96.78 -20.7 98.67 -21.659999999999997Q100.56 -22.619999999999997 102.6 -23.189999999999998Q104.64 -23.759999999999998 106.19999999999999 -23.759999999999998Q108.66 -23.759999999999998 110.25 -22.2Q111.84 -20.64 111.84 -17.28V-6.4799999999999995Q111.84 -4.62 112.44 -3.66Q113.03999999999999 -2.6999999999999997 114.17999999999999 -2.6999999999999997Q115.13999999999999 -2.6999999999999997 116.34 -3.2399999999999998Q116.63999999999999 -3.36 116.75999999999999 -3.03Q116.88 -2.6999999999999997 116.58 -2.58ZM99.11999999999999 0.42Q96.6 0.42 95.37 -0.78Q94.14 -1.98 94.14 -3.84Q94.14 -5.52 95.03999999999999 -6.57Q95.94 -7.62 97.56 -8.31Q99.17999999999999 -9.0 101.16 -9.719999999999999L107.58 -12.12L107.75999999999999 -11.219999999999999L103.38 -9.36Q102.66 -9.12 101.82 -8.669999999999998Q100.97999999999999 -8.219999999999999 100.41 -7.499999999999999Q99.83999999999999 -6.779999999999999 99.83999999999999 -5.58Q99.83999999999999 -4.14 100.79999999999998 -3.2699999999999996Q101.75999999999999 -2.4 102.96 -2.4Q103.5 -2.4 104.03999999999999 -2.55Q104.58 -2.6999999999999997 105.3 -3.1799999999999997L108.53999999999999 -5.34L108.6 -4.4399999999999995L104.33999999999999 -1.44Q102.96 -0.48 101.78999999999999 -0.03Q100.61999999999999 0.42 99.11999999999999 0.42Z M125.88 -16.259999999999998 125.46 -16.98Q127.74 -19.68 129.32999999999998 -21.15Q130.92 -22.619999999999997 132.0 -23.189999999999998Q133.07999999999998 -23.759999999999998 134.04 -23.759999999999998Q135.3 -23.759999999999998 136.59 -22.89Q137.88 -22.02 137.88 -20.7Q137.88 -19.62 137.22 -18.9Q136.56 -18.18 135.35999999999999 -18.18Q134.28 -18.18 133.68 -18.78Q133.07999999999998 -19.38 132.54 -19.92Q132.0 -20.46 131.04 -20.46Q130.56 -20.46 130.01999999999998 -20.189999999999998Q129.48 -19.919999999999998 128.51999999999998 -19.02Q127.56 -18.12 125.88 -16.259999999999998ZM119.03999999999999 0.0Q118.86 0.0 118.86 -0.36Q118.86 -0.72 119.03999999999999 -0.72Q121.08 -0.72 121.74 -1.56Q122.39999999999999 -2.4 122.39999999999999 -4.859999999999999V-16.32Q122.39999999999999 -18.24 121.97999999999999 -19.14Q121.56 -20.04 120.48 -20.04Q119.94 -20.04 119.16 -19.799999999999997Q118.38 -19.56 117.48 -19.14Q117.24 -19.08 117.09 -19.409999999999997Q116.94 -19.74 117.12 -19.8L124.98 -23.64Q125.28 -23.759999999999998 125.4 -23.759999999999998Q126.0 -23.759999999999998 126.63 -22.38Q127.25999999999999 -21.0 127.25999999999999 -18.36V-4.859999999999999Q127.25999999999999 -3.2399999999999998 127.74 -2.3099999999999996Q128.22 -1.38 129.42000000000002 -1.0499999999999998Q130.62 -0.72 132.78 -0.72Q133.01999999999998 -0.72 133.01999999999998 -0.36Q133.01999999999998 0.0 132.78 0.0Q131.22 0.0 129.21 -0.06Q127.2 -0.12 124.86 -0.12Q123.24 -0.12 121.71 -0.06Q120.17999999999999 0.0 119.03999999999999 0.0Z M140.39999999999998 0.0Q140.21999999999997 0.0 140.21999999999997 -0.36Q140.21999999999997 -0.72 140.39999999999998 -0.72Q142.38 -0.72 143.1 -1.56Q143.82 -2.4 143.82 -4.859999999999999V-35.519999999999996Q143.82 -37.62 143.43 -38.55Q143.04 -39.48 142.01999999999998 -39.48Q141.11999999999998 -39.48 139.55999999999997 -38.76Q139.38 -38.699999999999996 139.2 -39.06Q139.01999999999998 -39.42 139.2 -39.48L147.48 -43.44Q147.65999999999997 -43.5 147.77999999999997 -43.5Q148.07999999999998 -43.5 148.34999999999997 -43.26Q148.61999999999998 -43.019999999999996 148.61999999999998 -42.839999999999996V-4.859999999999999Q148.61999999999998 -2.4 149.30999999999997 -1.56Q149.99999999999997 -0.72 152.04 -0.72Q152.27999999999997 -0.72 152.27999999999997 -0.36Q152.27999999999997 0.0 152.04 0.0Q150.89999999999998 0.0 149.42999999999998 -0.06Q147.95999999999998 -0.12 146.21999999999997 -0.12Q144.54 -0.12 143.04 -0.06Q141.54 0.0 140.39999999999998 0.0ZM155.45999999999998 0.0Q155.33999999999997 0.0 155.33999999999997 -0.36Q155.33999999999997 -0.72 155.45999999999998 -0.72Q157.26 -0.72 157.76999999999998 -1.38Q158.27999999999997 -2.04 157.43999999999997 -3.1799999999999997L150.05999999999997 -12.84L153.65999999999997 -15.6L161.88 -4.859999999999999Q163.61999999999998 -2.58 165.23999999999998 -1.65Q166.85999999999999 -0.72 168.54 -0.72Q168.71999999999997 -0.72 168.71999999999997 -0.36Q168.71999999999997 0.0 168.54 0.0Q167.39999999999998 0.0 165.89999999999998 -0.06Q164.39999999999998 -0.12 162.71999999999997 -0.12Q160.32 -0.12 158.60999999999999 -0.06Q156.89999999999998 0.0 155.45999999999998 0.0ZM146.82 -9.299999999999999 146.51999999999998 -10.2 155.04 -17.939999999999998Q156.95999999999998 -19.56 156.71999999999997 -21.0Q156.48 -22.439999999999998 154.07999999999998 -22.439999999999998Q153.89999999999998 -22.439999999999998 153.89999999999998 -22.799999999999997Q153.89999999999998 -23.16 154.07999999999998 -23.16Q155.57999999999998 -23.16 157.14 -23.1Q158.7 -23.04 161.27999999999997 -23.04Q163.67999999999998 -23.04 165.11999999999998 -23.1Q166.55999999999997 -23.16 167.82 -23.16Q167.99999999999997 -23.16 167.99999999999997 -22.799999999999997Q167.99999999999997 -22.439999999999998 167.82 -22.439999999999998Q166.38 -22.439999999999998 164.43 -21.96Q162.48 -21.48 160.44 -20.4Q158.39999999999998 -19.32 156.48 -17.64Z M187.5 0.36Q187.26 0.48 186.95999999999998 0.48Q186.0 0.48 185.04 -0.8999999999999999Q184.07999999999998 -2.28 184.07999999999998 -4.92V-15.479999999999999Q184.07999999999998 -19.259999999999998 183.32999999999998 -20.939999999999998Q182.57999999999998 -22.619999999999997 180.95999999999998 -22.619999999999997Q179.45999999999998 -22.619999999999997 178.64999999999998 -21.75Q177.83999999999997 -20.88 177.48 -19.77Q177.12 -18.66 177.06 -17.88Q176.88 -16.38 176.13 -15.6Q175.38 -14.82 174.0 -14.82Q172.61999999999998 -14.82 172.01999999999998 -15.45Q171.42 -16.08 171.42 -16.919999999999998Q171.42 -18.24 172.64999999999998 -19.47Q173.88 -20.7 175.76999999999998 -21.659999999999997Q177.66 -22.619999999999997 179.7 -23.189999999999998Q181.73999999999998 -23.759999999999998 183.29999999999998 -23.759999999999998Q185.76 -23.759999999999998 187.35 -22.2Q188.94 -20.64 188.94 -17.28V-6.4799999999999995Q188.94 -4.62 189.54 -3.66Q190.14 -2.6999999999999997 191.28 -2.6999999999999997Q192.23999999999998 -2.6999999999999997 193.44 -3.2399999999999998Q193.73999999999998 -3.36 193.85999999999999 -3.03Q193.98 -2.6999999999999997 193.67999999999998 -2.58ZM176.22 0.42Q173.7 0.42 172.46999999999997 -0.78Q171.23999999999998 -1.98 171.23999999999998 -3.84Q171.23999999999998 -5.52 172.14 -6.57Q173.04 -7.62 174.66 -8.31Q176.28 -9.0 178.26 -9.719999999999999L184.67999999999998 -12.12L184.85999999999999 -11.219999999999999L180.48 -9.36Q179.76 -9.12 178.92 -8.669999999999998Q178.07999999999998 -8.219999999999999 177.51 -7.499999999999999Q176.94 -6.779999999999999 176.94 -5.58Q176.94 -4.14 177.89999999999998 -3.2699999999999996Q178.85999999999999 -2.4 180.06 -2.4Q180.6 -2.4 181.14 -2.55Q181.67999999999998 -2.6999999999999997 182.39999999999998 -3.1799999999999997L185.64 -5.34L185.7 -4.4399999999999995L181.44 -1.44Q180.06 -0.48 178.89 -0.03Q177.72 0.42 176.22 0.42Z M207.66 0.72Q203.52 0.72 200.88 -1.0499999999999998Q198.24 -2.82 196.95 -5.58Q195.66 -8.34 195.66 -11.16Q195.66 -14.16 196.89 -16.5Q198.12 -18.84 200.16000000000003 -20.43Q202.20000000000002 -22.02 204.63 -22.86Q207.06 -23.7 209.46 -23.7Q211.20000000000002 -23.7 212.88 -23.22Q214.56 -22.74 215.67000000000002 -21.78Q216.78 -20.82 216.78 -19.5Q216.78 -18.54 216.06 -17.79Q215.34 -17.04 213.9 -17.04Q212.58 -17.04 211.83 -17.729999999999997Q211.08 -18.419999999999998 210.6 -19.68Q210.12 -21.0 209.46 -21.72Q208.8 -22.439999999999998 207.24 -22.439999999999998Q204.36 -22.439999999999998 202.74 -19.83Q201.12 -17.22 201.12 -13.08Q201.12 -10.02 202.05 -7.5Q202.98000000000002 -4.9799999999999995 205.08 -3.4499999999999997Q207.18 -1.92 210.66 -1.92Q212.4 -1.92 213.75 -2.34Q215.1 -2.76 216.54000000000002 -3.6599999999999997Q216.66 -3.78 216.87 -3.54Q217.08 -3.3 216.96 -3.1799999999999997Q214.86 -1.26 212.67000000000002 -0.27Q210.48000000000002 0.72 207.66 0.72Z M220.26 0.0Q220.07999999999998 0.0 220.07999999999998 -0.36Q220.07999999999998 -0.72 220.26 -0.72Q222.24 -0.72 222.96 -1.56Q223.68 -2.4 223.68 -4.859999999999999V-35.519999999999996Q223.68 -37.62 223.29000000000002 -38.55Q222.9 -39.48 221.88 -39.48Q220.98 -39.48 219.42 -38.76Q219.24 -38.699999999999996 219.06 -39.03Q218.88 -39.36 219.06 -39.48L227.4 -43.44Q227.51999999999998 -43.5 227.54999999999998 -43.5Q227.57999999999998 -43.5 227.64 -43.5Q227.94 -43.5 228.20999999999998 -43.26Q228.48 -43.019999999999996 228.48 -42.839999999999996V-4.859999999999999Q228.48 -2.4 229.17 -1.56Q229.85999999999999 -0.72 231.9 -0.72Q232.14 -0.72 232.14 -0.36Q232.14 0.0 231.9 0.0Q230.76 0.0 229.29 -0.06Q227.82 -0.12 226.07999999999998 -0.12Q224.4 -0.12 222.9 -0.06Q221.4 0.0 220.26 0.0ZM236.4 0.0Q236.22 0.0 236.22 -0.36Q236.22 -0.72 236.4 -0.72Q238.38 -0.72 239.1 -1.56Q239.82 -2.4 239.82 -4.859999999999999V-13.799999999999999Q239.82 -20.4 234.66 -20.4Q232.74 -20.4 230.7 -19.32Q228.66 -18.24 227.4 -16.38L227.1 -17.099999999999998Q229.38 -20.34 232.01999999999998 -22.08Q234.66 -23.82 237.66 -23.82Q240.95999999999998 -23.82 242.79 -21.810000000000002Q244.62 -19.8 244.62 -16.439999999999998V-4.859999999999999Q244.62 -2.4 245.31 -1.56Q246.0 -0.72 248.04 -0.72Q248.28 -0.72 248.28 -0.36Q248.28 0.0 248.04 0.0Q246.9 0.0 245.43 -0.06Q243.95999999999998 -0.12 242.22 -0.12Q240.54 -0.12 239.04 -0.06Q237.54 0.0 236.4 0.0Z M251.81999999999996 0.0Q251.64 0.0 251.64 -0.36Q251.64 -0.72 251.81999999999996 -0.72Q253.85999999999999 -0.72 254.54999999999998 -1.56Q255.23999999999998 -2.4 255.23999999999998 -4.859999999999999V-15.78Q255.23999999999998 -17.82 254.82 -18.75Q254.39999999999998 -19.68 253.37999999999997 -19.68Q252.89999999999998 -19.68 252.29999999999998 -19.5Q251.7 -19.32 250.98 -18.96Q250.73999999999998 -18.9 250.58999999999997 -19.259999999999998Q250.43999999999997 -19.62 250.61999999999998 -19.68L259.26 -23.7Q259.38 -23.759999999999998 259.44 -23.759999999999998Q259.67999999999995 -23.759999999999998 259.94999999999993 -23.49Q260.21999999999997 -23.22 260.21999999999997 -23.04Q260.21999999999997 -22.38 260.15999999999997 -20.64Q260.09999999999997 -18.9 260.09999999999997 -15.84V-4.859999999999999Q260.09999999999997 -2.4 260.78999999999996 -1.56Q261.47999999999996 -0.72 263.52 -0.72Q263.7 -0.72 263.7 -0.36Q263.7 0.0 263.52 0.0Q262.32 0.0 260.82 -0.06Q259.32 -0.12 257.64 -0.12Q256.02 -0.12 254.48999999999998 -0.06Q252.95999999999998 0.0 251.81999999999996 0.0ZM257.34 -30.06Q255.77999999999997 -30.06 254.90999999999997 -30.9Q254.03999999999996 -31.74 254.03999999999996 -33.3Q254.03999999999996 -34.74 254.90999999999997 -35.58Q255.77999999999997 -36.42 257.34 -36.42Q258.84 -36.42 259.65 -35.58Q260.46 -34.74 260.46 -33.3Q260.46 -30.06 257.34 -30.06Z"/><rect x="47.41" y="337.25" width="56" height="1" fill="#C9A45C"/><path fill="#EDE6D8" transform="translate(117.41 341.75)" d="M0.132 -1.3800000000000001Q0.72 -1.3800000000000001 0.978 -1.7280000000000002Q1.236 -2.076 1.344 -2.568Q1.416 -2.904 1.44 -3.27Q1.464 -3.636 1.476 -3.99Q1.488 -4.344 1.488 -4.62L1.536 -8.484H7.428V0.0H5.94V-7.1160000000000005H2.964L2.916 -4.872Q2.904 -3.972 2.8739999999999997 -3.162Q2.844 -2.352 2.7 -1.704Q2.556 -1.056 2.16 -0.624Q1.836 -0.264 1.362 -0.114Q0.888 0.036000000000000004 0.132 0.06Z M11.064 0.0 14.316 -8.484H16.104L19.344 0.0H17.724L17.16 -1.572H13.248000000000001L12.672 0.0ZM13.728 -2.928H16.668L15.204 -6.972Z M25.764 0.096Q25.104 0.096 24.491999999999997 -0.048Q23.88 -0.192 23.4 -0.504Q22.92 -0.8160000000000001 22.62 -1.308Q22.32 -1.8 22.284 -2.496H23.736Q23.784 -2.16 23.97 -1.932Q24.156 -1.704 24.438 -1.56Q24.72 -1.416 25.067999999999998 -1.3559999999999999Q25.416 -1.296 25.764 -1.296Q26.052 -1.296 26.37 -1.338Q26.688000000000002 -1.3800000000000001 26.970000000000002 -1.512Q27.252000000000002 -1.6440000000000001 27.426000000000002 -1.8900000000000001Q27.6 -2.136 27.6 -2.532Q27.6 -2.892 27.462000000000003 -3.12Q27.324 -3.348 27.084000000000003 -3.468Q26.844 -3.588 26.526 -3.636Q26.208 -3.684 25.836 -3.684H24.684V-4.944H25.5Q25.86 -4.944 26.183999999999997 -5.01Q26.508 -5.0760000000000005 26.753999999999998 -5.208Q27.0 -5.34 27.144 -5.561999999999999Q27.288 -5.784 27.288 -6.096Q27.288 -6.564 27.042 -6.798Q26.796 -7.032 26.43 -7.122Q26.064 -7.212 25.692 -7.212Q25.236 -7.212 24.846 -7.0920000000000005Q24.456 -6.972 24.216 -6.720000000000001Q23.976 -6.468 23.952 -6.0840000000000005H22.5Q22.512 -6.684 22.728 -7.11Q22.944 -7.5360000000000005 23.292 -7.818Q23.64 -8.1 24.072000000000003 -8.274000000000001Q24.504 -8.448 24.96 -8.52Q25.416 -8.592 25.812 -8.592Q26.364 -8.592 26.886000000000003 -8.472000000000001Q27.408 -8.352 27.834000000000003 -8.082Q28.26 -7.812 28.512 -7.368Q28.764 -6.924 28.764 -6.3Q28.764 -5.988 28.674 -5.676Q28.584 -5.364 28.362000000000002 -5.0760000000000005Q28.14 -4.788 27.696 -4.548Q28.404 -4.344 28.758000000000003 -3.7800000000000002Q29.112000000000002 -3.216 29.112000000000002 -2.52Q29.1 -1.824 28.824 -1.326Q28.548000000000002 -0.8280000000000001 28.074 -0.516Q27.6 -0.20400000000000001 27.012 -0.054000000000000006Q26.424 0.096 25.764 0.096Z M33.192 0.0V-8.484H39.18V-7.1160000000000005H34.692V-4.884H38.592V-3.54H34.692V-1.3800000000000001H39.18V0.0Z M43.248000000000005 0.0V-8.484H46.440000000000005Q47.400000000000006 -8.484 48.102000000000004 -8.19Q48.804 -7.896 49.194 -7.26Q49.584 -6.6240000000000006 49.584 -5.5920000000000005Q49.584 -4.6080000000000005 49.152 -3.9480000000000004Q48.720000000000006 -3.2880000000000003 47.976000000000006 -2.958Q47.232000000000006 -2.628 46.272000000000006 -2.628H44.748000000000005V0.0ZM44.748000000000005 -3.972H46.248000000000005Q47.07600000000001 -3.972 47.580000000000005 -4.368Q48.084 -4.764 48.084 -5.6160000000000005Q48.084 -6.36 47.664 -6.738Q47.24400000000001 -7.1160000000000005 46.368 -7.1160000000000005H44.748000000000005Z M53.604 0.0V-8.484H55.104V-4.86H59.064V-8.484H60.552V0.0H59.064V-3.492H55.104V0.0Z M64.188 0.0 67.44 -8.484H69.228L72.468 0.0H70.848L70.284 -1.572H66.372L65.796 0.0ZM66.852 -2.928H69.792L68.328 -6.972Z M75.756 0.0 77.784 -3.24Q76.92 -3.492 76.416 -4.116Q75.912 -4.74 75.912 -5.76Q75.912 -6.5280000000000005 76.15800000000002 -7.050000000000001Q76.40400000000001 -7.572 76.84800000000001 -7.890000000000001Q77.292 -8.208 77.898 -8.346Q78.504 -8.484 79.2 -8.484H82.464V0.0H80.964V-2.988H79.26L77.49600000000001 0.0ZM80.964 -4.32V-7.1160000000000005H79.104Q78.56400000000001 -7.1160000000000005 78.18 -6.972Q77.796 -6.828 77.59800000000001 -6.5280000000000005Q77.4 -6.228 77.4 -5.748Q77.4 -5.172 77.67600000000002 -4.866Q77.95200000000001 -4.5600000000000005 78.39000000000001 -4.44Q78.828 -4.32 79.32000000000001 -4.32Z M92.976 0.0V-8.484H98.712V-7.1160000000000005H94.476V0.0Z M102.564 0.0V-8.484H105.756Q106.716 -8.484 107.418 -8.19Q108.12 -7.896 108.51 -7.26Q108.9 -6.6240000000000006 108.9 -5.5920000000000005Q108.9 -4.6080000000000005 108.468 -3.9480000000000004Q108.036 -3.2880000000000003 107.292 -2.958Q106.548 -2.628 105.588 -2.628H104.064V0.0ZM104.064 -3.972H105.564Q106.392 -3.972 106.896 -4.368Q107.4 -4.764 107.4 -5.6160000000000005Q107.4 -6.36 106.98 -6.738Q106.56 -7.1160000000000005 105.684 -7.1160000000000005H104.064Z M111.3 0.0 114.55199999999999 -8.484H116.33999999999999L119.58 0.0H117.96L117.396 -1.572H113.484L112.908 0.0ZM113.964 -2.928H116.904L115.44 -6.972Z M123.20400000000001 0.0V-8.484H126.684Q127.272 -8.484 127.77000000000001 -8.382Q128.268 -8.28 128.63400000000001 -8.027999999999999Q129.0 -7.776 129.204 -7.356Q129.40800000000002 -6.936 129.40800000000002 -6.312Q129.40800000000002 -5.736 129.144 -5.2620000000000005Q128.88 -4.788 128.364 -4.548Q129.06 -4.368 129.43200000000002 -3.846Q129.804 -3.3240000000000003 129.804 -2.496Q129.804 -1.764 129.534 -1.278Q129.264 -0.792 128.79000000000002 -0.51Q128.316 -0.228 127.70400000000001 -0.114Q127.092 0.0 126.408 0.0ZM124.70400000000001 -1.368H126.492Q126.828 -1.368 127.152 -1.416Q127.476 -1.464 127.74 -1.584Q128.004 -1.704 128.154 -1.9380000000000002Q128.304 -2.172 128.304 -2.544Q128.304 -2.88 128.184 -3.096Q128.064 -3.3120000000000003 127.854 -3.438Q127.644 -3.564 127.356 -3.6180000000000003Q127.068 -3.672 126.756 -3.672H124.70400000000001ZM124.70400000000001 -4.932H126.288Q126.66 -4.932 126.96000000000001 -5.0040000000000004Q127.26 -5.0760000000000005 127.476 -5.220000000000001Q127.69200000000001 -5.364 127.81200000000001 -5.586Q127.932 -5.808 127.932 -6.12Q127.932 -6.54 127.74600000000001 -6.75Q127.56 -6.96 127.236 -7.038Q126.912 -7.1160000000000005 126.516 -7.1160000000000005H124.70400000000001Z M133.88400000000001 0.0V-8.484H135.38400000000001V-2.472L139.608 -8.484H140.952V0.0H139.452V-5.94L135.216 0.0Z M145.488 0.0V-8.484H148.67999999999998Q149.64 -8.484 150.34199999999998 -8.19Q151.04399999999998 -7.896 151.43399999999997 -7.26Q151.82399999999998 -6.6240000000000006 151.82399999999998 -5.5920000000000005Q151.82399999999998 -4.6080000000000005 151.392 -3.9480000000000004Q150.95999999999998 -3.2880000000000003 150.21599999999998 -2.958Q149.47199999999998 -2.628 148.512 -2.628H146.988V0.0ZM146.988 -3.972H148.488Q149.316 -3.972 149.82 -4.368Q150.32399999999998 -4.764 150.32399999999998 -5.6160000000000005Q150.32399999999998 -6.36 149.904 -6.738Q149.48399999999998 -7.1160000000000005 148.608 -7.1160000000000005H146.988Z M159.612 0.096Q158.304 0.096 157.386 -0.456Q156.468 -1.008 155.98199999999997 -1.992Q155.49599999999998 -2.976 155.49599999999998 -4.236Q155.49599999999998 -5.5200000000000005 155.988 -6.498Q156.48 -7.476 157.404 -8.034Q158.328 -8.592 159.636 -8.592Q160.944 -8.592 161.862 -8.040000000000001Q162.78 -7.488 163.272 -6.51Q163.76399999999998 -5.532 163.76399999999998 -4.26Q163.76399999999998 -3.0 163.278 -2.016Q162.792 -1.032 161.862 -0.468Q160.932 0.096 159.612 0.096ZM159.636 -1.296Q160.548 -1.296 161.124 -1.7160000000000002Q161.7 -2.136 161.96999999999997 -2.808Q162.23999999999998 -3.48 162.23999999999998 -4.236Q162.23999999999998 -4.812 162.08999999999997 -5.34Q161.94 -5.868 161.622 -6.288Q161.304 -6.708 160.812 -6.954000000000001Q160.32 -7.2 159.636 -7.2Q158.736 -7.2 158.154 -6.78Q157.572 -6.36 157.296 -5.688000000000001Q157.01999999999998 -5.016 157.01999999999998 -4.236Q157.01999999999998 -3.468 157.296 -2.7960000000000003Q157.572 -2.124 158.154 -1.71Q158.736 -1.296 159.636 -1.296Z M167.82000000000002 0.0V-8.484H171.3Q171.888 -8.484 172.38600000000002 -8.382Q172.88400000000001 -8.28 173.25 -8.027999999999999Q173.616 -7.776 173.82 -7.356Q174.024 -6.936 174.024 -6.312Q174.024 -5.736 173.76 -5.2620000000000005Q173.496 -4.788 172.98000000000002 -4.548Q173.67600000000002 -4.368 174.048 -3.846Q174.42000000000002 -3.3240000000000003 174.42000000000002 -2.496Q174.42000000000002 -1.764 174.15000000000003 -1.278Q173.88000000000002 -0.792 173.406 -0.51Q172.93200000000002 -0.228 172.32000000000002 -0.114Q171.70800000000003 0.0 171.024 0.0ZM169.32000000000002 -1.368H171.108Q171.44400000000002 -1.368 171.76800000000003 -1.416Q172.092 -1.464 172.356 -1.584Q172.62 -1.704 172.77 -1.9380000000000002Q172.92000000000002 -2.172 172.92000000000002 -2.544Q172.92000000000002 -2.88 172.8 -3.096Q172.68 -3.3120000000000003 172.47000000000003 -3.438Q172.26000000000002 -3.564 171.97200000000004 -3.6180000000000003Q171.68400000000003 -3.672 171.372 -3.672H169.32000000000002ZM169.32000000000002 -4.932H170.90400000000002Q171.276 -4.932 171.57600000000002 -5.0040000000000004Q171.876 -5.0760000000000005 172.092 -5.220000000000001Q172.30800000000002 -5.364 172.428 -5.586Q172.548 -5.808 172.548 -6.12Q172.548 -6.54 172.36200000000002 -6.75Q172.17600000000002 -6.96 171.85200000000003 -7.038Q171.52800000000002 -7.1160000000000005 171.132 -7.1160000000000005H169.32000000000002Z M178.5 0.0V-8.484H180.0V-4.836H181.224L183.612 -8.484H185.316L182.48399999999998 -4.332L185.328 0.0H183.576L181.296 -3.468H180.0V0.0Z M188.124 0.0 191.376 -8.484H193.164L196.404 0.0H194.784L194.22 -1.572H190.308L189.732 0.0ZM190.78799999999998 -2.928H193.72799999999998L192.26399999999998 -6.972Z"/><circle cx="329.00" cy="337.45" r="1.9" fill="#C9A45C"/><path fill="#EDE6D8" transform="translate(344.14 341.75)" d="M0.9480000000000001 0.0V-8.484H7.884V0.0H6.384V-7.128H2.448V0.0Z M16.067999999999998 0.096Q14.76 0.096 13.841999999999999 -0.456Q12.924 -1.008 12.437999999999999 -1.992Q11.952 -2.976 11.952 -4.236Q11.952 -5.5200000000000005 12.443999999999999 -6.498Q12.936 -7.476 13.86 -8.034Q14.783999999999999 -8.592 16.092 -8.592Q17.4 -8.592 18.317999999999998 -8.040000000000001Q19.236 -7.488 19.728 -6.51Q20.22 -5.532 20.22 -4.26Q20.22 -3.0 19.733999999999998 -2.016Q19.247999999999998 -1.032 18.317999999999998 -0.468Q17.387999999999998 0.096 16.067999999999998 0.096ZM16.092 -1.296Q17.003999999999998 -1.296 17.58 -1.7160000000000002Q18.156 -2.136 18.426 -2.808Q18.695999999999998 -3.48 18.695999999999998 -4.236Q18.695999999999998 -4.812 18.546 -5.34Q18.396 -5.868 18.078 -6.288Q17.759999999999998 -6.708 17.268 -6.954000000000001Q16.776 -7.2 16.092 -7.2Q15.192 -7.2 14.61 -6.78Q14.027999999999999 -6.36 13.751999999999999 -5.688000000000001Q13.475999999999999 -5.016 13.475999999999999 -4.236Q13.475999999999999 -3.468 13.751999999999999 -2.7960000000000003Q14.027999999999999 -2.124 14.61 -1.71Q15.192 -1.296 16.092 -1.296Z M23.412 2.208V-1.368Q23.892 -1.368 24.125999999999998 -1.59Q24.36 -1.812 24.468 -2.148Q24.576 -2.484 24.636 -2.886Q24.695999999999998 -3.2880000000000003 24.738 -3.708Q24.779999999999998 -4.128 24.804 -4.5360000000000005Q24.863999999999997 -5.556 24.887999999999998 -6.534000000000001Q24.912 -7.5120000000000005 24.924 -8.484H30.732V-1.368H31.752V2.208H30.252V0.0H24.912V2.208ZM29.232 -1.368V-7.1160000000000005H26.328L26.244 -4.236Q26.232 -3.972 26.214 -3.6180000000000003Q26.195999999999998 -3.2640000000000002 26.147999999999996 -2.88Q26.099999999999998 -2.496 26.016 -2.106Q25.932 -1.716 25.788 -1.368Z M34.872 0.0 38.123999999999995 -8.484H39.912L43.152 0.0H41.532L40.967999999999996 -1.572H37.056L36.48 0.0ZM37.536 -2.928H40.476L39.012 -6.972Z M46.788000000000004 0.0V-8.484H49.980000000000004Q50.940000000000005 -8.484 51.642 -8.19Q52.344 -7.896 52.734 -7.26Q53.124 -6.6240000000000006 53.124 -5.5920000000000005Q53.124 -4.6080000000000005 52.69200000000001 -3.9480000000000004Q52.260000000000005 -3.2880000000000003 51.516000000000005 -2.958Q50.772000000000006 -2.628 49.812000000000005 -2.628H48.288000000000004V0.0ZM48.288000000000004 -3.972H49.788000000000004Q50.616 -3.972 51.120000000000005 -4.368Q51.624 -4.764 51.624 -5.6160000000000005Q51.624 -6.36 51.20400000000001 -6.738Q50.784000000000006 -7.1160000000000005 49.908 -7.1160000000000005H48.288000000000004Z M57.144 0.0V-8.484H58.644V-4.836H59.867999999999995L62.256 -8.484H63.96L61.128 -4.332L63.971999999999994 0.0H62.22L59.94 -3.468H58.644V0.0Z M67.66799999999999 0.0V-8.484H69.16799999999999V-2.472L73.392 -8.484H74.736V0.0H73.236V-5.94L69.0 0.0Z M88.812 0.096Q87.49199999999999 0.096 86.59199999999998 -0.45Q85.692 -0.996 85.23599999999999 -1.968Q84.78 -2.94 84.78 -4.224Q84.78 -5.508 85.24799999999999 -6.492Q85.716 -7.476 86.61599999999999 -8.034Q87.51599999999999 -8.592 88.812 -8.592Q89.77199999999999 -8.592 90.50399999999999 -8.268Q91.23599999999999 -7.944 91.698 -7.35Q92.16 -6.756 92.292 -5.892H90.84Q90.672 -6.5040000000000004 90.156 -6.852Q89.64 -7.2 88.812 -7.2Q87.91199999999999 -7.2 87.35999999999999 -6.78Q86.80799999999999 -6.36 86.562 -5.7Q86.316 -5.04 86.316 -4.284Q86.316 -3.504 86.574 -2.8200000000000003Q86.832 -2.136 87.39599999999999 -1.7160000000000002Q87.96 -1.296 88.848 -1.296Q89.39999999999999 -1.296 89.814 -1.452Q90.228 -1.608 90.50999999999999 -1.9020000000000001Q90.792 -2.196 90.89999999999999 -2.592H92.42399999999999Q92.28 -1.74 91.782 -1.1400000000000001Q91.28399999999999 -0.54 90.52199999999999 -0.22200000000000003Q89.75999999999999 0.096 88.812 0.096Z M101.71199999999999 2.208V-1.368Q102.192 -1.368 102.42599999999999 -1.59Q102.66 -1.812 102.768 -2.148Q102.87599999999999 -2.484 102.93599999999999 -2.886Q102.996 -3.2880000000000003 103.038 -3.708Q103.08 -4.128 103.104 -4.5360000000000005Q103.164 -5.556 103.18799999999999 -6.534000000000001Q103.21199999999999 -7.5120000000000005 103.22399999999999 -8.484H109.032V-1.368H110.05199999999999V2.208H108.55199999999999V0.0H103.21199999999999V2.208ZM107.532 -1.368V-7.1160000000000005H104.628L104.544 -4.236Q104.532 -3.972 104.514 -3.6180000000000003Q104.496 -3.2640000000000002 104.448 -2.88Q104.39999999999999 -2.496 104.316 -2.106Q104.232 -1.716 104.088 -1.368Z M114.264 -1.416Q114.792 -1.416 115.146 -1.482Q115.5 -1.548 115.77000000000001 -1.752Q116.04 -1.956 116.28 -2.376L113.016 -8.484H114.768L117.084 -3.84L118.944 -8.484H120.552L118.70400000000001 -4.176Q118.524 -3.744 118.29599999999999 -3.2220000000000004Q118.068 -2.7 117.798 -2.184Q117.528 -1.668 117.22200000000001 -1.23Q116.916 -0.792 116.568 -0.54Q116.136 -0.228 115.578 -0.108Q115.02 0.012 114.264 0.012Z M124.104 0.0V-8.484H125.604V-1.368H128.316V-8.484H129.816V-1.368H132.52800000000002V-8.484H134.02800000000002V0.0Z M142.21200000000002 0.096Q140.90400000000002 0.096 139.98600000000002 -0.456Q139.068 -1.008 138.582 -1.992Q138.096 -2.976 138.096 -4.236Q138.096 -5.5200000000000005 138.58800000000002 -6.498Q139.08 -7.476 140.00400000000002 -8.034Q140.92800000000003 -8.592 142.23600000000002 -8.592Q143.544 -8.592 144.46200000000002 -8.040000000000001Q145.38000000000002 -7.488 145.872 -6.51Q146.364 -5.532 146.364 -4.26Q146.364 -3.0 145.87800000000001 -2.016Q145.39200000000002 -1.032 144.46200000000002 -0.468Q143.532 0.096 142.21200000000002 0.096ZM142.23600000000002 -1.296Q143.14800000000002 -1.296 143.72400000000002 -1.7160000000000002Q144.3 -2.136 144.57 -2.808Q144.84 -3.48 144.84 -4.236Q144.84 -4.812 144.69 -5.34Q144.54000000000002 -5.868 144.22200000000004 -6.288Q143.90400000000002 -6.708 143.41200000000003 -6.954000000000001Q142.92000000000002 -7.2 142.23600000000002 -7.2Q141.336 -7.2 140.75400000000002 -6.78Q140.17200000000003 -6.36 139.89600000000002 -5.688000000000001Q139.62 -5.016 139.62 -4.236Q139.62 -3.468 139.89600000000002 -2.7960000000000003Q140.17200000000003 -2.124 140.75400000000002 -1.71Q141.336 -1.296 142.23600000000002 -1.296Z M150.43200000000002 0.0V-8.484H151.93200000000002V-2.472L156.156 -8.484H157.5V0.0H156.0V-5.94L151.764 0.0ZM153.984 -9.06Q153.288 -9.06 152.784 -9.276Q152.28 -9.492 151.998 -9.93Q151.716 -10.368 151.692 -11.004H152.964Q152.988 -10.596 153.27 -10.374Q153.55200000000002 -10.152000000000001 153.996 -10.152000000000001Q154.44 -10.152000000000001 154.716 -10.374Q154.99200000000002 -10.596 155.00400000000002 -11.004H156.288Q156.264 -10.368 155.98200000000003 -9.93Q155.70000000000002 -9.492 155.19 -9.276Q154.68 -9.06 153.984 -9.06Z"/><rect x="516.59" y="337.25" width="56" height="1" fill="#C9A45C"/><g transform="translate(190.0 363.75)" fill="#C9A45C"><rect x="0" y="6.5" width="104" height="1"/><rect x="136" y="6.5" width="104" height="1"/><path d="M120 0 L123 7 L120 14 L117 7 Z"/><circle cx="110" cy="7" r="1.6"/><circle cx="130" cy="7" r="1.6"/></g></svg></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <button type="button" id="skip" data-i="iSkip">Пропустить</button>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg",K=1.5,TG="https://t.me/faya_design_bot";
+// ---- languages: Russian lives in the markup, Uzbek and English in T ----
+const T={uz:{"title": "Podarkachi: lazer gravirovka va qalbdan sovg‘alar", "desc": "Podarkachi: Namanganda lazer gravirovka. Logotipingiz yoki ismingiz bilan soatlar, lavhalar, emblemalar va sovg‘a to‘plamlari.", "nTop": "Bosh sahifa", "nCat": "Katalog", "nWorks": "Ishlar", "nOrg": "Tashkilotlarga", "nCard": "O‘z gravirovkangiz", "nHow": "Buyurtma berish", "nFaq": "Savollar", "nCont": "Aloqa", "bTg": "Telegramda yozish", "bCall": "Qo‘ng‘iroq qilish", "sheetT": "Bo‘limlar", "navL": "Sayt bo‘limlari", "langL": "Til", "hKick": "Lazer gravirovka · Namangan", "hT1": "Sovg‘alar", "hT2": "Esda qoladigan", "hRev": 1, "hLead": "Ustaxonamizga marhamat. Soatlar, lavhalar, emblemalar va sovg‘a to‘plamlari: sizning logotipingiz yoki ismingiz bilan. Gravirovka maketini [[bepul]] chizamiz.", "bCat": "Katalogni ko‘rish", "t1": "3 yillik tajriba, 1 000 dan ortiq buyurtma", "t2": "Butun dunyo bo‘ylab yetkazib berish", "t3": "Bitta sovg‘adan katta partiyagacha", "hCap": "Namangandagi ofisimiz", "aOffice": "Ofisdagi yashil devorda Laser Cards yozuvi", "scroll": "Pastga suring", "cK": "Katalog", "cH": "Nimalarga *gravirovka qilamiz*", "cP1": "Narx kelishiladi: u buyum va adadga bog‘liq.", "cP2": "Bitta sovg‘a va kompaniya uchun partiya alohida hisoblanadi.", "cHint": "Suring, katalog aylanadi", "ask": "Narxini bilish →", "c1h": "Gravirovkali soatlar", "c1p": "Siferblatda logotip, korpusda yozuv, qutida plastinka", "c2h": "Lavhalar va beyjlar", "c2p": "Xonalar, zallar, stollar va xodimlar uchun", "c3h": "Emblemalar va gerblar", "c3p": "Tashkilotlar uchun po‘latdan kesilgan buyumlar", "c4h": "Kundaliklar", "c4p": "Muqovada ism, lavozim yoki logotip", "c5h": "Termoslar va ruchkalar", "c5p": "Har bir buyumda ism yoki logotip", "c6h": "Sovg‘a to‘plamlari", "c6p": "Kundalik, ruchka, brelok va vizitnitsa bir uslubda", "c7h": "Haykalchalar, kuboklar va medallar", "c7p": "Gravirovkali mukofotlar: kuboklar, medallar, plaketkalar va haykalchalar", "c8h": "Po‘latdan katta soatlar", "c8p": "Zanglamaydigan po‘latdan logotipli soatlar, katta xonalar uchun diametri 1 metrgacha", "c9h": "Shildiklar va jetonlar", "c9p": "Uskunalar uchun lavhachalar, birkalar va QR-kodli jetonlar", "c10h": "Esdalik sovg‘alari va bilaguzuklar", "c10p": "Nomli bilaguzuklar, soat g‘iloflari, xattotlik va esdalik pichoqlar", "wK": "Bizning ishlar", "wH": "Ustaxonamizda *tayyorlangan*", "wP": "Haqiqiy buyurtmalar: bitta sovg‘adan tashkilot uchun partiyagacha. Kattaroq ko‘rish uchun rasmni bosing.", "wMore": "Barcha ishlarni ko‘rsatish", "lbWant": "Shunaqasini xohlayman", "close": "Yopish", "prev": "Oldingi rasm", "next": "Keyingi rasm", "oK": "Tashkilotlar uchun", "oH": "*Logotipingiz* bilan sovg‘alar partiyasi", "oP": "Bayram, yubiley yoki mehmonlar uchun. Davlat idoralari, o‘quv muassasalari va kompaniyalar buyurtmalarini bajaramiz.", "o1": "Gravirovka dizaynini tayyorlab, maketni ko‘rsatamiz", "o2": "Butun partiyani bir xil sifatda gravirovka qilamiz", "o3": "Quti va shkatulkalarga joylaymiz", "oB": "Partiyani hisoblash", "aOrg": "Plastinkali qizil sovg‘a qutisidagi soat", "bK": "O‘z gravirovkangiz", "bH": "Kartani *bir daqiqada* yig‘ing", "bP": "Eskizni tanlang, ismingizni yozing va metallda qanday ko‘rinishini ko‘ring.", "lText": "Orqa tomondagi ism", "phText": "Ismingiz", "lTpl": "Old tomondagi eskiz", "lSize": "Eskiz o‘lchami", "lMetal": "Metall", "bDone": "Tayyor", "bNext": "Davom etish", "bReset": "Qaytadan", "bOrder": "Buyurtma berish", "rough": "Bu taxminiy ko‘rinish. Yakuniy maketni dizaynerimiz bepul tayyorlaydi va ish boshlanishidan oldin ko‘rsatadi.", "hintRot": "Aylantirish uchun kartani torting", "stageL": "Karta ko‘rinishi. Chap va o‘ng strelkalar uni aylantiradi.", "nmDef": "ISMINGIZ", "backRole": "Lavozimingiz", "tp1": "Podarkachi logotipi", "tp2": "Gerb", "tp3": "Toj", "tp4": "Yulduz", "tp5": "Yurak", "tpUp": "O‘z logotipingiz", "mGold": "oltin", "mSilver": "kumush", "mBlack": "qora", "msg": "Assalomu alaykum! Gravirovka buyurtma qilmoqchiman.", "msgCat": "Assalomu alaykum! Qiziqtiradi: ", "msgLike": "Assalomu alaykum! Shunga o‘xshashini xohlayman: ", "msgOrg": "Assalomu alaykum! Logotipli sovg‘alar partiyasi kerak.", "msgCard": "Assalomu alaykum! Gravirovkali metall karta buyurtma qilmoqchiman. Eskiz: {s}, metall: {m}", "msgName": ", ism: «{t}»", "upSketch": "o‘z logotipim, faylni yuboraman", "sK": "Buyurtma berish", "sH": "Uch *qadam*", "s1h": "Telegramda yozing", "s1p": "Nima kerak, nechta va qaysi sanaga.", "s2h": "Maketni tasdiqlang", "s2p": "Dizaynni bepul chizamiz va narxni kelishamiz.", "s3h": "Sovg‘alarni oling", "s3p": "Gravirovka qilib, O‘zbekiston va butun dunyo bo‘ylab yetkazib beramiz.", "qK": "Savollar", "qH": "Ko‘p beriladigan *savollar*", "qS": "Javob topmadingizmi? Yozing, Telegramda javob beramiz.", "k1q": "Gravirovka qancha turadi?", "k1a": "Narx kelishiladi: u buyum, material va adadga bog‘liq. Nima kerakligini yozing, ish boshlanishidan oldin narxni aytamiz.", "k2q": "Bitta sovg‘a buyurtma qilsa bo‘ladimi?", "k2a": "Ha. Bitta nomli sovg‘ani ham, tashkilot uchun partiyani ham tayyorlaymiz.", "k3q": "Maket uchun nima kerak?", "k3a": "Logotip yoki matn va istaklaringiz. Gravirovka maketini bepul chizamiz va ish boshlanishidan oldin ko‘rsatamiz.", "k4q": "Nimaga gravirovka qilasiz?", "k4a": "Metall, yog‘och, charm va shishaga: soatlar, lavhalar, emblemalar, kundaliklar, termoslar va ruchkalar.", "k6q": "Muddat va yetkazib berish qanday?", "k6a": "Muddat buyum va adadga bog‘liq, uni narx bilan birga aytamiz. Sovg‘a aniq sanaga kerak bo‘lsa, darhol yozing. O‘zbekiston va butun dunyo bo‘ylab jo‘natamiz.", "kK": "Aloqa", "kH": "Keling yoki *yozing*", "kP": "Telegramda javob beramiz, buyum tanlashga yordam beramiz va gravirovka maketini ko‘rsatamiz.", "ofL": "Ofis", "of1": "Namangan, O‘zbekiston", "ofA": "Aniq manzilni Telegramda yuboramiz", "hrs": "Har kuni 9:00 dan 18:00 gacha", "hrs1": "Har kuni", "hrs2": "9:00 dan 18:00 gacha", "lPhone": "Telefon", "lCh": "Ishlar kanali", "ftCo": "«LASER CARDS» MChJ", "ftDel": "Butun dunyo bo‘ylab yetkazib berish", "iSkip": "O‘tkazib yuborish", "lHrs": "Ish vaqti", "lDel": "Yetkazib berish", "vDel": "Butun dunyo bo‘ylab", "adr": "Xamroh ko‘chasi, 5", "mAdr": "Namangan, Xamroh ko‘chasi, 5", "waB": "WhatsAppda yozish", "o4": "Barcha to‘lov turlarini qabul qilamiz", "k5q": "O‘z buyumimga gravirovka qilsa bo‘ladimi?", "k5a": "Ha. Mijozning buyumlariga gravirovka qilamiz: soat, pichoq, ruchka va boshqalar. Buyum rasmini Telegramga yuboring, imkoniyatini aytamiz.", "aLogo": "Podarkachi logotipi", "ftInn": "STIR", "mapL": "Xarita: Podarkachi ofisi, Namangan", "mRoute": "Marshrut tuzish", "mOff": "Xarita internet ulanganda ochiladi", "zIn": "Yaqinlashtirish", "zOut": "Uzoqlashtirish", "c11h": "Brend soatlar", "c11p": "Rasmiy kafolatli original brend soatlar, sizning gravirovkangiz bilan", "c12h": "Soatlar uchun guvohnomalar", "c12p": "Sovg‘a soati uchun guvohnoma: oluvchining ismi, soat surati va gerbli muqova", "k7q": "Sovg‘a soatlari uchun guvohnoma qilasizmi?", "k7a": "Ha. Sovg‘a soatlari uchun guvohnoma tayyorlaymiz: oluvchining ismi, soat surati va tashkilotingiz matni. Namunasi «Bizning ishlar» bo‘limida.", "g1": "Noutbuk klavishlarida kirill harflari", "g2": "Diametri 1 metrli zanglamaydigan po‘lat soat", "g3": "Rasmiy kafolatli brend soat", "g4": "Sovg‘a soati uchun guvohnoma", "g5": "Gerbli mukofot haykalchasi", "g6": "Kompaniya logotipli termos", "g7": "Siferblatida gerb tushirilgan soat", "g8": "Tabrik yozuvli qutidagi ayollar soati", "g9": "8-mart uchun qizil g‘ilofdagi soatlar", "g10": "Mustaqillik kuniga qutidagi soat", "g11": "Qizil tasmali soat va nomli plastinka", "g12": "Gerbli qutidagi soat", "g13": "Tashkilot bayroqchasi bilan qutidagi soat", "g14": "Qutidagi soatlar partiyasi", "g15": "Oltin emblemali kundalik va ruchka", "g16": "Muqovasida gerb bo‘lgan kundalik", "g17": "Nomli kundalik va ruchka", "g18": "Qutidagi nomli kundaliklar", "g19": "Oltin medalyonli kundaliklar", "g20": "Kompaniya logotipli kundaliklar", "g21": "Nomli sovg‘a to‘plami", "g22": "Logotipli sovg‘a to‘plami", "g23": "Termos va aksessuarli to‘plamlar", "g24": "Qopqog‘ida gravirovkali to‘plam", "g25": "Uch rangdagi «Direktor» lavhalari", "g26": "Zal uchun lavha", "g27": "Direktor eshigi uchun lavha", "g28": "Shifokor eshigi uchun lavha", "g29": "«Stol band» stol lavhasi", "g30": "Shifokorlar uchun po‘lat beyjlar", "g31": "Shifokorlar uchun oltin rang beyjlar", "g32": "Devor uchun po‘lat gerb", "g33": "Xonadagi gerb", "g34": "Sovg‘a qutilaridagi emblemalar", "g35": "Lentali medallar", "g36": "Pogonli mukofot plaketkasi", "g37": "G‘ilofdagi mukofot plaketkasi", "g38": "Lentali kubok", "g39": "Logotipli po‘lat devor soati", "g40": "Sovg‘a g‘ilofidagi gerbli soat", "g41": "Uskunalar uchun shildiklar", "g42": "Liftlar uchun shildiklar", "g43": "QR-kodli jetonlar", "g44": "Logotipli birkalar partiyasi", "g45": "Ota-ona raqami yozilgan bolalar bilaguzuklari", "g46": "Tabrik yozuvli soat g‘ilofi", "g47": "Ramkadagi xattotlik", "g48": "G‘ilofdagi esdalik pichoq", "g49": "Logotipli termos", "g50": "Naqshli metall karta", "g51": "Po‘lat metall karta", "c13h": "Klaviatura gravirovkasi", "c13p": "Noutbuk klavishlariga kirill yoki istalgan alifboni tushiramiz. Harflar yoritgich bilan birga yonadi"},en:{"title": "Podarkachi: laser engraving and gifts with soul", "desc": "Podarkachi: laser engraving in Namangan. Watches, plaques, emblems and gift sets with your logo or name.", "nTop": "Home", "nCat": "Catalog", "nWorks": "Our work", "nOrg": "For organizations", "nCard": "Your engraving", "nHow": "How to order", "nFaq": "FAQ", "nCont": "Contacts", "bTg": "Message on Telegram", "bCall": "Call", "sheetT": "Sections", "navL": "Site sections", "langL": "Language", "hKick": "Laser engraving · Namangan", "hT1": "Gifts", "hT2": "that stay", "hLead": "Step into our workshop. Watches, plaques, emblems and gift sets with your logo or name. We draw the engraving mockup for [[free]].", "bCat": "View the catalog", "t1": "3 years, over 1,000 orders", "t2": "Worldwide delivery", "t3": "From one gift to a full batch", "hCap": "Our office in Namangan", "aOffice": "Laser Cards sign on a green wall in the office", "scroll": "Scroll down", "cK": "Catalog", "cH": "What we *engrave*", "cP1": "Prices are quoted per order: they depend on the item and the quantity.", "cP2": "A single gift and a company batch are priced differently.", "cHint": "Scroll and the catalog turns", "ask": "Ask for a price →", "c1h": "Engraved watches", "c1p": "Logo on the dial, text on the case, a plate in the box", "c2h": "Plaques and badges", "c2p": "For offices, halls, desks and staff", "c3h": "Emblems and crests", "c3p": "Cut steel pieces for organizations", "c4h": "Notebooks", "c4p": "With a name, a title or a logo on the cover", "c5h": "Flasks and pens", "c5p": "A name or a logo on every item", "c6h": "Gift sets", "c6p": "Notebook, pen, key ring and card holder in one style", "c7h": "Statuettes, trophies and medals", "c7p": "Engraved awards: trophy cups, medals, plaques and statuettes", "c8h": "Large steel clocks", "c8p": "Stainless-steel clocks with your logo, up to 1 metre across for large spaces", "c9h": "Nameplates and tags", "c9p": "Equipment plates, labels and QR-code tags", "c10h": "Keepsakes and bracelets", "c10p": "Name bracelets, watch cases, calligraphy and souvenir knives", "wK": "Our work", "wH": "Made in the *workshop*", "wP": "Real orders: from one gift to a batch for an organization. Tap a photo to take a closer look.", "wMore": "Show all work", "lbWant": "I want one like this", "close": "Close", "prev": "Previous photo", "next": "Next photo", "oK": "For organizations", "oH": "A batch of gifts with *your logo*", "oP": "For a holiday, an anniversary or a delegation. We take orders from public bodies, schools and universities, and companies.", "o1": "We prepare the engraving design and show a mockup", "o2": "We engrave the whole batch to the same quality", "o3": "We pack the gifts in boxes and cases", "oB": "Get a quote for a batch", "aOrg": "Watch in a red gift box with an engraved plate", "bK": "Your engraving", "bH": "Build a card *in a minute*", "bP": "Pick a sketch, type a name and see how it sits on metal.", "lText": "Name on the back", "phText": "Your name", "lTpl": "Sketch on the front", "lSize": "Sketch size", "lMetal": "Metal", "bDone": "Done", "bNext": "Next", "bReset": "Start over", "bOrder": "Order", "rough": "This is a rough preview. Our designer makes the final mockup for free and shows it to you before any work starts.", "hintRot": "Drag the card to turn it", "stageL": "Card preview. Left and right arrows turn it.", "nmDef": "YOUR NAME", "backRole": "Your title", "tp1": "Podarkachi logo", "tp2": "Crest", "tp3": "Crown", "tp4": "Star", "tp5": "Heart", "tpUp": "Your own logo", "mGold": "gold", "mSilver": "silver", "mBlack": "black", "msg": "Hello! I would like to order an engraving.", "msgCat": "Hello! I am interested in: ", "msgLike": "Hello! I would like something like this: ", "msgOrg": "Hello! I need a batch of gifts with a logo.", "msgCard": "Hello! I would like a metal card with engraving. Sketch: {s}, metal: {m}", "msgName": ", name: “{t}”", "upSketch": "my own logo, I will send the file", "sK": "How to order", "sH": "Three *steps*", "s1h": "Message us on Telegram", "s1p": "What you need, how many and by what date.", "s2h": "Approve the mockup", "s2p": "We draw the design for free and agree on the price.", "s3h": "Receive your gifts", "s3p": "We engrave and deliver across Uzbekistan and worldwide.", "qK": "FAQ", "qH": "Common *questions*", "qS": "Did not find your answer? Message us and we will reply on Telegram.", "k1q": "How much does engraving cost?", "k1a": "Prices are quoted per order: they depend on the item, the material and the quantity. Tell us what you need and we will give you the price before any work starts.", "k2q": "Can I order a single gift?", "k2a": "Yes. We make one personalised gift as well as a batch for an organization.", "k3q": "What do you need for the mockup?", "k3a": "A logo or text and your wishes. We draw the engraving mockup for free and show it before any work starts.", "k4q": "What do you engrave on?", "k4a": "Metal, wood, leather and glass: watches, plaques, emblems, notebooks, flasks and pens.", "k6q": "How long does it take, and do you deliver?", "k6a": "Timing depends on the item and the quantity, and we tell you together with the price. If you need the gift by a date, say so right away. We ship across Uzbekistan and worldwide.", "kK": "Contacts", "kH": "Visit us or *message us*", "kP": "We reply on Telegram, suggest an item and show the engraving mockup.", "ofL": "Office", "of1": "Namangan, Uzbekistan", "ofA": "We will send the exact address on Telegram", "hrs": "Every day, 9:00 to 18:00", "hrs1": "Every day", "hrs2": "9:00 to 18:00", "lPhone": "Phone", "lCh": "Channel with our work", "ftCo": "LASER CARDS LLC", "ftDel": "Worldwide delivery", "iSkip": "Skip", "lHrs": "Hours", "lDel": "Delivery", "vDel": "Worldwide", "adr": "5 Xamroh Street", "mAdr": "Namangan, 5 Xamroh Street", "waB": "Message on WhatsApp", "o4": "We accept all payment methods", "k5q": "Can you engrave my own item?", "k5a": "Yes. We engrave customers’ own items: a watch, a knife, a pen and more. Send a photo on Telegram and we will tell you if it can be done.", "aLogo": "Podarkachi logo", "ftInn": "TIN", "mapL": "Map: Podarkachi office in Namangan", "mRoute": "Get directions", "mOff": "The map loads when you are online", "zIn": "Zoom in", "zOut": "Zoom out", "c11h": "Brand-name watches", "c11p": "Original designer watches with an official warranty and your engraving", "c12h": "Watch certificates", "c12p": "A certificate for a gift watch: the recipient’s name, a photo of the watch and a crested cover", "k7q": "Do you make certificates for gift watches?", "k7a": "Yes. We make a certificate for a gift watch with the recipient’s name, a photo of the watch and text from your organization. You can see an example under Our work.", "g1": "Cyrillic on laptop keys", "g2": "Stainless-steel clock, 1 metre across", "g3": "Brand-name watch with an official warranty", "g4": "Certificate for a gift watch", "g5": "Award statuette with a crest", "g6": "Flask with a company logo", "g7": "Watch with a crest on the dial", "g8": "Ladies' watch in a box with a greeting", "g9": "Watches in red cases for 8 March", "g10": "Watch in a box for Independence Day", "g11": "Watch with a red strap and a name plate", "g12": "Watch in a box with a crest", "g13": "Watch in a box with an organisation flag", "g14": "A batch of boxed watches", "g15": "Planner with a gold emblem and a pen", "g16": "Planner with a crest on the cover", "g17": "Personalised planner with a pen", "g18": "Personalised planners in boxes", "g19": "Planners with a gold medallion", "g20": "Planners with a company logo", "g21": "Personalised gift set", "g22": "Gift set with a logo", "g23": "Sets with a flask and accessories", "g24": "Set with an engraved lid", "g25": "“Direktor” plaques in three finishes", "g26": "Hall sign", "g27": "Director's door plaque", "g28": "Doctor's door plaque", "g29": "“Reserved” table sign", "g30": "Steel badges for doctors", "g31": "Gold-finish badges for doctors", "g32": "Steel wall crest", "g33": "Crest in an office", "g34": "Emblems on gift boxes", "g35": "Medals with ribbons", "g36": "Award plaque with shoulder boards", "g37": "Award plaque in a case", "g38": "Trophy cup with ribbons", "g39": "Steel wall clock with a logo", "g40": "Crest clock in a presentation case", "g41": "Equipment nameplates", "g42": "Lift nameplates", "g43": "Tags with a QR code", "g44": "A batch of logo tags", "g45": "Kids' bracelets with parents' contacts", "g46": "Watch case with a greeting", "g47": "Framed calligraphy", "g48": "Souvenir knife in a case", "g49": "Flask with a logo", "g50": "Metal card with a pattern", "g51": "Steel metal card", "c13h": "Keyboard engraving", "c13p": "We engrave Cyrillic or any alphabet on laptop keys. The letters light up with the backlight"}},R={"title": "Podarkachi: лазерная гравировка и подарки с душой", "desc": "Podarkachi: лазерная гравировка в Намангане. Часы, таблички, эмблемы и подарочные наборы с вашим логотипом или именем.", "hT1": "Подарки,", "hT2": "которые остаются", "navL": "Разделы сайта", "langL": "Язык", "aOffice": "Вывеска Laser Cards на зелёной стене в офисе", "aOrg": "Часы в красной подарочной коробке с пластиной", "wMore": "Показать все работы", "prev": "Предыдущее фото", "next": "Следующее фото", "phText": "Ваше имя", "stageL": "Предпросмотр карты. Стрелки влево и вправо поворачивают её.", "nmDef": "ВАШЕ ИМЯ", "tp1": "Логотип Podarkachi", "tp2": "Герб", "tp3": "Корона", "tp4": "Звезда", "tp5": "Сердце", "tpUp": "Свой логотип", "mGold": "золото", "mSilver": "серебро", "mBlack": "чёрный", "msg": "Здравствуйте! Хочу заказать гравировку.", "msgCat": "Здравствуйте! Интересует: ", "msgLike": "Здравствуйте! Хочу похожее: ", "msgOrg": "Здравствуйте! Нужна партия подарков с логотипом.", "msgCard": "Здравствуйте! Хочу металлическую карту с гравировкой. Эскиз: {s}, металл: {m}", "msgName": ", имя: «{t}»", "upSketch": "свой логотип, пришлю файлом", "aLogo": "Логотип Podarkachi", "mapL": "Карта: офис Podarkachi в Намангане", "zIn": "Приблизить", "zOut": "Отдалить", "c11h": "Брендовые часы", "c11p": "Оригинальные часы известных брендов с официальной гарантией и вашей гравировкой", "c12h": "Удостоверения к часам", "c12p": "Удостоверение к подарочным часам: имя получателя, фото часов и обложка с гербом", "k7q": "Делаете удостоверение к подарочным часам?", "k7a": "Да. К подарочным часам оформляем удостоверение: имя получателя, фото часов и текст от вашей организации. Пример есть в разделе «Наши работы».", "g1": "Кириллица на клавишах ноутбука", "g2": "Часы из нержавеющей стали диаметром 1 метр", "g3": "Брендовые часы с официальной гарантией", "g4": "Удостоверение к подарочным часам", "g5": "Наградная статуэтка с гербом", "g6": "Термос с логотипом компании", "g7": "Часы с гербом на циферблате", "g8": "Женские часы в коробке с поздравлением", "g9": "Часы в красных футлярах к 8 Марта", "g10": "Часы в шкатулке ко Дню независимости", "g11": "Часы с красным ремешком и именной пластиной", "g12": "Часы в шкатулке с гербом", "g13": "Часы в шкатулке с флажком организации", "g14": "Партия часов в шкатулках", "g15": "Ежедневник с золотой эмблемой и ручкой", "g16": "Ежедневник с гербом на обложке", "g17": "Именной ежедневник с ручкой", "g18": "Именные ежедневники в коробках", "g19": "Ежедневники с золотым медальоном", "g20": "Ежедневники с логотипом компании", "g21": "Именной подарочный набор", "g22": "Подарочный набор с логотипом", "g23": "Наборы с термосом и аксессуарами", "g24": "Набор с гравировкой на крышке", "g25": "Таблички «Direktor» трёх цветов", "g26": "Табличка для зала", "g27": "Табличка на дверь директора", "g28": "Табличка на дверь врача", "g29": "Настольная табличка «Стол заказан»", "g30": "Бейджи для врачей, сталь", "g31": "Бейджи для врачей, золото", "g32": "Герб из стали на стену", "g33": "Герб в кабинете", "g34": "Эмблемы на подарочных шкатулках", "g35": "Медали с лентами", "g36": "Наградная плакетка с погонами", "g37": "Наградная плакетка в футляре", "g38": "Кубок с лентами", "g39": "Настенные часы из стали с логотипом", "g40": "Часы с гербом в подарочном футляре", "g41": "Шильдики для оборудования", "g42": "Шильдики для лифтов", "g43": "Жетоны с QR-кодом", "g44": "Партия бирок с логотипом", "g45": "Детские браслеты с контактами родителей", "g46": "Футляр для часов с поздравлением", "g47": "Каллиграфия в раме", "g48": "Сувенирный нож в футляре", "g49": "Термос с логотипом", "g50": "Металлическая карта с узором", "g51": "Металлическая карта, сталь", "c13h": "Гравировка клавиатуры", "c13p": "Наносим кириллицу или любой алфавит на клавиши ноутбука. Буквы светятся вместе с подсветкой"},RU={};
+let lang="ru";
+function store(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+$$("[data-i]").forEach(e=>{if(!(e.dataset.i in RU))RU[e.dataset.i]=e.innerHTML});
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fmt=v=>esc(v).replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\[\[(.+?)\]\]/g,"<b>$1</b>");
+const plain=v=>String(v).replace(/<[^>]+>/g,"").replace(/\*|\[\[|\]\]/g,"").replace(/&amp;/g,"&");
+function tr(k){const v=lang==="ru"?(k in R?R[k]:RU[k]):(k in T[lang]?T[lang][k]:(k in R?R[k]:RU[k]));return v===undefined?"":plain(v)}
+const tgUrl=m=>TG+"?text="+encodeURIComponent(m);
+function logoRect(p){const s=$("#logoSlot").getBoundingClientRect(),hm=$("#hMark").getBoundingClientRect(),u=hm.width/213.9,e={left:hm.left-203.11*u,top:hm.top-35.395*u,width:620*u},k=p*p*(3-2*p);return{left:s.left+(e.left-s.left)*k,top:s.top+(e.top-s.top)*k,width:s.width+(e.width-s.width)*k}}
+function placeLogo(){if(!window.logoFree)return;const F=$("#flyLogo"),p=Math.max(0,Math.min(1,scrollY/(innerHeight*.5))),r=logoRect(p),f=Math.max(0,Math.min(1,(p-.7)/.3));F.style.transform="translate("+r.left.toFixed(1)+"px,"+r.top.toFixed(1)+"px) scale("+(r.width/620).toFixed(4)+")";F.style.opacity=(1-f).toFixed(3);$("header .logo").style.opacity=f.toFixed(3)}
+addEventListener("scroll",placeLogo,{passive:true});addEventListener("resize",placeLogo);
+function fitHero(){const b=$("#hBig"),e=$("#hSub");b.style.fontSize="100px";const bw=b.getBoundingClientRect().width,sw=e.getBoundingClientRect().width;if(bw&&sw)b.style.fontSize=(100*sw/bw).toFixed(2)+"px"}
+function setTitle(){const big=$("#hBig"),sub=$("#hSub"),h=$("#hTitle"),a=tr("hT1"),b=tr("hT2"),rev=lang!=="ru"&&T[lang].hRev;
+ [[big,a],[sub,b]].forEach(([el,t])=>{el.textContent="";[...t].forEach(ch=>{const s=document.createElement("span");s.className="ch";s.textContent=ch;el.appendChild(s)})});
+ if(rev)h.append(big);else h.prepend(big);h.setAttribute("aria-label",rev?b+" "+a:a+" "+b);fitHero()}
+function setLang(l){lang=T[l]?l:"ru";document.documentElement.lang=lang;document.title=tr("title");
+ const md=$("meta[name=description]");if(md)md.content=tr("desc");
+ $$("[data-i]").forEach(e=>{const k=e.dataset.i;e.innerHTML=lang==="ru"||!(k in T[lang])?RU[k]:fmt(T[lang][k])});
+ $$("[data-il]").forEach(e=>{const v=tr(e.dataset.il);e.setAttribute("aria-label",v);if(e.hasAttribute("title"))e.title=v});
+ $$("[data-ia]").forEach(e=>{e.alt=tr(e.dataset.ia)});
+ $$("[data-ip]").forEach(e=>{e.placeholder=tr(e.dataset.ip)});
+ $$("[data-tg]").forEach(e=>{const k=e.dataset.tg;e.href=tgUrl(k==="org"?tr("msgOrg"):k?tr("msgCat")+tr(k).toLowerCase()+".":tr("msg"))});
+ $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===lang)));
+ setTitle();if(window.cardLang)cardLang();store("podLang",lang)}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+if(document.fonts){document.fonts.ready.then(fitHero);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",fitHero)}
+addEventListener("resize",fitHero);
+
+// ---- card builder ----
+(function(){
+ const P=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+ const pt=(a,r)=>[50+Math.cos(a)*r,50+Math.sin(a)*r];
+ const leaf=(a,r,side)=>{const [x,y]=pt(a,r),deg=a*180/Math.PI+90+side*38;return `<path transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})" d="M0 0Q4 -4.6 11 0Q4 4.6 0 0Z" fill="currentColor"/>`};
+ const wreath=P(9,i=>{const a=(100+i*17)*Math.PI/180;return leaf(a,36,1)+leaf(Math.PI-a,36,-1)})+'<path d="M38 86Q50 92 62 86" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+ const S='fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"';
+ const MARK=`<g transform="scale(.5376)"><g transform="translate(-6.6 -7.5)"><path d="M84.7 13.3 A88 88 0 0 1 150.5 172.1" fill="none" stroke="currentColor" stroke-width="0.7"/><path d="M27.9 49.5 A88 88 0 0 0 137.2 179.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path fill-rule="evenodd" fill="currentColor" d="M25 27 H116 C138 27 150 44 150 66 C150 89 136 106 112 106 H64 V168 C64 171 66 172 70 172 H76 V177 H28 V172 H34 C38 172 40 171 40 168 V33 C40 31 39 31 37 31 H25 Z M64 33 V99 H110 C127 99 136 86 136 66 C136 46 127 33 112 33 Z"/><g fill="currentColor"><rect x="83" y="33" width="22" height="17" rx="1.5"/><rect x="81.5" y="50.5" width="25" height="5" rx="1"/><rect x="86" y="56" width="16" height="8" rx="1"/><path d="M88 64 H100 L97.5 72 H90.5 Z"/><rect x="92" y="72" width="4" height="6" rx="0.8"/></g><line x1="94" y1="78" x2="94" y2="177" stroke="currentColor" stroke-width="1.4"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><line x1="94" y1="177" x2="79" y2="169"/><line x1="94" y1="177" x2="109" y2="169"/><line x1="94" y1="177" x2="86" y2="163"/><line x1="94" y1="177" x2="102" y2="163"/><line x1="94" y1="177" x2="94" y2="161"/></g><path d="M91.4 177 A2.6 2.6 0 0 1 96.6 177 Z" fill="currentColor"/><g id="gift" transform="translate(0 2.25)"><rect x="113" y="143" width="54" height="31" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="110" y="132" width="60" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="138" y="132" width="4.5" height="42" fill="currentColor"/><path d="M140 132 C131 117 119 118 121 126 C122 130 130 132 140 132 Z M140 132 C149 117 161 118 159 126 C158 130 150 132 140 132 Z" fill="currentColor"/><circle cx="140.2" cy="131" r="2.6" fill="currentColor"/><path d="M140 132 L133 140 M140 132 L147 140" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><rect x="28" y="177" width="139.75" height="3.4" fill="currentColor"/></g></g>`;
+ const crest=`<path ${S} stroke-width="2.6" d="M17 8H83V46C83 68 68 84 50 94C32 84 17 68 17 46Z"/><path ${S} stroke-width="1.4" d="M23.5 14.5H76.5V46C76.5 64 64.5 77.5 50 86.5C35.5 77.5 23.5 64 23.5 46Z"/><path d="M50 22L56.2 40.4H75.7L59.9 51.9L65.9 70.3L50 59L34.1 70.3L40.1 51.9L24.3 40.4H43.8Z" fill="currentColor"/>`;
+ const TPL=[
+  {k:"tp1",s:MARK},
+  {k:"tp2",s:crest},
+  {k:"tp3",s:`<path ${S} stroke-width="2.4" d="M18 70L12 34L32 52L50 24L68 52L88 34L82 70Z"/><path ${S} stroke-width="2.4" d="M18 79H82"/><circle cx="12" cy="31" r="3.4" fill="currentColor"/><circle cx="50" cy="20" r="3.8" fill="currentColor"/><circle cx="88" cy="31" r="3.4" fill="currentColor"/><circle cx="50" cy="58" r="3" fill="currentColor"/><circle cx="34" cy="62" r="2" fill="currentColor"/><circle cx="66" cy="62" r="2" fill="currentColor"/>`},
+  {k:"tp4",s:`<g ${S} stroke-width="1.8"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="19"/><circle cx="50" cy="50" r="45"/></g>`+P(8,i=>`<path transform="rotate(${i*45} 50 50)" d="M50 34Q54 42 50 50Q46 42 50 34Z" fill="currentColor"/>`)},
+  {k:"tp5",s:`<path ${S} stroke-width="2.4" d="M50 80C22 60 14 44 22 32C29 22 43 24 50 36C57 24 71 22 78 32C86 44 78 60 50 80Z"/><path ${S} stroke-width="1.4" d="M8 88Q28 78 50 88Q72 98 92 88"/><path ${S} stroke-width="1.4" d="M34 42Q38 34 46 38"/>`}
+ ];
+ const UP={k:"tpUp",s:`<g ${S} stroke-width="2.2"><rect x="14" y="14" width="72" height="72" rx="12" stroke-dasharray="5 6"/><path d="M50 34V66M34 50H66"/></g>`};
+ const svg=s=>`<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
+ const card=$("#cardEl"),art=$("#art"),front=$("#front"),stage=$("#stage"),panel=$("#panel"),tIn=$("#tIn"),nm=$("#nm");
+ let cur=0,ry=0,busy=false,raf=0;
+ const setRot=v=>{ry=v;card.style.setProperty("--ry",v+"deg");const a=((v%360)+360)%360,k=Math.cos(a*Math.PI/180);card.style.setProperty("--sh",(-40+((a%180)/180)*80)+"%");card.style.setProperty("--rx",(6*k)+"deg")};
+ function glide(to,ms,ease){cancelAnimationFrame(raf);const from=ry,t0=performance.now();busy=true;return new Promise(res=>{(function f(now){const p=Math.min((now-t0)/ms,1);setRot(from+(to-from)*ease(p));if(p<1)raf=requestAnimationFrame(f);else{busy=false;res()}})(t0)})}
+ const out=p=>1-Math.pow(1-p,3),nearest=t=>t+Math.round((ry-t)/360)*360;
+ let upUrl="";function mono(){}
+ function pick(i,scan){cur=i;art.innerHTML=i<TPL.length?svg(TPL[i].s):`<div class="up" style="-webkit-mask-image:url(${upUrl});mask-image:url(${upUrl})"></div>`;$$("#tpl button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+  if(scan){glide(nearest(0),350,out);front.classList.remove("scan");void front.offsetWidth;front.classList.add("scan")}}
+ TPL.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=svg(t.s);b.dataset.il=t.k;b.title=tr(t.k);b.setAttribute("aria-label",tr(t.k));b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(i,true));$("#tpl").appendChild(b)});
+ // own logo: read in the browser only, turned into a one-colour engraving mask
+ const fi=document.createElement("input");fi.type="file";fi.accept="image/png,image/jpeg,image/webp,image/svg+xml";fi.hidden=true;document.body.appendChild(fi);
+ const ub=document.createElement("button");ub.type="button";ub.innerHTML=svg(UP.s);ub.dataset.il=UP.k;ub.title=tr(UP.k);ub.setAttribute("aria-label",tr(UP.k));ub.setAttribute("aria-pressed","false");ub.addEventListener("click",()=>fi.click());$("#tpl").appendChild(ub);
+ fi.addEventListener("change",()=>{const f=fi.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),w=Math.max(1,im.width*k|0),h=Math.max(1,im.height*k|0),cn=document.createElement("canvas");cn.width=w;cn.height=h;const x=cn.getContext("2d");x.drawImage(im,0,0,w,h);
+   const d=x.getImageData(0,0,w,h),p=d.data;let tr=0;for(let i=3;i<p.length;i+=4)if(p[i]<250)tr++;const hasA=tr>p.length/4*.02;
+   let sum=0;if(!hasA){for(let i=0;i<p.length;i+=4)sum+=(p[i]*.3+p[i+1]*.59+p[i+2]*.11);sum/=p.length/4}
+   for(let i=0;i<p.length;i+=4){const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255;if(!hasA)p[i+3]=Math.round(255*Math.max(0,Math.min(1,((sum>127?1-l:l)-.18)/.5)));p[i]=p[i+1]=p[i+2]=0}
+   x.putImageData(d,0,0);upUrl=cn.toDataURL("image/png");URL.revokeObjectURL(im.src);pick(TPL.length,true);order()};im.src=URL.createObjectURL(f);fi.value=""});
+ pick(0,false);
+ function order(){const t=tIn.value.trim(),m=tr({gold:"mGold",silver:"mSilver",black:"mBlack"}[card.dataset.m]);
+  $("#orderBtn").href=tgUrl(tr("msgCard").replace("{s}",cur<TPL.length?tr(TPL[cur].k):tr("upSketch")).replace("{m}",m)+(t?tr("msgName").replace("{t}",t):"")+".")}
+ function name(){const t=tIn.value.trim()||tr("nmDef");nm.textContent=t;nm.style.fontSize=Math.min(9,84/(Math.max(t.length,1)*.78)).toFixed(2)+"cqw"}
+ window.cardLang=()=>{name();order()};
+ tIn.addEventListener("input",()=>{name();order()});
+ tIn.addEventListener("focus",()=>glide(nearest(180),450,out));
+ tIn.addEventListener("blur",()=>{if(!panel.classList.contains("done"))glide(nearest(0),450,out)});
+ $("#szIn").addEventListener("input",e=>{card.style.setProperty("--sz",e.target.value);if(Math.abs(nearest(0)-ry)>1&&!busy)glide(nearest(0),350,out)});
+ card.style.setProperty("--sz",$("#szIn").value);
+ $$("#sw button").forEach(b=>b.addEventListener("click",()=>{card.dataset.m=b.dataset.m;$$("#sw button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));order()}));
+ // "Готово": three full turns left to right in 1.5 s, then the card is free to turn by hand
+ $("#doneBtn").addEventListener("click",()=>{order();tIn.blur();const base=nearest(0);glide(base+1080,1500,p=>1-Math.pow(1-p,2.4)).then(()=>{panel.classList.add("done");stage.classList.add("done");if(stage.getBoundingClientRect().top<70)stage.scrollIntoView({block:"start"})})});
+ $("#editBtn").addEventListener("click",()=>{panel.classList.remove("done");stage.classList.remove("done");tIn.value="";name();$("#szIn").value=68;card.style.setProperty("--sz",68);card.dataset.m="gold";$$("#sw button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m==="gold")));pick(0,false);order();glide(nearest(0),400,out)});
+ let px=null,sr=0;
+ stage.addEventListener("pointerdown",e=>{if(busy)return;px=e.clientX;sr=ry;stage.classList.add("drag");stage.setPointerCapture(e.pointerId)});
+ stage.addEventListener("pointermove",e=>{if(px===null)return;setRot(sr+(e.clientX-px)*.6)});
+ const up=()=>{if(px===null)return;px=null;stage.classList.remove("drag");const a=((ry%360)+360)%360;glide(nearest(a>90&&a<270?180:0),450,out)};
+ stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+ stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();glide(ry+(e.key==="ArrowRight"?180:-180),500,out)}});
+ // phone: the card sits inside the panel, right above "Текст на обороте"
+ const mqm=matchMedia("(max-width:980px)"),place=()=>{if(mqm.matches)panel.insertBefore(stage,panel.querySelector(".edit"));else $("#card").insertBefore(stage,panel)};
+ place();mqm.addEventListener("change",place);
+ setRot(0);order();
+})();
+// ---- hero is covered by the catalog and dims; section guide; phone bar ----
+(function(){const pages=$$(".page"),mq=matchMedia("(min-width:981px) and (min-height:680px)");let tick=0;
+ const ids=["top","catalog","works","org","card","how","faq","contacts"],secs=ids.map(i=>document.getElementById(i)),links=$$("#sheet a[href^='#']"),nlinks=$$("#nav a"),bar=$("#bar"),cta=$(".hero .cta"),cont=$("#contacts");
+ function upd(){tick=0;const vh=innerHeight,on=mq.matches;$("header").classList.toggle("solid",scrollY>vh*.6);
+  pages.forEach(p=>{if(!p.classList.contains("flow"))p.style.top=on?Math.min(0,vh-p.offsetHeight)+"px":""});
+  pages.forEach((p,i)=>{const n=pages[i+1],d=p.querySelector(".dim");if(!n||!d)return;const k=on?Math.max(0,Math.min(1,1-n.getBoundingClientRect().top/vh)):0;d.style.opacity=(k*.6).toFixed(3)});
+  let cur=0;secs.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<vh*.45)cur=i});
+  $("#navNum").textContent=String(cur+1).padStart(2,"0");links.forEach((l,i)=>l.classList.toggle("act",i===cur));
+  nlinks.forEach(l=>l.classList.toggle("act",l.getAttribute("href")==="#"+ids[cur]));
+  bar.classList.toggle("on",cta.getBoundingClientRect().bottom<0&&cont.getBoundingClientRect().top>vh*.7)}
+ addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);addEventListener("load",upd);upd();
+ const btn=$("#navBtn"),sheet=$("#sheet"),set=o=>{sheet.hidden=!o;btn.setAttribute("aria-expanded",String(o))};
+ btn.addEventListener("click",e=>{e.stopPropagation();set(sheet.hidden)});
+ sheet.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+ document.addEventListener("click",e=>{if(!sheet.hidden&&!sheet.contains(e.target))set(false)});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden){set(false);btn.focus()}})})();
+// ---- photo viewer for the works ----
+(function(){const lb=$("#lb"),btns=$$(".wkb");let cur=0;
+ function show(i){cur=(i+btns.length)%btns.length;const im=btns[cur].querySelector("img"),c=tr("g"+(cur+1));$("#lbImg").src=im.getAttribute("src");$("#lbImg").alt=c;$("#lbCap").textContent=c;$("#lbWant").href=tgUrl(tr("msgLike")+c.toLowerCase()+".")}
+ btns.forEach(b=>b.addEventListener("click",()=>{show(+b.dataset.n);lb.showModal()}));
+ $("#lbPrev").addEventListener("click",()=>show(cur-1));$("#lbNext").addEventListener("click",()=>show(cur+1));
+ lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+ lb.addEventListener("click",e=>{if(e.target===lb)lb.close()})})();
+// ---- live map: plain tiles, mouse drag, zoom buttons, the brand pin ----
+(function(){const el=$("#map");if(!el)return;const LAT=41.007958,LON=71.665911,TS=256,tiles=$("#mTiles"),pin=$("#mPin"),off=$("#mOff"),pool=new Map(),mq=matchMedia("(max-width:980px)");
+ let z=16,cx=0,cy=0,W=0,H=0,ok=0,moved=false,live=false;
+ const px=(z)=>{const n=TS*2**z,s=Math.sin(LAT*Math.PI/180);return[(LON+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
+ function home(){const m=mq.matches,[x,y]=px(z);W=el.clientWidth;H=el.clientHeight;cx=x-((m?.5:.62)-.5)*W;cy=y-((m?.36:.56)-.5)*H}
+ function draw(){W=el.clientWidth;H=el.clientHeight;const n=2**z,x0=Math.floor((cx-W/2)/TS),x1=Math.floor((cx+W/2)/TS),y0=Math.floor((cy-H/2)/TS),y1=Math.floor((cy+H/2)/TS),keep=new Set();
+  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){if(ty<0||ty>=n)continue;const id=z+"/"+tx+"/"+ty;keep.add(id);let im=pool.get(id);
+   if(!im){im=new Image();im.alt="";im.decoding="async";im.draggable=false;im.onload=()=>{ok++;off.hidden=true;im.style.opacity=1};im.onerror=()=>{if(!ok)off.hidden=false};
+    im.src="https://tile.openstreetmap.org/"+z+"/"+(((tx%n)+n)%n)+"/"+ty+".png";tiles.appendChild(im);pool.set(id,im)}
+   im.style.transform="translate("+Math.round(tx*TS-cx+W/2)+"px,"+Math.round(ty*TS-cy+H/2)+"px)"}
+  pool.forEach((im,id)=>{if(!keep.has(id)){im.remove();pool.delete(id)}});
+  const o=px(z);pin.style.transform="translate("+Math.round(o[0]-cx+W/2)+"px,"+Math.round(o[1]-cy+H/2)+"px)"}
+ function zoom(d){const nz=Math.max(12,Math.min(18,z+d));if(nz===z)return;const f=2**(nz-z),o=px(z);cx+=o[0]*(f-1);cy+=o[1]*(f-1);z=nz;draw()}
+ $("#mIn").addEventListener("click",()=>zoom(1));$("#mOut").addEventListener("click",()=>zoom(-1));tiles.addEventListener("dblclick",()=>zoom(1));
+ tiles.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;e.preventDefault();tiles.setPointerCapture(e.pointerId);tiles.classList.add("drag");let lx=e.clientX,ly=e.clientY;
+  const mv=e=>{cx-=e.clientX-lx;cy-=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved=true;draw()},up=()=>{tiles.classList.remove("drag");tiles.removeEventListener("pointermove",mv);tiles.removeEventListener("pointerup",up);tiles.removeEventListener("pointercancel",up)};
+  tiles.addEventListener("pointermove",mv);tiles.addEventListener("pointerup",up);tiles.addEventListener("pointercancel",up)});
+ addEventListener("resize",()=>{if(!live)return;if(!moved)home();draw()});
+ const start=()=>{if(live)return;live=true;home();draw()};
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){io.disconnect();start()}},{rootMargin:"700px"});io.observe(el)}else start()})();
+// ---- catalog carousel driven by scroll: two columns, opposite directions, one full circle ----
+(function(){const cat=$("#catalog"),cols=$$("#cols .col"),mq=matchMedia("(min-width:981px) and (min-height:680px)");let tick=0;
+ function upd(){tick=0;if(!mq.matches){cols.forEach(c=>c.style.transform="");return}
+  const r=cat.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));$("#prog").style.setProperty("--p",p.toFixed(4));
+  cols.forEach((c,i)=>{const H=(c.scrollHeight+18)/2,off=innerHeight*.16;c.style.transform=`translate3d(0,${(i?-H*(1-p):-H*p)+off}px,0)`})}
+ addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);addEventListener("load",upd);upd()})();
+// ---- works: columns of equal height (shortest column gets the next photo) ----
+(function(){const el=$("#worksEl"),items=$$("#worksEl .wk"),mq=matchMedia("(max-width:980px)");
+ function lay(){const n=mq.matches?2:3,cols=Array.from({length:n},()=>{const d=document.createElement("div");d.className="wcol";return{d,h:0}});
+  items.forEach(it=>{if(it.hidden){cols[n-1].d.appendChild(it);return}const im=it.querySelector("img"),c=cols.reduce((a,b)=>b.h<a.h-.001?b:a);c.d.appendChild(it);c.h+=im.height/im.width+.32});
+  el.replaceChildren(...cols.map(c=>c.d))}
+ lay();mq.addEventListener("change",lay);const mb=$("#wMore");if(mb)mb.addEventListener("click",()=>{items.forEach(it=>{it.hidden=false;it.classList.add("on")});lay();mb.parentNode.hidden=true})})();
+// ---- appear only ----
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(e=>io.observe(e))})();
+
+const intro=$("#intro"),cv=$("#fx"),c=cv.getContext("2d");let W,H,ended=false;
+function size(){const D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}
+size();addEventListener("resize",size);
+function showSite(){document.body.classList.remove("pre");document.body.classList.add("ready");intro.remove();$$(".fly").forEach(e=>e.remove());store("podIntro","1");const F=$("#flyLogo");F.getAnimations().forEach(a=>a.cancel());F.style.zIndex="";window.logoFree=true;placeLogo()}
+
+// after engraving: the mark and the name fly to the header, small text reassembles into the headline
+function handoff(svg){
+ if(ended)return;ended=true;fitHero();
+ const R=svg.getBoundingClientRect(),u=R.width/620;
+ const mark=svg.firstElementChild,word=svg.querySelector("[data-word]"),subs=$$("#plate [data-sub]");
+ const fly=(node,from,to,ms)=>{node.classList.add("fly");node.style.width=from.width+"px";node.style.height=from.height+"px";document.body.appendChild(node);
+  const a=node.animate([{transform:`translate(${from.left}px,${from.top}px) scale(1)`},{transform:`translate(${to.left}px,${to.top}px) scale(${to.width/from.width})`}],{duration:ms,easing:"cubic-bezier(.6,.05,.2,1)",fill:"forwards"});return a.finished};
+ const FL=$("#flyLogo"),to=logoRect(0);
+ svg.querySelectorAll(".tr").forEach(e=>e.classList.add("gone"));
+ intro.classList.add("go");
+ FL.style.zIndex=200;FL.style.opacity=1;svg.style.opacity=0;
+ const p1=FL.animate([{transform:`translate(${R.left}px,${R.top}px) scale(${R.width/620})`},{transform:`translate(${to.left}px,${to.top}px) scale(${to.width/620})`}],{duration:900,easing:"cubic-bezier(.6,.05,.2,1)",fill:"forwards"}).finished,p2=Promise.resolve();
+ // small text -> headline letters
+ const src=subs.map(e=>e.getBoundingClientRect()),sl=Math.min(...src.map(r=>r.left)),sr=Math.max(...src.map(r=>r.right)),st=Math.min(...src.map(r=>r.top)),sb=Math.max(...src.map(r=>r.bottom));
+ const chs=$$("#hTitle .ch");let lastA;
+ chs.forEach((ch,i)=>{const r=ch.getBoundingClientRect(),fx=sl+(sr-sl)*(i+.5)/chs.length,fy=(st+sb)/2,k=Math.max(.08,(sb-st)/r.height);
+  const dx=fx-(r.left+r.width/2),dy=fy-(r.top+r.height/2);
+  lastA=ch.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,opacity:0,color:"#FFE9B0"},{opacity:1,color:"#FFE9B0",offset:.18},{transform:`translate(${dx*.25}px,${dy*.12-14}px) scale(${k+(1-k)*.8})`,opacity:1,offset:.7},{transform:"none",opacity:1}],
+   {duration:850,delay:80+i*18,easing:"cubic-bezier(.3,.7,.2,1)",fill:"both"})});
+ document.body.classList.add("ready");
+ Promise.all([p1,p2,lastA.finished]).then(()=>setTimeout(showSite,300))}
+
+function play(DUR){
+ const svg=$("#plate svg"),sh=svg.getBoundingClientRect().height;
+ const dark=v=>v.replace(/\s/g,"")==="rgb(42,42,46)";
+ const list=[];let order=0;
+ const add=(el,tracers,mark,small,cx)=>{el.classList.add("pc");const len=tracers.reduce((a,t)=>a+t.len,0);list.push({el,tracers,len,mark,small,cx,order})};
+ const tracer=(src,d)=>{const t=d?document.createElementNS(NS,"path"):src.cloneNode(false);if(d){t.setAttribute("d",d);if(src.getAttribute("transform"))t.setAttribute("transform",src.getAttribute("transform"))}
+  t.removeAttribute("id");t.setAttribute("class","tr");src.parentNode.insertBefore(t,src.nextSibling);const len=t.getTotalLength();t.style.strokeDasharray=len;t.style.strokeDashoffset=len;return{t,len}};
+ [...svg.querySelectorAll("path,rect,line,circle")].forEach(el=>{order++;const cs=getComputedStyle(el),f=el.tagName==="line"?"none":cs.fill,st=cs.stroke;
+  const tr=(f!=="none"&&!dark(f))||(st!=="none"&&!dark(st)),r=el.getBoundingClientRect(),mark=el.closest("svg>g")===svg.firstElementChild,small=r.height<sh*.06;
+  const d=el.tagName==="path"?el.getAttribute("d"):"",subs=d?d.split(/(?=M)/).map(x=>x.trim()).filter(Boolean):[];
+  if(!tr){add(el,[],mark,small,r.left);return}
+  if(subs.length<3||mark){add(el,[tracer(el)],mark,small,r.left);return}
+  // text set as one path: split into letters so each one appears only under the beam
+  const isWord=!small;if(isWord){el.dataset.word=d}else el.dataset.sub="1";
+  const parts=subs.map(sd=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",sd);if(el.getAttribute("transform"))p.setAttribute("transform",el.getAttribute("transform"));el.parentNode.insertBefore(p,el);const b=p.getBBox();p.remove();return{sd,b}});
+  parts.sort((a,b)=>a.b.x-b.b.x);const groups=[];
+  parts.forEach(p=>{const g=groups.find(g=>p.b.x>=g.b.x-.01&&p.b.x+p.b.width<=g.b.x+g.b.width+.01&&p.b.y>=g.b.y-.01&&p.b.y+p.b.height<=g.b.y+g.b.height+.01);if(g)g.ds.push(p.sd);else groups.push({b:p.b,ds:[p.sd]})});
+  groups.forEach(g=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",g.ds.join(" "));p.setAttribute("fill",el.getAttribute("fill"));p.setAttribute("fill-rule","evenodd");if(el.getAttribute("transform"))p.setAttribute("transform",el.getAttribute("transform"));
+   if(!isWord)p.dataset.sub="1";el.parentNode.insertBefore(p,el);add(p,g.ds.map(sd=>tracer(p,sd)),mark,small,g.b.x)});
+  if(isWord){el.style.display="none";const keep=groups.length;list.slice(-keep).forEach(i=>i.el.dataset.letter="1");svg.querySelector("[data-word]").setAttribute("data-word",d);
+   // a holder that knows the whole name, for the flight to the header
+   const holder=document.createElementNS(NS,"path");holder.setAttribute("d",d);holder.setAttribute("transform",el.getAttribute("transform"));holder.setAttribute("fill","none");holder.dataset.word=d;el.removeAttribute("data-word");el.parentNode.insertBefore(holder,el)}
+  else{el.style.display="none";el.removeAttribute("data-sub")}});
+ list.sort((a,b)=>a.order-b.order||a.cx-b.cx);
+ const sum=list.reduce((a,i)=>a+i.len,0),floor=sum*.012;list.forEach(i=>{i.w=i.len?Math.max(i.len,floor)*(i.small&&!i.mark?.35:1):0});
+ const mk=(arr,corner)=>{const w=arr.reduce((a,i)=>a+i.w,0)||1;let p=0;arr.forEach(i=>{i.a=p/w;p+=i.w;i.b=p/w});return{arr,corner,k:0}};
+ const L=[mk(list.filter(i=>i.mark),0),mk(list.filter(i=>!i.mark),1)];
+ const sparks=[],smoke=[];let t0=0,last=0,done=false;
+ function head(ox,oy,px,py){const a=Math.atan2(py-oy,px-ox);c.save();c.translate(ox,oy);c.rotate(a);c.scale(K,K);
+  c.shadowColor="rgba(0,0,0,.6)";c.shadowBlur=14;c.shadowOffsetY=6;
+  c.fillStyle="#26262A";c.strokeStyle="#C9A45C";c.lineWidth=1;c.beginPath();c.roundRect(-60,-12,96,24,6);c.fill();c.stroke();
+  c.shadowColor="transparent";c.beginPath();c.roundRect(36,-6,14,12,2);c.fill();c.stroke();
+  c.fillStyle="#C9A45C";c.fillRect(-8,-12,2,24);c.fillRect(6,-12,2,24);c.fillRect(20,-12,2,24);c.restore();
+  return[ox+Math.cos(a)*50*K,oy+Math.sin(a)*50*K]}
+ function frame(now){try{frame2(now)}catch(err){console.error(err);if(!ended){ended=true;showSite()}}}
+ function frame2(now){if(ended)return;if(!t0)t0=last=now;const dt=Math.min(now-last,50)/1000;last=now;const e=Math.min((now-t0)/DUR,1);
+  c.clearRect(0,0,W,H);const pad=(W<760?22:40)*K;
+  L.forEach(l=>{const ox=l.corner?W-pad:pad,oy=l.corner?H-pad:pad;let pt=null;
+   while(l.k<l.arr.length&&e>=l.arr[l.k].b){const i=l.arr[l.k++];i.el.classList.add("on");i.tracers.forEach(x=>{x.t.style.strokeDashoffset=0;x.t.classList.add("done")})}
+   const i=l.arr[l.k];
+   if(i&&i.len){let d=i.len*Math.max(0,Math.min(1,(e-i.a)/(i.b-i.a)));
+    for(const x of i.tracers){if(d>=x.len){x.t.classList.add("live");x.t.style.strokeDashoffset=0;d-=x.len;continue}x.t.classList.add("live");x.t.style.strokeDashoffset=x.len-d;const q=x.t.getPointAtLength(d),m=x.t.getScreenCTM();pt=[m.a*q.x+m.c*q.y+m.e,m.b*q.x+m.d*q.y+m.f];break}
+    if(pt)l.pt=pt;else pt=l.pt}
+   else if(i){i.el.classList.add("on");pt=l.pt}
+   const tgt=pt||l.pt||[W/2,H/2],tip=head(ox,oy,tgt[0],tgt[1]);
+   if(pt&&e<1){const al=Math.min(1,(now-t0)/200),fl=.85+Math.random()*.15;
+    c.lineCap="round";c.strokeStyle="rgba(255,214,140,"+.14*al+")";c.lineWidth=9*K;c.beginPath();c.moveTo(tip[0],tip[1]);c.lineTo(pt[0],pt[1]);c.stroke();
+    c.strokeStyle="rgba(255,236,196,"+.35*al+")";c.lineWidth=3*K;c.beginPath();c.moveTo(tip[0],tip[1]);c.lineTo(pt[0],pt[1]);c.stroke();
+    c.strokeStyle="rgba(255,255,255,"+.95*al*fl+")";c.lineWidth=1.3*K;c.beginPath();c.moveTo(tip[0],tip[1]);c.lineTo(pt[0],pt[1]);c.stroke();
+    const R=22*K*fl,g=c.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],R);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.2,"rgba(255,230,170,.75)");g.addColorStop(.5,"rgba(255,170,70,.22)");g.addColorStop(1,"rgba(255,150,40,0)");
+    c.fillStyle=g;c.beginPath();c.arc(pt[0],pt[1],R,0,7);c.fill();
+    if(Math.random()<.45){const a=Math.random()*6.283,v=(50+Math.random()*150)*K;sparks.push({x:pt[0],y:pt[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-50*K,l:0,m:.25+Math.random()*.45})}
+    if(Math.random()<.1)smoke.push({x:pt[0],y:pt[1],vx:(Math.random()-.5)*14,l:0,m:1.1+Math.random()*.6,r:(4+Math.random()*4)*K})}});
+  for(let n=smoke.length-1;n>=0;n--){const s=smoke[n];s.l+=dt;if(s.l>s.m){smoke.splice(n,1);continue}s.y-=26*K*dt;s.x+=s.vx*dt;const k=s.l/s.m;
+   c.fillStyle="rgba(230,220,205,"+.07*(1-k)+")";c.beginPath();c.arc(s.x,s.y,s.r+k*16*K,0,7);c.fill()}
+  for(let n=sparks.length-1;n>=0;n--){const s=sparks[n];s.l+=dt;if(s.l>s.m){sparks.splice(n,1);continue}const px=s.x,py=s.y;s.vy+=340*K*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;
+   c.strokeStyle="rgba(255,"+(200+Math.random()*40|0)+",130,"+(1-s.l/s.m)+")";c.lineWidth=1.3*K;c.beginPath();c.moveTo(px,py);c.lineTo(s.x,s.y);c.stroke()}
+  if(e>=1&&!done){done=true;list.forEach(i=>{i.el.classList.add("on");i.tracers.forEach(x=>x.t.classList.add("done"))});setTimeout(()=>handoff(svg),350)}
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ const skip=()=>{if(ended)return;list.forEach(i=>{i.el.classList.add("on");i.tracers.forEach(x=>x.t.classList.add("done"))});handoff(svg)};
+ intro.style.pointerEvents="auto";intro.addEventListener("pointerdown",skip);addEventListener("keydown",function k(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" "){removeEventListener("keydown",k);skip()}})}
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+const nl=(navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language||"ru"]).map(x=>x.slice(0,2)).find(x=>x==="ru"||T[x])||"ru";setLang(store("podLang")||nl);
+const navT=((performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{}).type;
+if(store("podIntro")&&navT==="back_forward"){ended=true;showSite()}else{try{play(2300)}catch(err){console.error(err);ended=true;showSite()}}
+</script>
+<!-- PK-WATCH: наручные часы в редакторе (циферблат + задняя крышка) -->
+<style>
+.prod{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(237,230,216,.04)}
+.prod button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--ivory2);font:800 15px/1 var(--body);cursor:pointer;transition:background-color .2s,color .2s}
+.prod button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.prod button[aria-pressed=true]{background:var(--gold);color:#1C1C1F}
+.f2{display:none}
+.stage.pw .f2{display:block}
+#panel.pw .f2{display:block}
+.stage.pw .card{display:none}
+.stage .watch{display:none}
+.stage.pw .watch{display:block}
+.watch{position:relative;width:min(340px,70%);aspect-ratio:200/300;container-type:inline-size}
+
+.watch>img.wimg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}.watch>img.wsh{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+
+.watch[data-m=gold]{--eng:#5A4520}
+.watch[data-m=silver]{--eng:#33373D}
+.watch[data-m=black]{--eng:#D9D2C2}
+.wart{position:absolute;left:50%;top:50%;width:min(calc(var(--sz,68) * .93%),66%);aspect-ratio:1;transform:translate(-50%,-50%);color:var(--eng);opacity:.92;pointer-events:none}
+.wart svg{width:100%;height:100%;display:block;overflow:visible}
+.wart .up{width:100%;height:100%;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.wdial{will-change:transform;position:absolute;left:50%;top:50%;width:50%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+.wback{display:none;position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--eng2,#33373D);gap:1.6cqw}
+.wback .l1{font:600 6.6cqw/1.05 var(--head);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 .3cqw 0 rgba(255,255,255,.45)}
+.wback .l2{font:800 3.2cqw/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 .25cqw 0 rgba(255,255,255,.4)}
+.wback .l2:empty{display:none}
+.watch[data-m=black] .wback{--eng2:#D9D2C2}
+.watch[data-m=black] .wback>*{text-shadow:0 .3cqw 0 rgba(0,0,0,.6)}
+.watch[data-m=gold] .wback{--eng2:#4E3A12}
+#wfr.scan .wart{animation:creveal .7s cubic-bezier(.4,.1,.3,1)}
+@media (max-width:980px){.stage .watch{width:min(270px,62%)}}
+.fld.ptop{margin:14px 0 4px;text-align:center}
+</style>
+<script>
+(function(){
+ var card=document.getElementById('cardEl'),stage=document.getElementById('stage'),panel=document.getElementById('panel'),tIn=document.getElementById('tIn'),art=document.getElementById('art');
+ if(!card||!stage||!panel||!tIn||!art)return;
+ var L={
+  ru:{bH:'Соберите часы <em>за минуту</em>',bP:'Выберите эскиз для циферблата, впишите надпись на заднюю крышку и посмотрите, как это ляжет на металл.',prod:'Изделие',card:'Карта',watch:'Часы',lText:'Надпись на задней крышке',ph:'Имя или короткая надпись',lText2:'Вторая строка',ph2:'Дата или пожелание',lTpl:'Эскиз на циферблате',hint:'Потяните часы, чтобы повернуть',stage:'Предпросмотр часов. Стрелки влево и вправо поворачивают их.',msg:'Здравствуйте! Хочу наручные металлические часы с гравировкой. На циферблате: {s}, корпус: {m}',back:', на задней крышке: «{t}»',def:'ВАШЕ ИМЯ'},
+  uz:{bH:'Soatni <em>bir daqiqada</em> yig‘ing',bP:'Siferblat uchun eskizni tanlang, orqa qopqoqqa yozuv kiriting va metallda qanday ko‘rinishini ko‘ring.',prod:'Buyum',card:'Karta',watch:'Soat',lText:'Orqa qopqoqdagi yozuv',ph:'Ism yoki qisqa yozuv',lText2:'Ikkinchi qator',ph2:'Sana yoki tilak',lTpl:'Siferblatdagi eskiz',hint:'Aylantirish uchun soatni torting',stage:'Soat ko‘rinishi. Chap va o‘ng strelkalar uni aylantiradi.',msg:'Assalomu alaykum! Gravirovkali metall qo‘l soati buyurtma qilmoqchiman. Siferblatda: {s}, korpus: {m}',back:', orqa qopqoqda: «{t}»',def:'ISMINGIZ'},
+  en:{bH:'Build a watch <em>in a minute</em>',bP:'Pick a sketch for the dial, add text for the case back and see how it sits on metal.',prod:'Item',card:'Card',watch:'Watch',lText:'Text on the case back',ph:'Name or short text',lText2:'Second line',ph2:'Date or wish',lTpl:'Sketch on the dial',hint:'Drag the watch to turn it',stage:'Watch preview. Left and right arrows turn it.',msg:'Hello! I would like a metal wristwatch with engraving. On the dial: {s}, case: {m}',back:', on the case back: “{t}”',def:'YOUR NAME'}};
+ var lg=function(){var l=document.documentElement.lang;return L[l]?l:'ru'};
+ var IC={card:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6.5 10h6M6.5 13.5h4"/></svg>',watch:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M9 6.8 9.6 3h4.8l.6 3.8M9 17.2 9.6 21h4.8l.6-3.8M12 9.6V12l1.6 1"/></svg>'};
+ // переключатель изделия
+ var edit=panel.querySelector('.edit');
+ var fp=document.createElement('div');fp.className='fld';fp.innerHTML='<span class="lbl" style="display:block;margin:0 0 8px;font:800 14px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)" data-w="prod"></span><div class="prod" role="group"><button type="button" data-p="card" aria-pressed="true">'+IC.card+'<span data-w="card"></span></button><button type="button" data-p="watch" aria-pressed="false">'+IC.watch+'<span data-w="watch"></span></button></div>';
+ function place(){if(window.matchMedia('(max-width:980px)').matches){if(fp.nextSibling!==stage)stage.parentNode.insertBefore(fp,stage);fp.classList.add('ptop')}else{if(fp.parentNode!==edit)edit.insertBefore(fp,edit.firstChild);fp.classList.remove('ptop')}}
+ place();window.addEventListener('resize',place);
+ // вторая строка
+ var f2=document.createElement('div');f2.className='fld f2';f2.innerHTML='<label for="t2In" data-w="lText2"></label><input type="text" id="t2In" maxlength="30" autocomplete="off">';
+ var tFld=tIn.closest('.fld');tFld.parentNode.insertBefore(f2,tFld.nextSibling);var t2=document.getElementById('t2In');
+ // часы
+ var w=document.createElement('div');w.className='watch';w.dataset.m=card.dataset.m||'gold';
+ w.innerHTML='<img class="wimg wsh" id="wB" alt="" draggable="false"><div class="wdial" id="wfr"><div class="wart" id="wart"></div></div><img class="wimg" id="wH" alt="" draggable="false"><div class="wback" id="wK"><div class="l1" id="wl1"></div><div class="l2" id="wl2"></div></div>';
+ var pre={},prod='card';
+ function wturn(){var wB=document.getElementById('wB');if(!wB)return;var wH=document.getElementById('wH'),wD=document.getElementById('wfr'),wK=document.getElementById('wK');
+  var m=w.dataset.m||'gold';if(['gold','silver','black'].indexOf(m)<0)m='gold';
+  var ry=parseFloat(card.style.getPropertyValue('--ry'))||0,a=((ry%360)+360)%360,i=Math.round(a/7.5)%48,t=i*7.5*Math.PI/180,c=Math.cos(t),s=Math.sin(t),ii=(i<10?'0':'')+i;
+  var u='app/w/t/'+m+'_'+ii+'.webp';if(wB.getAttribute('src')!==u)wB.setAttribute('src',u);
+  if(c>0.05){var hu='app/w/t/'+(m==='black'?'silver':m)+'h_'+ii+'.webp';if(wH.getAttribute('src')!==hu)wH.setAttribute('src',hu);wH.style.display='';wD.style.display='';wD.style.transform='translate(-50%,-50%) translateX('+(0.2/6.4*100*s).toFixed(2)+'cqw) scaleX('+c.toFixed(3)+')'}
+  else{wH.style.display='none';wD.style.display='none'}
+  if(c<-0.05){wK.style.display='grid';wK.style.transform='translate(-50%,-50%) translateX('+(-0.47/6.4*100*s).toFixed(2)+'cqw) scaleX('+(-c).toFixed(3)+')'}else wK.style.display='none';
+  if(prod==='watch'&&!pre[m]){pre[m]=1;for(var k=0;k<48;k++){var q=new Image();q.src='app/w/t/'+m+'_'+(k<10?'0':'')+k+'.webp';if(Math.cos(k*7.5*Math.PI/180)>0.05){var h=new Image();h.src='app/w/t/'+(m==='black'?'silver':m)+'h_'+(k<10?'0':'')+k+'.webp'}}}}
+ stage.insertBefore(w,card.nextSibling);
+ var wart=document.getElementById('wart');
+ // синхронизация с картой: поворот, металл, размер, эскиз
+ function syncRot(){['--ry','--rx','--sz'].forEach(function(v){var x=card.style.getPropertyValue(v);if(x)w.style.setProperty(v,x)});w.dataset.m=card.dataset.m;wturn()}
+ new MutationObserver(syncRot).observe(card,{attributes:true,attributeFilter:['style','data-m']});
+ function syncArt(){wart.innerHTML=art.innerHTML;var f=document.getElementById('front'),r=document.getElementById('wfr');if(f&&f.classList.contains('scan')){r.classList.remove('scan');void r.offsetWidth;r.classList.add('scan')}}
+ new MutationObserver(syncArt).observe(art,{childList:true,subtree:true,attributes:true});
+ function txt(){var x=L[lg()];document.getElementById('wl1').textContent=(tIn.value.trim()||x.def);document.getElementById('wl2').textContent=t2.value.trim();var l1=document.getElementById('wl1'),n=Math.max((tIn.value.trim()||x.def).length,1);l1.style.fontSize=Math.min(6.6,60/n).toFixed(2)+'cqw'}
+ var saved={};
+ function labels(){var x=L[lg()];fp.querySelectorAll('[data-w]').forEach(function(e){e.textContent=x[e.dataset.w]});f2.querySelector('[data-w]').textContent=x.lText2;t2.placeholder=x.ph2;
+  var lt=tFld.querySelector('label'),lp=panel.querySelector('.tpl')?panel.querySelector('.tpl').closest('fieldset').querySelector('legend'):null,hr=stage.querySelector('.hintrot');
+  if(prod==='watch'){var h2=document.getElementById('bH'),pp=panel.querySelector('[data-i="bP"]');if(h2)h2.innerHTML=x.bH;if(pp)pp.textContent=x.bP;if(lt)lt.textContent=x.lText;tIn.placeholder=x.ph;if(lp)lp.textContent=x.lTpl;if(hr)hr.textContent=x.hint;stage.setAttribute('aria-label',x.stage)}
+  else{['lText','lTpl','hintRot','stageL'].forEach(function(){});if(saved.lt!==undefined){/* восстановит сам редактор при смене языка */}}
+  txt()}
+ function setProd(p){prod=p;stage.classList.toggle('pw',p==='watch');panel.classList.toggle('pw',p==='watch');fp.querySelectorAll('[data-p]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===p))});
+  if(p==='card'){var c=document.querySelector('[data-l][aria-pressed="true"]');if(c){var l=c.dataset.l;var o=document.querySelector('[data-l]:not([aria-pressed="true"])');}
+   // вернуть подписи карты: повторно применить текущий язык
+   var cur=document.querySelector('[data-l="'+document.documentElement.lang+'"]');if(cur){cur.setAttribute('aria-pressed','false');cur.click()}}
+  labels();syncRot();syncArt();try{sessionStorage.setItem('pkProd',p)}catch(e){}}
+ fp.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){setProd(b.dataset.p)})});
+ tIn.addEventListener('input',txt);t2.addEventListener('input',txt);
+ t2.addEventListener('focus',function(){var ry=parseFloat(card.style.getPropertyValue('--ry'))||0,a=((ry%360)+360)%360;if(a<90||a>270)stage.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))});
+ new MutationObserver(function(){setTimeout(labels,30)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // текст заказа для часов: до того, как его прочитает обработчик «Заказать»
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#orderBtn');if(!a||prod!=='watch')return;var x=L[lg()];
+  var sk=panel.querySelector('.tpl button[aria-pressed="true"]'),mt=document.querySelector('#sw button[aria-pressed="true"]');
+  var t=[tIn.value.trim(),t2.value.trim()].filter(Boolean).join(', ');
+  var msg=x.msg.replace('{s}',sk?(sk.getAttribute('aria-label')||sk.title||''):'').replace('{m}',mt?(mt.getAttribute('aria-label')||''):'')+(t?x.back.replace('{t}',t):'')+'.';
+  try{var u=new URL(a.href);u.searchParams.set('text',msg);a.href=u.toString()}catch(err){}},true);
+ var q=new URLSearchParams(location.search);var start=q.get('item')==='watch'?'watch':(function(){try{return sessionStorage.getItem('pkProd')}catch(e){return null}})()||'card';
+ syncRot();syncArt();setTimeout(function(){setProd(start)},450);
+})();
+</script>
+<!-- /PK-WATCH -->
+<script>(function(){var v=[].slice.call(document.querySelectorAll("video.av"));if(!v.length)return;function go(x){x.muted=true;var p=x.play();if(p&&p.catch)p.catch(function(){})}v.forEach(function(x){x.muted=true;x.addEventListener("click",function(){x.paused?go(x):x.pause()})});if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{threshold:.15});v.forEach(function(x){o.observe(x)})}else v.forEach(go);var once=function(){v.forEach(function(x){var r=x.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(x)})};["touchstart","scroll","click"].forEach(function(t){addEventListener(t,once,{passive:true,once:true})})})();</script><a id="demoPill" href="https://t.me/faya_design_bot" target="_blank" rel="noopener" style="position:fixed;left:12px;top:calc(14px + env(safe-area-inset-top,0px));z-index:9999;padding:7px 12px;border-radius:999px;background:rgba(23,17,13,.86);border:1px solid #C9A45C;color:#EDE6D8;font:800 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">Демо · FM ART Studio</a>
+</body>
+</html>
